@@ -214,6 +214,9 @@ export default function App() {
         <header className="mobile-head">
           <div>
             <p className="brand">ceoos</p>
+            <p className="tagline">
+              ceoos.org is the operating system for every CEO managing business, family, and personal life.
+            </p>
             <strong>{entityName}</strong>
           </div>
           <span className="lock">🔒 Air-Gapped</span>
@@ -300,6 +303,9 @@ export default function App() {
         <div className="brand-block">
           <p className="brand">ceoos</p>
           <a href="https://ceoos.org">ceoos.org</a>
+          <p className="tagline">
+            ceoos.org is the operating system for every CEO managing business, family, and personal life.
+          </p>
         </div>
         <label className="vault-pill">
           <span className="lock">🔒 Air-Gapped</span>

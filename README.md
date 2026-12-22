@@ -1,5 +1,7 @@
 # ceoos
 
+**ceoos.org is the operating system for every CEO managing business, family, and personal life.**
+
 **ceoos** is an open-source, Vault-First operating system for entities — companies, families, and individuals. Each Entity keeps its raw files, rules, Artifacts, and declarative `/_OS/` specs in a sovereign Vault (Google Drive, S3, or local disk). One Entity maps to one Steward Bot. Vaults are air-gapped: Business, Family, and Personal data never mix.
 
 - Site: [ceoos.org](https://ceoos.org)

@@ -68,6 +68,13 @@ a {
   letter-spacing: 0.04em;
 }
 
+.tagline {
+  margin: 6px 0 0;
+  color: var(--ceoos-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
 .brand-block a,
 .muted,
 .eyebrow,
