@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0",
+  "entity": {
+    "id": "demo-personal",
+    "displayName": "Demo Personal Vault",
+    "kind": "personal"
+  },
+  "vault": {
+    "id": "demo-personal-vault",
+    "adapter": "local",
+    "isolation": "air-gapped"
+  },
+  "steward": {
+    "botId": "steward-demo-personal",
+    "scope": "single-entity"
+  },
+  "uiVersion": "v1",
+  "themeId": "obsidian-dark",
+  "verticals": [
+    { "id": "household", "name": "Household" },
+    { "id": "notes", "name": "Notes" }
+  ],
+  "folders": [
+    { "id": "weekend-plan", "name": "Weekend Plan" }
+  ]
+}

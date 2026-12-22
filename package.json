@@ -1,0 +1,23 @@
+{
+  "name": "ceoos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ceoos — Vault-First operating system for entities. Public open-source repository.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "validate": "node specs/v0/validate.mjs",
+    "shell:install": "npm --prefix apps/shell install",
+    "shell:dev": "npm --prefix apps/shell run dev",
+    "shell:build": "npm --prefix apps/shell run build",
+    "shell:typecheck": "npm --prefix apps/shell run typecheck",
+    "check": "npm run validate && npm run shell:typecheck && npm run shell:build"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

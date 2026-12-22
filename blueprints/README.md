@@ -1,0 +1,27 @@
+# Community Vertical Blueprints
+
+Vertical Blueprints are reusable `/_OS/` starting points for an Entity Vault. They are published for discovery at [ceoos.org/blueprints](https://ceoos.org/blueprints).
+
+A Blueprint never contains live Vault data. Installing a Blueprint copies declarative Verticals, Rule Packs, and Artifact definitions into **one** Vault.
+
+## Reference Blueprint
+
+| Directory | Entity kind | Summary |
+| --- | --- | --- |
+| [`italian-srl-finance/`](./italian-srl-finance/) | Business | Synthetic Italian S.r.l. finance, tax, and legal starter |
+
+## Layout
+
+```
+blueprints/<slug>/
+  blueprint.json
+  rule-pack.json
+  artifacts/*.json
+  README.md
+```
+
+Validate with `npm run validate` from the repository root.
+
+## Privacy
+
+Use fictional Entities only (`Acme Italia S.r.l.`). Do not paste real ledgers, VAT filings, counterparties, or identifiers.

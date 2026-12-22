@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0",
+  "id": "minimal-slate",
+  "name": "Minimal Slate",
+  "version": "0.1.0",
+  "author": "ceoos Community",
+  "tokensCss": "tokens.css",
+  "tokens": {
+    "bg": "#0E141B",
+    "surface": "#16202A",
+    "surface2": "#1C2833",
+    "border": "rgba(148,163,184,0.18)",
+    "text": "#E8EEF4",
+    "textMuted": "#94A3B8",
+    "accent": "#7DD3FC",
+    "accentSoft": "rgba(125,211,252,0.14)",
+    "danger": "#FB7185",
+    "warning": "#FCD34D",
+    "radius": "8px"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0",
+  "id": "personal-associative-v0",
+  "name": "Demo Personal associative classification",
+  "vaultScope": "intra-vault",
+  "signatureFormat": "CHANNEL_DIR|COUNTERPARTY",
+  "rules": [
+    {
+      "id": "outflow-demo-market",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "outflow",
+        "COUNTERPARTY": "Demo Neighborhood Market"
+      },
+      "assign": {
+        "verticalId": "household",
+        "artifactId": "household-cash",
+        "category": "groceries"
+      }
+    }
+  ]
+}

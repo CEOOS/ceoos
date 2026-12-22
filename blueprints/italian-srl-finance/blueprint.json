@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0",
+  "id": "italian-srl-finance",
+  "name": "Italian S.r.l. Finance",
+  "entityKinds": ["business"],
+  "summary": "Synthetic Vertical Blueprint for a fictional Italian S.r.l. covering Finance, Tax, and Legal starter Artifacts.",
+  "homepage": "https://ceoos.org/blueprints",
+  "verticals": [
+    { "id": "finance", "name": "Finance" },
+    { "id": "tax", "name": "Tax" },
+    { "id": "legal", "name": "Legal" }
+  ],
+  "artifactIds": [
+    "cash-flow-bridge",
+    "monthly-pnl",
+    "cpb-radar",
+    "vat-audit"
+  ],
+  "rulePackId": "italian-srl-associative-v0",
+  "synthetic": true
+}

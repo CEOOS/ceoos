@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0",
+  "id": "reading-notes",
+  "title": "Reading Notes",
+  "kind": "note",
+  "status": "live",
+  "verticalId": "notes",
+  "folderId": "weekend-plan",
+  "summary": "Synthetic personal notes. Not visible from the Acme Italia Vault.",
+  "payload": {
+    "excerpt": "Placeholder notes for a fictional weekend reading list."
+  }
+}

@@ -1,0 +1,25 @@
+import type {
+  Artifact,
+  ChangeCard,
+  ChatMessage,
+  InboxItem,
+  Manifest,
+  TreeGroup,
+} from "../types";
+
+export interface VaultAdapter {
+  readonly vaultId: string;
+  getManifest(): Promise<Manifest>;
+  listTree(): Promise<TreeGroup[]>;
+  getArtifact(artifactId: string): Promise<Artifact>;
+  assignArtifact(
+    artifactId: string,
+    assignment: { verticalId?: string | null; folderId?: string | null },
+  ): Promise<void>;
+  listInbox(): Promise<InboxItem[]>;
+  listChat(): Promise<ChatMessage[]>;
+  sendChat(text: string): Promise<ChatMessage[]>;
+  getActiveChangeCard(): Promise<ChangeCard | null>;
+  applyChangeCard(cardId: string): Promise<void>;
+  rollbackChangeCard(cardId: string): Promise<void>;
+}

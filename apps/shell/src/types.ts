@@ -1,0 +1,77 @@
+export type EntityKind = "business" | "family" | "personal";
+export type Role = "Owner" | "Admin" | "User" | "Viewer";
+export type ArtifactKind =
+  | "cash-flow-bridge"
+  | "monthly-pnl"
+  | "cpb-radar"
+  | "vat-audit"
+  | "document"
+  | "change-card"
+  | "note";
+
+export interface Manifest {
+  schemaVersion: "0";
+  entity: { id: string; displayName: string; kind: EntityKind };
+  vault: { id: string; adapter: "google-drive" | "s3" | "local"; isolation: "air-gapped" };
+  steward: { botId: string; scope: "single-entity" };
+  uiVersion: string;
+  themeId?: string;
+  verticals: { id: string; name: string; blueprintId?: string }[];
+  folders: { id: string; name: string }[];
+}
+
+export interface Artifact {
+  schemaVersion: "0";
+  id: string;
+  title: string;
+  kind: ArtifactKind;
+  status: "live" | "draft" | "archived";
+  verticalId?: string | null;
+  folderId?: string | null;
+  summary?: string;
+  payload?: Record<string, unknown>;
+}
+
+export interface ChangeCard {
+  schemaVersion: "0";
+  id: string;
+  title: string;
+  authorRole: "Owner";
+  status: "draft" | "preview" | "applied" | "rolled_back";
+  rationale: string;
+  targetPaths: string[];
+  diff: { path: string; before: string; after: string }[];
+  rollback: { uiVersion: string; snapshotPath: string };
+}
+
+export interface InboxItem {
+  id: string;
+  title: string;
+  detail: string;
+  artifactId?: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  role: "user" | "steward";
+  text: string;
+}
+
+export interface VaultSummary {
+  vaultId: string;
+  entityName: string;
+  kind: EntityKind;
+}
+
+export interface TreeGroup {
+  id: string;
+  name: string;
+  kind: "vertical" | "folder" | "unassigned";
+  artifacts: Artifact[];
+}
+
+export interface ThemeMeta {
+  id: string;
+  name: string;
+  css: string;
+}

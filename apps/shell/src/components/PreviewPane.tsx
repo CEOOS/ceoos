@@ -1,0 +1,236 @@
+import type { Artifact, ChangeCard, Manifest, Role } from "../types";
+import { canAssign, canMutateOs } from "../rbac/roles";
+
+interface PreviewPaneProps {
+  artifact: Artifact | null;
+  manifest: Manifest;
+  role: Role;
+  changeCard: ChangeCard | null;
+  onAssign: (assignment: { verticalId?: string | null; folderId?: string | null }) => void;
+  onApply: () => void;
+  onRollback: () => void;
+}
+
+function money(value: number, currency = "EUR"): string {
+  return new Intl.NumberFormat("en-IE", { style: "currency", currency, maximumFractionDigits: 0 }).format(
+    value,
+  );
+}
+
+function AreaChart({ series }: { series: number[] }) {
+  const width = 320;
+  const height = 92;
+  const min = Math.min(...series);
+  const max = Math.max(...series);
+  const span = Math.max(max - min, 1);
+  const points = series.map((value, index) => {
+    const x = (index / Math.max(series.length - 1, 1)) * width;
+    const y = height - ((value - min) / span) * (height - 12) - 6;
+    return `${x},${y}`;
+  });
+  const area = `0,${height} ${points.join(" ")} ${width},${height}`;
+  return (
+    <svg className="spark" viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Cash series">
+      <polygon points={area} className="spark-fill" />
+      <polyline points={points.join(" ")} className="spark-line" />
+    </svg>
+  );
+}
+
+function Radar({ axes }: { axes: { label: string; score: number }[] }) {
+  return (
+    <div className="radar">
+      {axes.map((axis) => (
+        <div key={axis.label} className="radar-row">
+          <span>{axis.label}</span>
+          <div className="radar-track">
+            <div className="radar-fill" style={{ width: `${axis.score}%` }} />
+          </div>
+          <strong>{axis.score}</strong>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function PreviewPane({
+  artifact,
+  manifest,
+  role,
+  changeCard,
+  onAssign,
+  onApply,
+  onRollback,
+}: PreviewPaneProps) {
+  if (!artifact) {
+    return (
+      <aside className="preview">
+        <header className="panel-head">
+          <h2>Preview</h2>
+        </header>
+        <p className="muted">Select an Artifact from the Vault tree.</p>
+      </aside>
+    );
+  }
+
+  const payload = artifact.payload ?? {};
+
+  return (
+    <aside className="preview">
+      <header className="panel-head">
+        <div>
+          <p className="eyebrow">Preview</p>
+          <h2>{artifact.title}</h2>
+        </div>
+        <span className="live-badge">Live · Vault</span>
+      </header>
+
+      <p className="muted">{artifact.summary}</p>
+
+      {artifact.kind === "cash-flow-bridge" && (
+        <section className="card">
+          <div className="metric-row">
+            <div>
+              <span className="muted">Opening</span>
+              <strong>{money(Number(payload.opening ?? 0))}</strong>
+            </div>
+            <div>
+              <span className="muted">Closing</span>
+              <strong>{money(Number(payload.closing ?? 0))}</strong>
+            </div>
+          </div>
+          <AreaChart series={(payload.series as number[]) ?? []} />
+          <ul className="steps">
+            {((payload.steps as { label: string; amount: number }[]) ?? []).map((step) => (
+              <li key={step.label}>
+                <span>{step.label}</span>
+                <span>{money(step.amount)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {artifact.kind === "monthly-pnl" && (
+        <section className="card">
+          <table>
+            <tbody>
+              {((payload.rows as { label: string; amount: number }[]) ?? []).map((row) => (
+                <tr key={row.label}>
+                  <td>{row.label}</td>
+                  <td>{money(row.amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {artifact.kind === "cpb-radar" && (
+        <section className="card">
+          <Radar axes={(payload.axes as { label: string; score: number }[]) ?? []} />
+          <p className="muted">{String(payload.note ?? "")}</p>
+        </section>
+      )}
+
+      {artifact.kind === "vat-audit" && (
+        <section className="card">
+          <ul className="checks">
+            {((payload.checks as { id: string; label: string; result: string }[]) ?? []).map((check) => (
+              <li key={check.id}>
+                <span>{check.label}</span>
+                <em className={check.result === "pass" ? "ok" : "warn"}>{check.result}</em>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {(artifact.kind === "document" || artifact.kind === "note") && (
+        <section className="card doc">
+          <p>{String(payload.excerpt ?? payload.note ?? "Synthetic document preview.")}</p>
+        </section>
+      )}
+
+      {artifact.kind === "change-card" && changeCard && (
+        <section className="card">
+          <p className="eyebrow">Change Card · {changeCard.status}</p>
+          <h3>{changeCard.title}</h3>
+          <p className="muted">{changeCard.rationale}</p>
+          <div className="diff">
+            {changeCard.diff.map((hunk) => (
+              <div key={hunk.path} className="diff-hunk">
+                <code>{hunk.path}</code>
+                <div className="diff-before">- {hunk.before}</div>
+                <div className="diff-after">+ {hunk.after}</div>
+              </div>
+            ))}
+          </div>
+          <p className="muted">
+            Rollback snapshot: {changeCard.rollback.snapshotPath} ({changeCard.rollback.uiVersion})
+          </p>
+          <div className="row-actions">
+            <button type="button" disabled={!canMutateOs(role) || changeCard.status === "applied"} onClick={onApply}>
+              Apply Change Card
+            </button>
+            <button
+              type="button"
+              className="ghost"
+              disabled={!canMutateOs(role) || changeCard.status !== "applied"}
+              onClick={onRollback}
+            >
+              1-click rollback
+            </button>
+          </div>
+          {!canMutateOs(role) && (
+            <p className="muted">Only Owner can apply or roll back `/_OS/` Change Cards. Current role: {role}.</p>
+          )}
+        </section>
+      )}
+
+      <section className="card assign">
+        <p className="eyebrow">Assign to Vertical / Folder</p>
+        <label>
+          Vertical
+          <select
+            disabled={!canAssign(role)}
+            value={artifact.verticalId ?? ""}
+            onChange={(event) =>
+              onAssign({
+                verticalId: event.target.value || null,
+                folderId: artifact.folderId ?? null,
+              })
+            }
+          >
+            <option value="">None</option>
+            {manifest.verticals.map((vertical) => (
+              <option key={vertical.id} value={vertical.id}>
+                {vertical.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Folder
+          <select
+            disabled={!canAssign(role)}
+            value={artifact.folderId ?? ""}
+            onChange={(event) =>
+              onAssign({
+                verticalId: artifact.verticalId ?? null,
+                folderId: event.target.value || null,
+              })
+            }
+          >
+            <option value="">None</option>
+            {manifest.folders.map((folder) => (
+              <option key={folder.id} value={folder.id}>
+                {folder.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </section>
+    </aside>
+  );
+}

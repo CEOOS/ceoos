@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0",
+  "id": "unassigned-receipts",
+  "title": "Unassigned Receipts Pack",
+  "kind": "document",
+  "status": "draft",
+  "verticalId": null,
+  "folderId": null,
+  "summary": "Synthetic receipts waiting for Vertical or Folder assignment.",
+  "payload": {
+    "pages": 1,
+    "excerpt": "Demo receipts from Demo Supplier Beta. Assign this Artifact to Finance or Q4 Closing."
+  }
+}

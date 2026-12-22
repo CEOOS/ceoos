@@ -1,0 +1,17 @@
+:root,
+[data-theme="minimal-slate"] {
+  --ceoos-bg: #0e141b;
+  --ceoos-surface: #16202a;
+  --ceoos-surface-2: #1c2833;
+  --ceoos-border: rgba(148, 163, 184, 0.18);
+  --ceoos-text: #e8eef4;
+  --ceoos-text-muted: #94a3b8;
+  --ceoos-accent: #7dd3fc;
+  --ceoos-accent-soft: rgba(125, 211, 252, 0.14);
+  --ceoos-danger: #fb7185;
+  --ceoos-warning: #fcd34d;
+  --ceoos-radius: 8px;
+  --ceoos-font-sans: "Sora", "Segoe UI", sans-serif;
+  --ceoos-font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ceoos-shadow: 0 12px 28px rgba(2, 8, 16, 0.4);
+}

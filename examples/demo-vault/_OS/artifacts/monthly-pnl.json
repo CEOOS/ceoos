@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0",
+  "id": "monthly-pnl",
+  "title": "Monthly P&L",
+  "kind": "monthly-pnl",
+  "status": "live",
+  "verticalId": "finance",
+  "folderId": null,
+  "summary": "Synthetic monthly profit and loss for Acme Italia S.r.l.",
+  "payload": {
+    "currency": "EUR",
+    "period": "2026-11",
+    "rows": [
+      { "label": "Revenue", "amount": 45000 },
+      { "label": "Cost of goods", "amount": -12000 },
+      { "label": "Gross profit", "amount": 33000 },
+      { "label": "Operating expenses", "amount": -16000 },
+      { "label": "EBITDA", "amount": 17000 }
+    ]
+  }
+}

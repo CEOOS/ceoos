@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/change-card.schema.json",
+  "title": "ceoos Change Card",
+  "description": "Owner-only declarative /_OS/ mutation with preview diff and rollback snapshot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "authorRole", "status", "rationale", "targetPaths", "diff", "rollback"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "authorRole": { "const": "Owner" },
+    "status": { "enum": ["draft", "preview", "applied", "rolled_back"] },
+    "rationale": { "type": "string", "minLength": 1 },
+    "targetPaths": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^/_OS/" }
+    },
+    "diff": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "before", "after"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "before": { "type": "string" },
+          "after": { "type": "string" }
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uiVersion", "snapshotPath"],
+      "properties": {
+        "uiVersion": { "type": "string", "minLength": 1 },
+        "snapshotPath": { "type": "string", "pattern": "^/_OS/ui_versions/" }
+      }
+    }
+  }
+}

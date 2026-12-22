@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0",
+  "id": "cpb-radar",
+  "title": "CPB Radar",
+  "kind": "cpb-radar",
+  "status": "live",
+  "verticalId": "finance",
+  "folderId": null,
+  "summary": "Synthetic Cash / Profit / Burn radar for Acme Italia S.r.l.",
+  "payload": {
+    "axes": [
+      { "id": "cash", "label": "Cash", "score": 72 },
+      { "id": "profit", "label": "Profit", "score": 64 },
+      { "id": "burn", "label": "Burn", "score": 41 }
+    ],
+    "note": "Scores are fictional 0-100 demo indices."
+  }
+}

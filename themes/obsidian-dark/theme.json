@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0",
+  "id": "obsidian-dark",
+  "name": "Obsidian",
+  "version": "0.1.0",
+  "author": "ceoos",
+  "tokensCss": "tokens.css",
+  "tokens": {
+    "bg": "#0B0D10",
+    "surface": "#111418",
+    "surface2": "#171B21",
+    "border": "rgba(255,255,255,0.08)",
+    "text": "#F4F7FA",
+    "textMuted": "#9AA3AD",
+    "accent": "#34D399",
+    "accentSoft": "rgba(52,211,153,0.14)",
+    "danger": "#F87171",
+    "warning": "#FBBF24",
+    "radius": "12px"
+  }
+}
