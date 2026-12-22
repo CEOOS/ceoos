@@ -40,6 +40,59 @@ a {
     var(--ceoos-bg);
 }
 
+.login-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, var(--ceoos-accent-soft), transparent 50%),
+    var(--ceoos-bg);
+}
+
+.login-card {
+  width: min(440px, 100%);
+  padding: 28px;
+  background: var(--ceoos-surface);
+  border: 1px solid var(--ceoos-border);
+  border-radius: var(--ceoos-radius);
+  box-shadow: var(--ceoos-shadow);
+}
+
+.login-card h1 {
+  margin: 18px 0 8px;
+  font-size: 28px;
+}
+
+.login-providers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.login-providers button,
+.sign-out {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ceoos-border);
+  background: var(--ceoos-surface-2);
+}
+
+.login-providers button {
+  background: var(--ceoos-accent);
+  color: #04110c;
+  font-weight: 600;
+  border: 0;
+}
+
+.sign-out {
+  width: auto;
+  white-space: nowrap;
+  align-self: flex-end;
+}
+
 .desktop {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr) 360px;
@@ -623,9 +676,14 @@ th:last-child {
 
 .mobile-tools {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   padding-top: 12px;
+}
+
+.mobile-tools .sign-out {
+  grid-column: 1 / -1;
+  width: 100%;
 }
 
 .mobile-main {

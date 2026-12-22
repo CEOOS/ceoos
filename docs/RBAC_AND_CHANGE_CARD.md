@@ -4,11 +4,11 @@ ceoos treats identity, privacy, and `/_OS/` mutation as first-class governance.
 
 Community Edition is single-user and Owner-only. Multi-user RBAC, invites, and 100% private per-user chats for invited members are Unlimited Edition capabilities. The public Shell prototype can simulate the four roles locally.
 
-## Login with Grok
+## Login with Grok, Claude, or ChatGPT
 
-Users authenticate with **Login with Grok**. The Shell receives a user identity and a set of Vault memberships. Unauthenticated sessions cannot list Vaults, open Artifacts, or send chat.
+Users authenticate with **Grok**, **Claude**, or **ChatGPT**. The Shell receives a user identity and a set of Vault memberships. Unauthenticated sessions cannot list Vaults, open Artifacts, or send chat.
 
-The prototype Shell simulates a signed-in session so the rest of the governance model can be exercised locally. Production Shell builds must gate every Vault read on a valid Grok session.
+The prototype Shell shows a login entry with those three providers, then simulates a signed-in session so the rest of the governance model can be exercised locally. Production Shell builds must gate every Vault read on a valid provider session. Chats remain 100% private per user. Only the Owner can apply `/_OS/` Change Cards.
 
 ## 100% private per-user chats
 

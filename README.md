@@ -2,7 +2,7 @@
 
 **ceoos.org is the operating system for every CEO managing business, family, and personal life.**
 
-**ceoos** is an **Open-Spec & Source-Available Core** for Vault-First entity operations. Companies, families, and individuals keep raw files, rules, Artifacts, and declarative `/_OS/` specs in a sovereign Vault (Google Drive, S3, or local disk). One Entity maps to one Steward Bot. Vaults are air-gapped: Business, Family, and Personal data never mix.
+**ceoos** is an **Open-Spec & Source-Available Core** for Vault-First entity operations. It is an AI-driven operating system for **1-man AI-driven companies** and lean CEOs that removes traditional support-function overhead, and for **1-person creator businesses**. Companies, families, and individuals keep raw files, rules, Artifacts, and declarative `/_OS/` specs in a sovereign Vault (Google Drive, S3, or local disk). One Entity maps to one Steward Bot. Vaults are air-gapped: Business, Family, and Personal data never mix.
 
 - Site: [ceoos.org](https://ceoos.org)
 - Blueprints: [ceoos.org/blueprints](https://ceoos.org/blueprints)
@@ -43,7 +43,7 @@ flowchart TB
   end
 
   subgraph Shell["UI Shell"]
-    Auth["Login with Grok"]
+    Auth["Login with Grok, Claude, or ChatGPT"]
     RBAC["RBAC: Owner / Admin / User / Viewer"]
     Chat["100% private per-user chats"]
     Preview["Preview · Change Card · Rollback"]
@@ -65,7 +65,7 @@ flowchart TB
 
 1. **Strict air-gapped Vault isolation.** Data across Vaults never crosses, mixes, or aggregates. Bridges operate strictly intra-Vault inside a single Entity.
 2. **Vault-First, zero lock-in.** Raw files, rules, Artifacts, and `/_OS/` live in the Entity Vault. `1 Entity = 1 Steward Bot`.
-3. **Auth, privacy, and governance.** Login with Grok, 100% private per-user chats, and 4-role RBAC. Only the **Owner** can self-modify `/_OS/` through a declarative **Change Card** with preview diff and 1-click rollback (`/_OS/ui_versions/`).
+3. **Auth, privacy, and governance.** Login with Grok, Claude, or ChatGPT, 100% private per-user chats, and 4-role RBAC. Only the **Owner** can self-modify `/_OS/` through a declarative **Change Card** with preview diff and 1-click rollback (`/_OS/ui_versions/`).
 4. **UI Shell.** Obsidian Dark desktop 3-column layout and a mobile 4-tab bottom bar, with pluggable Community Themes in `/themes`.
 5. **4-pillar ecosystem.** Core OS, Community Vertical Blueprints, Artifact & Rule Packs, and Community Themes.
 
@@ -73,9 +73,9 @@ flowchart TB
 
 | | Community Edition | Unlimited Edition |
 | --- | --- | --- |
-| Availability | Free, public [`github.com/ceoos/ceoos`](https://github.com/ceoos/ceoos) | Paid, private commercial control plane `ceoos-unlimited` |
-| Entities and Vaults | 1 Business Vault + 1 Family Vault + 1 Personal Vault, all strictly air-gapped | Unlimited Entities and Vaults |
-| Users | Single-user, Owner only; no inviting external users | Multi-user RBAC (`Owner`, `Admin`, `User`, `Viewer`) with invites and 100% private per-user chats |
+| Availability | Free, public [`github.com/ceoos/ceoos`](https://github.com/ceoos/ceoos) | **$9/month** (or EUR/GBP local equivalent), private commercial control plane `ceoos-unlimited` |
+| Entities and Vaults | 1 Business Vault + 1 Family Vault + 1 Personal Vault, all strictly air-gapped, single-user | Up to **5 entities** (including Family and Personal Vaults), plus **$4/month** for each additional entity |
+| Users | Single-user, Owner only; no inviting external users | Multi-user 4-role RBAC (`Owner`, `Admin`, `User`, `Viewer`) with invites and 100% private per-user chats |
 | Storage | Direct sovereign Vault storage (local / Google Drive / S3) | Direct sovereign Vault storage, plus the commercial control plane |
 | Specs and ecosystem | Full access to `/_OS/` specs, Community Vertical Blueprints, and Community Themes | Same open specs, blueprints, and themes |
 | Governance extras | Owner Change Card flow in the public Shell prototype | Signed Change Card audit trail |
@@ -131,7 +131,7 @@ npm --prefix apps/shell run build
 | Doc | Purpose |
 | --- | --- |
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Vault-First `/_OS/` layout, isolation, VaultAdapter, edition boundary |
-| [docs/RBAC_AND_CHANGE_CARD.md](./docs/RBAC_AND_CHANGE_CARD.md) | Login with Grok, private chats, RBAC, Change Card lifecycle |
+| [docs/RBAC_AND_CHANGE_CARD.md](./docs/RBAC_AND_CHANGE_CARD.md) | Login with Grok, Claude, or ChatGPT, private chats, RBAC, Change Card lifecycle |
 | [docs/UI_SHELL.md](./docs/UI_SHELL.md) | Desktop / mobile interaction spec and theme token contract |
 | [docs/LOCALIZATION_AND_TAXONOMIES.md](./docs/LOCALIZATION_AND_TAXONOMIES.md) | Decoupled UI language vs Vault jurisdiction and statutory taxonomies |
 | [specs/v0/](./specs/v0/) | Declarative JSON Schemas |

@@ -48,6 +48,12 @@ type Messages = {
   medium: string;
   low: string;
   inboxDetails: string;
+  signIn: string;
+  signInHint: string;
+  continueWith: string;
+  loginPrivacy: string;
+  signedInWith: string;
+  signOut: string;
 };
 
 const MESSAGES: Record<UiLocale, Messages> = {
@@ -85,6 +91,12 @@ const MESSAGES: Record<UiLocale, Messages> = {
     medium: "Medium",
     low: "Low",
     inboxDetails: "Inbox details",
+    signIn: "Sign in",
+    signInHint: "Continue with Grok, Claude, or ChatGPT.",
+    continueWith: "Continue with",
+    loginPrivacy: "Chats stay 100% private per user. Only the Owner can apply /_OS/ Change Cards.",
+    signedInWith: "Signed in with",
+    signOut: "Sign out",
   },
   it: {
     theme: "Tema",
@@ -120,6 +132,12 @@ const MESSAGES: Record<UiLocale, Messages> = {
     medium: "Media",
     low: "Bassa",
     inboxDetails: "Dettagli posta",
+    signIn: "Accedi",
+    signInHint: "Continua con Grok, Claude o ChatGPT.",
+    continueWith: "Continua con",
+    loginPrivacy: "Le chat restano private per utente. Solo l'Owner può applicare le Change Card /_OS/.",
+    signedInWith: "Accesso con",
+    signOut: "Esci",
   },
   fr: {
     theme: "Thème",
@@ -155,6 +173,12 @@ const MESSAGES: Record<UiLocale, Messages> = {
     medium: "Moyenne",
     low: "Basse",
     inboxDetails: "Détails de la boîte",
+    signIn: "Connexion",
+    signInHint: "Continuer avec Grok, Claude ou ChatGPT.",
+    continueWith: "Continuer avec",
+    loginPrivacy: "Les chats restent privés par utilisateur. Seul l'Owner peut appliquer les Change Cards /_OS/.",
+    signedInWith: "Connecté avec",
+    signOut: "Déconnexion",
   },
   es: {
     theme: "Tema",
@@ -190,6 +214,12 @@ const MESSAGES: Record<UiLocale, Messages> = {
     medium: "Media",
     low: "Baja",
     inboxDetails: "Detalles de bandeja",
+    signIn: "Entrar",
+    signInHint: "Continúa con Grok, Claude o ChatGPT.",
+    continueWith: "Continuar con",
+    loginPrivacy: "Los chats son privados por usuario. Solo el Owner puede aplicar Change Cards /_OS/.",
+    signedInWith: "Sesión con",
+    signOut: "Salir",
   },
   "pt-BR": {
     theme: "Tema",
@@ -225,6 +255,12 @@ const MESSAGES: Record<UiLocale, Messages> = {
     medium: "Média",
     low: "Baixa",
     inboxDetails: "Detalhes da caixa",
+    signIn: "Entrar",
+    signInHint: "Continue com Grok, Claude ou ChatGPT.",
+    continueWith: "Continuar com",
+    loginPrivacy: "Os chats permanecem privados por usuário. Somente o Owner pode aplicar Change Cards /_OS/.",
+    signedInWith: "Conectado com",
+    signOut: "Sair",
   },
   de: {
     theme: "Thema",
@@ -260,6 +296,12 @@ const MESSAGES: Record<UiLocale, Messages> = {
     medium: "Mittel",
     low: "Niedrig",
     inboxDetails: "Eingangsdetails",
+    signIn: "Anmelden",
+    signInHint: "Weiter mit Grok, Claude oder ChatGPT.",
+    continueWith: "Weiter mit",
+    loginPrivacy: "Chats bleiben privat pro Nutzer. Nur der Owner kann /_OS/-Change Cards anwenden.",
+    signedInWith: "Angemeldet mit",
+    signOut: "Abmelden",
   },
 };
 

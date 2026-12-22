@@ -2,6 +2,8 @@
 
 The UI Shell is the human surface of ceoos. It is a responsive web app with an Obsidian Dark default aesthetic and pluggable Community Themes.
 
+Unauthenticated sessions see a login entry with **Grok**, **Claude**, and **ChatGPT**. After sign-in, chats stay private per user and only the Owner can apply `/_OS/` Change Cards.
+
 Default surfaces:
 
 - background `#0B0D10`

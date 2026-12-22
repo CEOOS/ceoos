@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewPane } from "./components/PreviewPane";
 import { PulsePane } from "./components/PulsePane";
+import { LoginScreen, type LlmProvider } from "./components/LoginScreen";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { canChat, ROLES } from "./rbac/roles";
 import {
@@ -42,6 +43,7 @@ export default function App() {
   const [themeId, setThemeId] = useState(THEMES[0].id);
   const [themeName, setThemeName] = useState(THEMES[0].name);
   const [uiLocale, setUiLocale] = useState<UiLocale>("en");
+  const [provider, setProvider] = useState<LlmProvider | null>(null);
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [tree, setTree] = useState<TreeGroup[]>([]);
   const [artifact, setArtifact] = useState<Artifact | null>(null);
@@ -252,7 +254,7 @@ export default function App() {
         onChange={(event) => setDraft(event.target.value)}
         placeholder={
           canChat(role)
-            ? `Ask Grok inside ${entityName}${/\bvault\b/i.test(entityName) ? "" : " Vault"}... ⌘K`
+            ? `Ask ${provider ?? "Grok"} inside ${entityName}${/\bvault\b/i.test(entityName) ? "" : " Vault"}... ⌘K`
             : copy.viewerChat
         }
       />
@@ -295,6 +297,10 @@ export default function App() {
     />
   );
 
+  if (!provider) {
+    return <LoginScreen uiLocale={uiLocale} onLogin={setProvider} />;
+  }
+
   if (isMobile) {
     return (
       <div className="shell mobile">
@@ -335,6 +341,9 @@ export default function App() {
               </option>
             ))}
           </select>
+          <button type="button" className="ghost sign-out" onClick={() => setProvider(null)}>
+            {copy.signedInWith} {provider} · {copy.signOut}
+          </button>
         </div>
         {(mobileTab === "chat" || mobileTab === "inbox") && (
           <div className="segmented">
@@ -480,6 +489,9 @@ export default function App() {
                 ))}
               </select>
             </label>
+            <button type="button" className="ghost sign-out" onClick={() => setProvider(null)}>
+              {copy.signedInWith} {provider} · {copy.signOut}
+            </button>
           </div>
         </header>
         <div className="tabs">
