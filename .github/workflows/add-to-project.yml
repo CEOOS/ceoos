@@ -1,0 +1,31 @@
+name: "Add to ceoos Project #1"
+
+on:
+  issues:
+    types: [opened, reopened]
+  pull_request:
+    types: [opened, reopened]
+
+jobs:
+  add-to-project:
+    name: "Add issue or PR to ceoos Project #1"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check ADD_TO_PROJECT_PAT secret
+        id: check
+        env:
+          PAT: ${{ secrets.ADD_TO_PROJECT_PAT }}
+        run: |
+          if [ -n "$PAT" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Set org secret ADD_TO_PROJECT_PAT to enable real-time sync to https://github.com/orgs/ceoos/projects/1."
+          fi
+
+      - name: "Add to Project #1"
+        if: steps.check.outputs.configured == 'true'
+        uses: actions/add-to-project@v1.0.2
+        with:
+          project-url: https://github.com/orgs/ceoos/projects/1
+          github-token: ${{ secrets.ADD_TO_PROJECT_PAT }}
