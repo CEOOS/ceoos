@@ -4,13 +4,11 @@
  */
 import { localizedLabel, t, type UiLocale } from "../i18n/messages";
 import type { Routine } from "../types";
-import { FlowSwimlanes } from "./FlowSwimlanes";
 
 interface RoutinesPaneProps {
   routines: Routine[];
   selectedRoutineId: string | null;
   uiLocale: UiLocale;
-  selectedStepId?: string | null;
   onSelect: (routine: Routine) => void;
   onRun: (routineId: string) => void;
 }
@@ -34,13 +32,11 @@ export function runStatusLabel(status: Routine["lastRun"]["status"], uiLocale: U
 export function RoutinesPane({
   routines,
   selectedRoutineId,
-  selectedStepId,
   uiLocale,
   onSelect,
   onRun,
 }: RoutinesPaneProps) {
   const copy = t(uiLocale);
-  const selected = routines.find((item) => item.id === selectedRoutineId) ?? null;
 
   return (
     <div className="routines-pane">
@@ -68,18 +64,6 @@ export function RoutinesPane({
           </li>
         ))}
       </ul>
-      {selected?.mode === "flow" && (
-        <section className="card swimlane-board">
-          <p className="eyebrow">{copy.swimlanes}</p>
-          <FlowSwimlanes routine={selected} uiLocale={uiLocale} selectedStepId={selectedStepId} />
-        </section>
-      )}
-      {selected?.mode === "textual" && selected.textual && (
-        <section className="card">
-          <p className="eyebrow">{copy.textual}</p>
-          <p>{selected.textual.instructions}</p>
-        </section>
-      )}
     </div>
   );
 }

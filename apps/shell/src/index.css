@@ -303,24 +303,22 @@ a {
 
 .swimlanes {
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
   gap: 8px;
   min-width: 0;
 }
 
 .swimlane-wrap {
   display: flex;
-  align-items: stretch;
+  flex-direction: column;
   gap: 8px;
-  flex: 1 1 0;
   min-width: 0;
 }
 
 .swimlane {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 10px;
   min-width: 0;
   padding: 10px;
   border: 1px solid var(--ceoos-border);
@@ -361,7 +359,13 @@ a {
   place-items: center;
   color: var(--ceoos-accent);
   font-size: 16px;
-  flex: 0 0 auto;
+  transform: rotate(90deg);
+}
+
+.flow-node strong,
+.flow-node p {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .assignee-badge {
@@ -419,16 +423,8 @@ a {
 }
 
 @media (max-width: 960px) {
-  .swimlanes {
-    flex-direction: column;
-  }
-
-  .swimlane-wrap {
-    flex-direction: column;
-  }
-
-  .swimlane-arrow {
-    transform: rotate(90deg);
+  .swimlane {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -504,6 +500,29 @@ a {
 
 .pulse-inbox button.active {
   background: var(--ceoos-accent-soft);
+}
+
+.pulse-inbox li > button:first-child {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.pulse-inbox .discuss {
+  width: auto;
+  flex: 0 0 auto;
+}
+
+.inbox-detail strong,
+.inbox-detail > span,
+.inbox-detail .inbox-meta {
+  display: block;
+}
+
+.inbox-meta {
+  flex-wrap: wrap;
+  justify-content: flex-start;
 }
 
 .discuss {

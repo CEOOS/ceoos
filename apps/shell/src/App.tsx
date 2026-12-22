@@ -370,7 +370,6 @@ export default function App() {
     <RoutinesPane
       routines={routines}
       selectedRoutineId={selectedRoutineId}
-      selectedStepId={selectedStepId}
       uiLocale={uiLocale}
       onSelect={(routine) => {
         setSelectedStepId(null);
@@ -508,7 +507,11 @@ export default function App() {
   }
 
   return (
-    <div className={`shell desktop ${selectedRoutine?.mode === "flow" ? "routine-flow" : ""}`}>
+    <div
+      className={`shell desktop ${
+        centerTab === "routines" && selectedRoutine?.mode === "flow" ? "routine-flow" : ""
+      }`}
+    >
       <aside className="left">
         <div className="brand-block">
           <p className="brand">ceoos</p>
