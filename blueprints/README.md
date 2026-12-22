@@ -1,6 +1,6 @@
 # Community Vertical Blueprints
 
-Vertical Blueprints are reusable `/_OS/` starting points for an Entity Vault. They are published for discovery at [ceoos.org/blueprints](https://ceoos.org/blueprints).
+Vertical Blueprints are reusable `/_OS/` starting points for an Entity Vault. Files in `blueprints/` are licensed under Apache-2.0; see [`LICENSE`](./LICENSE). They are published for discovery at [ceoos.org/blueprints](https://ceoos.org/blueprints).
 
 A Blueprint never contains live Vault data. Installing a Blueprint copies declarative Verticals, Rule Packs, and Artifact definitions into **one** Vault.
 

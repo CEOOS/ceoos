@@ -2,14 +2,17 @@
 
 **ceoos.org is the operating system for every CEO managing business, family, and personal life.**
 
-**ceoos** is an open-source, Vault-First operating system for entities — companies, families, and individuals. Each Entity keeps its raw files, rules, Artifacts, and declarative `/_OS/` specs in a sovereign Vault (Google Drive, S3, or local disk). One Entity maps to one Steward Bot. Vaults are air-gapped: Business, Family, and Personal data never mix.
+**ceoos** is an **Open-Spec & Source-Available Core** for Vault-First entity operations. Companies, families, and individuals keep raw files, rules, Artifacts, and declarative `/_OS/` specs in a sovereign Vault (Google Drive, S3, or local disk). One Entity maps to one Steward Bot. Vaults are air-gapped: Business, Family, and Personal data never mix.
 
 - Site: [ceoos.org](https://ceoos.org)
 - Blueprints: [ceoos.org/blueprints](https://ceoos.org/blueprints)
 - Source: [github.com/ceoos/ceoos](https://github.com/ceoos/ceoos)
-- License: [Apache-2.0](./LICENSE)
+- Core license: [Elastic License 2.0](./LICENSE) (source-available)
+- Open specs, blueprints, and themes: Apache-2.0
 
 > **Public repository.** Every example in this repo uses clearly synthetic placeholder data such as **Acme Italia S.r.l.** and **Demo Personal Vault**. Do not commit real company, financial, tax, banking, or personal data.
+
+The core application is **source-available** under ELv2. It is not offered as OSI Open Source. The `/_OS/` schemas, Vertical Blueprints, and Community Themes are **Open Specs** under Apache-2.0.
 
 ## Architecture
 
@@ -56,15 +59,29 @@ flowchart TB
 4. **UI Shell.** Obsidian Dark desktop 3-column layout and a mobile 4-tab bottom bar, with pluggable Community Themes in `/themes`.
 5. **4-pillar ecosystem.** Core OS, Community Vertical Blueprints, Artifact & Rule Packs, and Community Themes.
 
+## Community vs Unlimited Edition
+
+| | Community Edition | Unlimited Edition |
+| --- | --- | --- |
+| Availability | Free, public [`github.com/ceoos/ceoos`](https://github.com/ceoos/ceoos) | Paid, private commercial control plane `ceoos-unlimited` |
+| Entities and Vaults | 1 Business Vault + 1 Family Vault + 1 Personal Vault, all strictly air-gapped | Unlimited Entities and Vaults |
+| Users | Single-user, Owner only; no inviting external users | Multi-user RBAC (`Owner`, `Admin`, `User`, `Viewer`) with invites and 100% private per-user chats |
+| Storage | Direct sovereign Vault storage (local / Google Drive / S3) | Direct sovereign Vault storage, plus the commercial control plane |
+| Specs and ecosystem | Full access to `/_OS/` specs, Community Vertical Blueprints, and Community Themes | Same open specs, blueprints, and themes |
+| Governance extras | Owner Change Card flow in the public Shell prototype | Signed Change Card audit trail |
+| LLM access | Local / Shell interaction with the active Vault | Official LLM Skill / MCP Gateway (`mcp.ceoos.org`) for Grok, Claude, ChatGPT, and other preferred LLMs, with server-enforced air-gapped isolation |
+
+The public UI Shell prototype can simulate Unlimited roles locally so RBAC gates can be exercised. Community Edition remains single-user and Owner-only.
+
 ## Repository layout
 
 ```
 docs/                 Architecture, RBAC / Change Card, UI Shell specs
-specs/v0/             JSON Schemas for /_OS/ and community packs
-themes/               Community Themes (Obsidian Dark default)
-blueprints/           Vertical Blueprints (synthetic Italian S.r.l. reference)
+specs/v0/             JSON Schemas for /_OS/ and community packs (Apache-2.0)
+themes/               Community Themes (Apache-2.0)
+blueprints/           Vertical Blueprints (Apache-2.0)
 examples/             Bundled synthetic Demo Vaults for the UI Shell
-apps/shell/           Runnable React + TypeScript UI Shell prototype
+apps/shell/           Source-available React + TypeScript UI Shell (ELv2)
 ```
 
 ## Quickstart — UI Shell
@@ -102,7 +119,7 @@ npm --prefix apps/shell run build
 
 | Doc | Purpose |
 | --- | --- |
-| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Vault-First `/_OS/` layout, isolation, VaultAdapter |
+| [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Vault-First `/_OS/` layout, isolation, VaultAdapter, edition boundary |
 | [docs/RBAC_AND_CHANGE_CARD.md](./docs/RBAC_AND_CHANGE_CARD.md) | Login with Grok, private chats, RBAC, Change Card lifecycle |
 | [docs/UI_SHELL.md](./docs/UI_SHELL.md) | Desktop / mobile interaction spec and theme token contract |
 | [specs/v0/](./specs/v0/) | Declarative JSON Schemas |
@@ -119,8 +136,22 @@ npm --prefix apps/shell run build
 
 ## Contributing
 
-Read [CONTRIBUTING.md](./CONTRIBUTING.md). All contributions must use synthetic data and preserve Vault isolation.
+Read [CONTRIBUTING.md](./CONTRIBUTING.md) and [CLA.md](./CLA.md). External pull requests require CLA acceptance before merge. All contributions must use synthetic data and preserve Vault isolation.
 
-## License
+## Licensing & Trademarks
 
-Apache License 2.0. See [LICENSE](./LICENSE).
+| Path | License |
+| --- | --- |
+| Core application (`apps/shell/`, root packages) | [Elastic License 2.0](./LICENSE) — Copyright (c) 2026 TYNK SRL |
+| [`specs/`](./specs/) | [Apache-2.0](./specs/LICENSE) |
+| [`blueprints/`](./blueprints/) | [Apache-2.0](./blueprints/LICENSE) |
+| [`themes/`](./themes/) | [Apache-2.0](./themes/LICENSE) |
+
+Also read:
+
+- [NOTICE](./NOTICE) — copyright, split licensing, third-party attribution
+- [TRADEMARKS.md](./TRADEMARKS.md) — `ceoos`, `CEO OS`, `ceoos.org`, and `TYNK SRL`
+- [CLA.md](./CLA.md) — Individual and Corporate Contributor License Agreement
+- [SECURITY.md](./SECURITY.md) — vulnerability disclosure
+
+The software is provided **AS-IS**, without warranty of any kind, as stated in the applicable license. TYNK SRL is not liable for damages arising from use of the software, except where liability cannot be excluded by law.

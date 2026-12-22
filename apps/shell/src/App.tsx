@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Elastic-2.0
+ */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewPane } from "./components/PreviewPane";
 import { useMediaQuery } from "./hooks/useMediaQuery";

@@ -2,6 +2,8 @@
 
 ceoos treats identity, privacy, and `/_OS/` mutation as first-class governance.
 
+Community Edition is single-user and Owner-only. Multi-user RBAC, invites, and 100% private per-user chats for invited members are Unlimited Edition capabilities. The public Shell prototype can simulate the four roles locally.
+
 ## Login with Grok
 
 Users authenticate with **Login with Grok**. The Shell receives a user identity and a set of Vault memberships. Unauthenticated sessions cannot list Vaults, open Artifacts, or send chat.

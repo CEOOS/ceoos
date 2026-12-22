@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Elastic-2.0
+ */
 import type { Artifact, ChangeCard, Manifest, Role } from "../types";
 import { canAssign, canMutateOs } from "../rbac/roles";
 

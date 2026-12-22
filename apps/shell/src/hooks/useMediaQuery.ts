@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Elastic-2.0
+ */
 import { useEffect, useState } from "react";
 
 export function useMediaQuery(query: string): boolean {

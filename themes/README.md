@@ -1,6 +1,6 @@
 # Community Themes
 
-ceoos themes are pluggable token packs hosted in this directory. The UI Shell loads `tokens.css` at runtime and labels the selector with the theme `name`.
+ceoos themes are pluggable token packs hosted in this directory. Files in `themes/` are licensed under Apache-2.0; see [`LICENSE`](./LICENSE). The UI Shell loads `tokens.css` at runtime and labels the selector with the theme `name`.
 
 ## Official themes
 

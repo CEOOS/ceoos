@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Elastic-2.0
+ */
 import obsidianMeta from "@themes/obsidian-dark/theme.json";
 import slateMeta from "@themes/minimal-slate/theme.json";
 import obsidianCss from "@themes/obsidian-dark/tokens.css?raw";

@@ -1,6 +1,26 @@
 # Contributing to ceoos
 
-Thank you for contributing. ceoos is a public repository. Every pull request must preserve Vault isolation, privacy, and the Vault-First contract.
+Thank you for contributing. ceoos is a public **Open-Spec & Source-Available Core** repository. Every pull request must preserve Vault isolation, privacy, and the Vault-First contract.
+
+## Split licensing
+
+- Core application (`apps/shell/`, root packages): Elastic License 2.0. See [`LICENSE`](./LICENSE).
+- Open specs, blueprints, and themes (`specs/`, `blueprints/`, `themes/`): Apache-2.0. See the `LICENSE` file in each directory.
+- Details: [`NOTICE`](./NOTICE).
+
+Do not describe the ELv2 core as OSI Open Source.
+
+## Contributor License Agreement
+
+External contributions require acceptance of [`CLA.md`](./CLA.md) before merge. The CLA grants TYNK SRL a perpetual, worldwide, irrevocable, royalty-free, sublicensable license, including commercial relicensing rights for ceoos Unlimited.
+
+State the following in the pull request:
+
+```text
+I have read and agree to the ceoos CLA (CLA.md). I am legally entitled to grant the licenses in that agreement.
+```
+
+Corporate contributors must use the Corporate CLA path in `CLA.md`.
 
 ## Ground rules
 
@@ -9,16 +29,18 @@ Thank you for contributing. ceoos is a public repository. Every pull request mus
 - **Vault-First.** Specs, rules, Artifacts, and UI versions belong in the Entity `/_OS/` tree, not in a proprietary sidecar.
 - **Owner-only `/_OS/` mutation.** Self-modification of `/_OS/` goes through a Change Card with preview diff and 1-click rollback.
 - **Conventional commits.** Use `feat`, `fix`, `chore`, `docs`, `refactor`, or `test`.
+- **No trademark grant.** See [`TRADEMARKS.md`](./TRADEMARKS.md).
 
 ## Ways to contribute
 
-### 1. Core OS
+### 1. Source-available core
 
-Core OS lives in `apps/shell/`, `docs/`, and `specs/v0/`.
+The core lives in `apps/shell/` and related root packages. `docs/` describes the contracts.
 
 1. Open an issue describing the change.
 2. Keep pull requests focused.
-3. Run:
+3. Accept the CLA.
+4. Run:
 
    ```bash
    npm install
@@ -28,11 +50,11 @@ Core OS lives in `apps/shell/`, `docs/`, and `specs/v0/`.
    npm --prefix apps/shell run build
    ```
 
-4. If you change the Shell UI, verify desktop 3-column and mobile bottom-bar layouts.
+5. If you change the Shell UI, verify desktop 3-column and mobile bottom-bar layouts.
 
 ### 2. Community Vertical Blueprints
 
-Blueprints live under `blueprints/<slug>/` and are listed at [ceoos.org/blueprints](https://ceoos.org/blueprints).
+Blueprints live under `blueprints/<slug>/` and are listed at [ceoos.org/blueprints](https://ceoos.org/blueprints). They are Apache-2.0.
 
 A blueprint directory should contain:
 
@@ -57,7 +79,7 @@ Validate packs with `npm run validate`.
 
 ### 4. Community Themes
 
-Themes live under `themes/<slug>/`:
+Themes live under `themes/<slug>/` and are Apache-2.0:
 
 - `theme.json` — validates against `specs/v0/theme.schema.json`
 - `tokens.css` — CSS custom properties matching the token contract in `docs/UI_SHELL.md`
@@ -76,13 +98,15 @@ against `specs/v0/*.schema.json`.
 
 ## Pull request checklist
 
+- [ ] CLA accepted
 - [ ] No real or confidential data
 - [ ] Vault isolation preserved
+- [ ] Correct license headers / directory LICENSE respected
 - [ ] Schemas updated if the `/_OS/` contract changed
 - [ ] `npm run validate` passes
 - [ ] Shell typecheck and production build pass when UI code changed
 - [ ] Docs updated when behavior or contracts changed
 
-## Code of conduct
+## Security and conduct
 
-Be precise, respectful, and privacy-preserving. Security issues that could leak Vault data should be reported privately to the maintainers rather than filed as public issues with exploit details.
+Report vulnerabilities privately as described in [`SECURITY.md`](./SECURITY.md). Be precise, respectful, and privacy-preserving.

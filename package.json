@@ -2,8 +2,8 @@
   "name": "ceoos",
   "version": "0.1.0",
   "private": true,
-  "description": "ceoos — Vault-First operating system for entities. Public open-source repository.",
-  "license": "Apache-2.0",
+  "description": "ceoos — Open-Spec and Source-Available Core for Vault-First entity operations.",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "validate": "node specs/v0/validate.mjs",

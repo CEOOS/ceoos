@@ -2,6 +2,8 @@
 
 ceoos is **Vault-First**. The Entity Vault is the system of record. The UI Shell, Steward Bot, and adapters are replaceable clients of that Vault.
 
+The public repository is an **Open-Spec & Source-Available Core**: `/_OS/` schemas, blueprints, and themes are Apache-2.0; the core application is ELv2 source-available.
+
 ## 1 Entity = 1 Steward Bot
 
 Each Entity (a company, a family, or a person) has:
@@ -133,6 +135,17 @@ Because `/_OS/` is plain JSON plus the Entity's raw files:
 - the Vault can move from Drive to S3 to local disk
 - Community Blueprints and Themes are files, not hosted SaaS objects
 - the Shell can be replaced without exporting a proprietary database
+
+## Community vs Unlimited boundary
+
+| Concern | Community Edition | Unlimited Edition |
+| --- | --- | --- |
+| Vaults | One Business, one Family, and one Personal Vault, air-gapped | Unlimited Entities and Vaults |
+| Users | Single Owner; no external invites | Multi-user RBAC with invites and private per-user chats |
+| Control plane | Public source-available core at `github.com/ceoos/ceoos` | Private commercial control plane `ceoos-unlimited` |
+| LLM access | Shell / local Steward against the active Vault | Official LLM Skill / MCP Gateway at `mcp.ceoos.org` with server-enforced isolation |
+
+Both editions keep `/_OS/` in the Entity Vault and forbid cross-Vault aggregation.
 
 ## Related specs
 

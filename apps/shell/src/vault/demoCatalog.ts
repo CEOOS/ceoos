@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Elastic-2.0
+ */
 import businessManifest from "@examples/demo-vault/_OS/manifest.json";
 import businessSnapshot from "@examples/demo-vault/_OS/ui_versions/v1/manifest.json";
 import businessChangeCard from "@examples/demo-vault/_OS/ui_versions/change-card.json";

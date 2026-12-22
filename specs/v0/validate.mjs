@@ -1,5 +1,9 @@
 #!/usr/bin/env node
 /**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/**
  * Validate themes, blueprints, and demo Vault /_OS/ JSON against specs/v0 schemas.
  */
 import { readdir, readFile, stat } from "node:fs/promises";

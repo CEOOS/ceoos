@@ -1,3 +1,7 @@
+/**
+ * Copyright (c) 2026 TYNK SRL
+ * SPDX-License-Identifier: Elastic-2.0
+ */
 export type EntityKind = "business" | "family" | "personal";
 export type Role = "Owner" | "Admin" | "User" | "Viewer";
 export type ArtifactKind =
