@@ -16,6 +16,12 @@
   },
   "uiVersion": "v1",
   "themeId": "obsidian-dark",
+  "jurisdiction": "IT",
+  "legalForm": "S.r.l.",
+  "accountingStandard": "IT-OIC",
+  "currency": "EUR",
+  "fiscalYear": { "startMonth": 1, "endMonth": 12 },
+  "jurisdictionPackId": "it-srl-oic",
   "verticals": [
     { "id": "finance", "name": "Finance", "blueprintId": "italian-srl-finance" },
     { "id": "tax", "name": "Tax", "blueprintId": "italian-srl-finance" },

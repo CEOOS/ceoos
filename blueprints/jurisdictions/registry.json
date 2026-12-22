@@ -1,0 +1,213 @@
+{
+  "schemaVersion": "0",
+  "markets": {
+    "europe": [
+      "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR",
+      "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL",
+      "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH", "NO",
+      "IS", "LI"
+    ],
+    "americasOceania": ["US", "CA", "AU", "AR", "BR"]
+  },
+  "jurisdictions": [
+    {
+      "id": "IT",
+      "name": "Italy",
+      "countries": ["IT"],
+      "legalForms": ["S.r.l.", "S.p.A.", "S.a.s."],
+      "accountingStandards": [
+        {
+          "id": "IT-OIC",
+          "name": "OIC / Codice Civile Art. 2424 and 2425",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["EUR"],
+      "packId": "it-srl-oic"
+    },
+    {
+      "id": "FR",
+      "name": "France",
+      "countries": ["FR"],
+      "legalForms": ["SAS", "SARL", "SA"],
+      "accountingStandards": [
+        {
+          "id": "FR-PCG",
+          "name": "Plan Comptable Général",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["EUR"],
+      "packId": "fr-sas-pcg"
+    },
+    {
+      "id": "DE",
+      "name": "Germany",
+      "countries": ["DE"],
+      "legalForms": ["GmbH", "AG", "UG"],
+      "accountingStandards": [
+        {
+          "id": "DE-HGB-SKR",
+          "name": "HGB with SKR03 / SKR04",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["EUR"]
+    },
+    {
+      "id": "GB",
+      "name": "United Kingdom",
+      "countries": ["GB"],
+      "legalForms": ["Ltd", "PLC"],
+      "accountingStandards": [
+        {
+          "id": "UK-FRS102",
+          "name": "FRS 102",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["GBP"]
+    },
+    {
+      "id": "ES",
+      "name": "Spain",
+      "countries": ["ES"],
+      "legalForms": ["S.L.", "S.A."],
+      "accountingStandards": [
+        {
+          "id": "ES-PGC",
+          "name": "Plan General de Contabilidad",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["EUR"]
+    },
+    {
+      "id": "NL",
+      "name": "Netherlands",
+      "countries": ["NL"],
+      "legalForms": ["B.V.", "N.V."],
+      "accountingStandards": [
+        {
+          "id": "NL-RJ",
+          "name": "Dutch GAAP / RJ",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        },
+        {
+          "id": "EU-IFRS",
+          "name": "IFRS",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["EUR"]
+    },
+    {
+      "id": "CH",
+      "name": "Switzerland",
+      "countries": ["CH"],
+      "legalForms": ["AG", "GmbH"],
+      "accountingStandards": [
+        {
+          "id": "CH-OR",
+          "name": "Swiss Code of Obligations",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        },
+        {
+          "id": "EU-IFRS",
+          "name": "IFRS",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["CHF", "EUR"]
+    },
+    {
+      "id": "EU-IFRS",
+      "name": "EU / IFRS fallback",
+      "countries": [
+        "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "GR",
+        "HU", "IE", "LV", "LT", "LU", "MT", "PL", "PT", "RO", "SK",
+        "SI", "SE", "NO", "IS", "LI", "EU"
+      ],
+      "legalForms": ["Ltd", "GmbH", "S.L.", "B.V.", "AG", "SAS", "S.r.l."],
+      "accountingStandards": [
+        {
+          "id": "EU-IFRS",
+          "name": "IFRS",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["EUR", "GBP", "CHF"],
+      "fallback": true
+    },
+    {
+      "id": "US",
+      "name": "United States",
+      "countries": ["US"],
+      "legalForms": ["LLC", "C-Corp", "S-Corp"],
+      "accountingStandards": [
+        {
+          "id": "US-GAAP",
+          "name": "US GAAP",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["USD"]
+    },
+    {
+      "id": "CA",
+      "name": "Canada",
+      "countries": ["CA"],
+      "legalForms": ["Ltd", "Inc", "Corp"],
+      "accountingStandards": [
+        {
+          "id": "CA-ASPE-IFRS",
+          "name": "ASPE / IFRS",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["CAD"]
+    },
+    {
+      "id": "AU",
+      "name": "Australia",
+      "countries": ["AU"],
+      "legalForms": ["Pty Ltd", "Ltd"],
+      "accountingStandards": [
+        {
+          "id": "AU-AASB",
+          "name": "AASB",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["AUD"]
+    },
+    {
+      "id": "AR",
+      "name": "Argentina",
+      "countries": ["AR"],
+      "legalForms": ["S.R.L.", "S.A."],
+      "accountingStandards": [
+        {
+          "id": "AR-FACPCE-NIIF",
+          "name": "FACPCE / NIIF",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["ARS"]
+    },
+    {
+      "id": "BR",
+      "name": "Brazil",
+      "countries": ["BR"],
+      "legalForms": ["Ltda.", "S.A."],
+      "accountingStandards": [
+        {
+          "id": "BR-CPC-SPED",
+          "name": "CPC / SPED ECD",
+          "statements": ["profit-and-loss", "balance-sheet"]
+        }
+      ],
+      "currencies": ["BRL"]
+    }
+  ]
+}

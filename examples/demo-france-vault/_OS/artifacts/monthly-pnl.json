@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "0",
+  "id": "monthly-pnl",
+  "title": "Monthly P&L",
+  "kind": "monthly-pnl",
+  "status": "live",
+  "verticalId": "finance",
+  "folderId": null,
+  "summary": "Synthetic PCG profit and loss for Demo Atelier SAS. Operable in any UI language.",
+  "displayLabels": {
+    "en": "Monthly P&L",
+    "fr": "Compte de résultat mensuel",
+    "it": "Conto economico mensile",
+    "de": "Monatliche GuV",
+    "es": "Pérdidas y ganancias mensuales",
+    "pt-BR": "DRE mensal"
+  },
+  "payload": {
+    "currency": "EUR",
+    "period": "2026-11",
+    "accountingStandard": "FR-PCG",
+    "rows": [
+      {
+        "code": "PCG-70",
+        "label": "Sales of goods and services",
+        "nativeLabel": "Ventes de produits fabriqués, prestations de services, marchandises",
+        "displayLabels": {
+          "en": "Sales of goods and services",
+          "fr": "Ventes de produits et prestations",
+          "it": "Vendite di beni e servizi",
+          "de": "Umsatzerlöse",
+          "es": "Ventas de bienes y servicios",
+          "pt-BR": "Vendas de bens e serviços"
+        },
+        "amount": 38000
+      },
+      {
+        "code": "PCG-60",
+        "label": "Purchases",
+        "nativeLabel": "Achats",
+        "displayLabels": {
+          "en": "Purchases",
+          "fr": "Achats",
+          "it": "Acquisti",
+          "de": "Einkauf",
+          "es": "Compras",
+          "pt-BR": "Compras"
+        },
+        "amount": -14000
+      },
+      {
+        "code": "PCG-RESULT",
+        "label": "Profit for the period",
+        "nativeLabel": "Résultat de l'exercice",
+        "displayLabels": {
+          "en": "Profit for the period",
+          "fr": "Résultat de l'exercice",
+          "it": "Risultato d'esercizio",
+          "de": "Jahresergebnis",
+          "es": "Resultado del ejercicio",
+          "pt-BR": "Resultado do exercício"
+        },
+        "amount": 24000
+      }
+    ]
+  }
+}

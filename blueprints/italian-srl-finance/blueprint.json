@@ -17,5 +17,18 @@
     "vat-audit"
   ],
   "rulePackId": "italian-srl-associative-v0",
+  "jurisdiction": "IT",
+  "legalForm": "S.r.l.",
+  "accountingStandard": "IT-OIC",
+  "currency": "EUR",
+  "jurisdictionPackId": "it-srl-oic",
+  "displayLabels": {
+    "en": "Italian S.r.l. Finance",
+    "it": "Finanza S.r.l. italiana",
+    "fr": "Finance S.r.l. italienne",
+    "de": "Italienische S.r.l. Finanzen",
+    "es": "Finanzas S.r.l. italiana",
+    "pt-BR": "Finanças S.r.l. italiana"
+  },
   "synthetic": true
 }

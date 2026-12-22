@@ -27,7 +27,8 @@ Every Artifact can be assigned to a Vertical or a Folder from Preview.
 
 ### Center column
 
-- Workspace header with live Theme selector (`Theme: Obsidian`)
+- Workspace header with live Theme selector (`Theme: Obsidian`) and an independent **UI Language** switcher (`EN` / `IT` / `FR` / `ES` / `PT-BR` / `DE`)
+- Vault jurisdiction badge such as `IT · OIC` or `FR · PCG`, independent of `uiLocale`
 - Two tabs: `Chat` | `Inbox`
 - Bottom command / chat input: `Ask Grok inside <Entity> Vault... ⌘K`
 

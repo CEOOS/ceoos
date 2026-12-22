@@ -12,7 +12,17 @@
 
 > **Public repository.** Every example in this repo uses clearly synthetic placeholder data such as **Acme Italia S.r.l.** and **Demo Personal Vault**. Do not commit real company, financial, tax, banking, or personal data.
 
-The core application is **source-available** under ELv2. It is not offered as OSI Open Source. The `/_OS/` schemas, Vertical Blueprints, and Community Themes are **Open Specs** under Apache-2.0.
+The core application is **source-available** under ELv2. It is not offered as OSI Open Source. The `/_OS/` schemas, Vertical Blueprints, Community Themes, and Jurisdiction Packs are **Open Specs** under Apache-2.0.
+
+## Localization and jurisdiction
+
+ceoos decouples **UI language** from **Vault jurisdiction**:
+
+- `uiLocale` is a per-user preference (`en`, `it`, `fr`, `de`, `es`, `pt-BR`, …).
+- Each Vault stores country, `legalForm`, `currency`, `fiscalYear`, and `accountingStandard` in `/_OS/manifest.json`.
+- Statutory line items keep a canonical `code` and `nativeLabel`; the Shell shows `displayLabels[uiLocale]`.
+
+Target markets: all European countries (EU-27 plus UK, Switzerland, Norway, and neighbours) with an EU/IFRS fallback, plus the United States, Canada, Australia, Argentina, and Brazil. A French SAS on PCG can be managed entirely in English. See [docs/LOCALIZATION_AND_TAXONOMIES.md](./docs/LOCALIZATION_AND_TAXONOMIES.md).
 
 ## Architecture
 
@@ -79,7 +89,7 @@ The public UI Shell prototype can simulate Unlimited roles locally so RBAC gates
 docs/                 Architecture, RBAC / Change Card, UI Shell specs
 specs/v0/             JSON Schemas for /_OS/ and community packs (Apache-2.0)
 themes/               Community Themes (Apache-2.0)
-blueprints/           Vertical Blueprints (Apache-2.0)
+blueprints/           Vertical Blueprints and Jurisdiction Packs (Apache-2.0)
 examples/             Bundled synthetic Demo Vaults for the UI Shell
 apps/shell/           Source-available React + TypeScript UI Shell (ELv2)
 ```
@@ -98,11 +108,12 @@ npm run shell:dev
 
 Open the URL printed by Vite (typically `http://localhost:5173`).
 
-The prototype ships two isolated synthetic Vaults:
+The prototype ships three isolated synthetic Vaults:
 
 | Vault | Entity | Kind |
 | --- | --- | --- |
-| Demo Business Vault | Acme Italia S.r.l. | Business |
+| Demo Business Vault | Acme Italia S.r.l. | Business · `IT · OIC` |
+| Demo France Vault | Demo Atelier SAS | Business · `FR · PCG` |
 | Demo Personal Vault | Demo Personal Vault | Personal |
 
 Switching Vaults reloads the tree, chat, inbox, and preview from that Vault only. Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
@@ -122,6 +133,7 @@ npm --prefix apps/shell run build
 | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Vault-First `/_OS/` layout, isolation, VaultAdapter, edition boundary |
 | [docs/RBAC_AND_CHANGE_CARD.md](./docs/RBAC_AND_CHANGE_CARD.md) | Login with Grok, private chats, RBAC, Change Card lifecycle |
 | [docs/UI_SHELL.md](./docs/UI_SHELL.md) | Desktop / mobile interaction spec and theme token contract |
+| [docs/LOCALIZATION_AND_TAXONOMIES.md](./docs/LOCALIZATION_AND_TAXONOMIES.md) | Decoupled UI language vs Vault jurisdiction and statutory taxonomies |
 | [specs/v0/](./specs/v0/) | Declarative JSON Schemas |
 | [blueprints/](./blueprints/) | Community Vertical Blueprints |
 | [themes/](./themes/) | Community Themes |

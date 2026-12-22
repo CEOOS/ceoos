@@ -4,22 +4,32 @@
  */
 import type { Artifact, ChangeCard, Manifest, Role } from "../types";
 import { canAssign, canMutateOs } from "../rbac/roles";
+import { localizedLabel, t, type UiLocale } from "../i18n/messages";
 
 interface PreviewPaneProps {
   artifact: Artifact | null;
   manifest: Manifest;
   role: Role;
+  uiLocale: UiLocale;
   changeCard: ChangeCard | null;
   onAssign: (assignment: { verticalId?: string | null; folderId?: string | null }) => void;
   onApply: () => void;
   onRollback: () => void;
 }
 
-function money(value: number, currency = "EUR"): string {
-  return new Intl.NumberFormat("en-IE", { style: "currency", currency, maximumFractionDigits: 0 }).format(
+function money(value: number, currency = "EUR", locale = "en"): string {
+  return new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(
     value,
   );
 }
+
+type PnlRow = {
+  label: string;
+  amount: number;
+  code?: string;
+  nativeLabel?: string;
+  displayLabels?: Record<string, string>;
+};
 
 function AreaChart({ series }: { series: number[] }) {
   const width = 320;
@@ -61,16 +71,20 @@ export function PreviewPane({
   artifact,
   manifest,
   role,
+  uiLocale,
   changeCard,
   onAssign,
   onApply,
   onRollback,
 }: PreviewPaneProps) {
+  const copy = t(uiLocale);
+  const currency = String(artifact?.payload?.currency ?? manifest.currency ?? "EUR");
+
   if (!artifact) {
     return (
       <aside className="preview">
         <header className="panel-head">
-          <h2>Preview</h2>
+          <h2>{copy.preview}</h2>
         </header>
         <p className="muted">Select an Artifact from the Vault tree.</p>
       </aside>
@@ -78,15 +92,16 @@ export function PreviewPane({
   }
 
   const payload = artifact.payload ?? {};
+  const title = localizedLabel(uiLocale, artifact.title, artifact.displayLabels);
 
   return (
     <aside className="preview">
       <header className="panel-head">
         <div>
-          <p className="eyebrow">Preview</p>
-          <h2>{artifact.title}</h2>
+          <p className="eyebrow">{copy.preview}</p>
+          <h2>{title}</h2>
         </div>
-        <span className="live-badge">Live · Vault</span>
+        <span className="live-badge">{copy.liveVault}</span>
       </header>
 
       <p className="muted">{artifact.summary}</p>
@@ -96,11 +111,11 @@ export function PreviewPane({
           <div className="metric-row">
             <div>
               <span className="muted">Opening</span>
-              <strong>{money(Number(payload.opening ?? 0))}</strong>
+              <strong>{money(Number(payload.opening ?? 0), currency, uiLocale)}</strong>
             </div>
             <div>
               <span className="muted">Closing</span>
-              <strong>{money(Number(payload.closing ?? 0))}</strong>
+              <strong>{money(Number(payload.closing ?? 0), currency, uiLocale)}</strong>
             </div>
           </div>
           <AreaChart series={(payload.series as number[]) ?? []} />
@@ -108,7 +123,7 @@ export function PreviewPane({
             {((payload.steps as { label: string; amount: number }[]) ?? []).map((step) => (
               <li key={step.label}>
                 <span>{step.label}</span>
-                <span>{money(step.amount)}</span>
+                <span>{money(step.amount, currency, uiLocale)}</span>
               </li>
             ))}
           </ul>
@@ -119,10 +134,10 @@ export function PreviewPane({
         <section className="card">
           <table>
             <tbody>
-              {((payload.rows as { label: string; amount: number }[]) ?? []).map((row) => (
-                <tr key={row.label}>
-                  <td>{row.label}</td>
-                  <td>{money(row.amount)}</td>
+              {((payload.rows as PnlRow[]) ?? []).map((row) => (
+                <tr key={row.code ?? row.label}>
+                  <td>{localizedLabel(uiLocale, row.label, row.displayLabels, row.nativeLabel)}</td>
+                  <td>{money(row.amount, currency, uiLocale)}</td>
                 </tr>
               ))}
             </tbody>
@@ -193,9 +208,9 @@ export function PreviewPane({
       )}
 
       <section className="card assign">
-        <p className="eyebrow">Assign to Vertical / Folder</p>
+        <p className="eyebrow">{copy.assign}</p>
         <label>
-          Vertical
+          {copy.vertical}
           <select
             disabled={!canAssign(role)}
             value={artifact.verticalId ?? ""}
@@ -215,7 +230,7 @@ export function PreviewPane({
           </select>
         </label>
         <label>
-          Folder
+          {copy.folder}
           <select
             disabled={!canAssign(role)}
             value={artifact.folderId ?? ""}

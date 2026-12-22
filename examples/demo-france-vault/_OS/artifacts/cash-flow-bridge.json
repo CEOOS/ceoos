@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0",
+  "id": "cash-flow-bridge",
+  "title": "Cash Flow Bridge",
+  "kind": "cash-flow-bridge",
+  "status": "live",
+  "verticalId": "finance",
+  "folderId": null,
+  "summary": "Synthetic intra-Vault cash bridge for Demo Atelier SAS.",
+  "displayLabels": {
+    "en": "Cash Flow Bridge",
+    "fr": "Pont de trésorerie",
+    "it": "Ponte di cassa",
+    "de": "Cashflow-Brücke",
+    "es": "Puente de tesorería",
+    "pt-BR": "Ponte de caixa"
+  },
+  "payload": {
+    "currency": "EUR",
+    "period": "2026-11",
+    "opening": 80000,
+    "closing": 91000,
+    "steps": [
+      { "label": "Opening cash", "amount": 80000 },
+      { "label": "Operating inflow", "amount": 38000 },
+      { "label": "Operating outflow", "amount": -22000 },
+      { "label": "Investing", "amount": -5000 },
+      { "label": "Closing cash", "amount": 91000 }
+    ],
+    "series": [80000, 86000, 84000, 91000]
+  }
+}

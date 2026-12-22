@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "0",
+  "entity": {
+    "id": "demo-atelier-sas",
+    "displayName": "Demo Atelier SAS",
+    "kind": "business"
+  },
+  "vault": {
+    "id": "demo-france-vault",
+    "adapter": "local",
+    "isolation": "air-gapped"
+  },
+  "steward": {
+    "botId": "steward-demo-atelier-sas",
+    "scope": "single-entity"
+  },
+  "uiVersion": "v1",
+  "themeId": "obsidian-dark",
+  "jurisdiction": "FR",
+  "legalForm": "SAS",
+  "accountingStandard": "FR-PCG",
+  "currency": "EUR",
+  "fiscalYear": { "startMonth": 1, "endMonth": 12 },
+  "jurisdictionPackId": "fr-sas-pcg",
+  "verticals": [
+    { "id": "finance", "name": "Finance", "blueprintId": "fr-sas-pcg" }
+  ],
+  "folders": [
+    { "id": "year-end", "name": "Year End" }
+  ]
+}

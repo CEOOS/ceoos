@@ -15,6 +15,10 @@ import osChangeCard from "@examples/demo-vault/_OS/artifacts/os-change-card.json
 import personalManifest from "@examples/demo-personal-vault/_OS/manifest.json";
 import householdCash from "@examples/demo-personal-vault/_OS/artifacts/household-cash.json";
 import readingNotes from "@examples/demo-personal-vault/_OS/artifacts/reading-notes.json";
+import franceManifest from "@examples/demo-france-vault/_OS/manifest.json";
+import franceSnapshot from "@examples/demo-france-vault/_OS/ui_versions/v1/manifest.json";
+import francePnl from "@examples/demo-france-vault/_OS/artifacts/monthly-pnl.json";
+import franceCash from "@examples/demo-france-vault/_OS/artifacts/cash-flow-bridge.json";
 import type { Artifact, ChangeCard, ChatMessage, InboxItem, Manifest, VaultSummary } from "../types";
 
 export interface VaultSeed {
@@ -95,6 +99,32 @@ export const VAULT_SEEDS: VaultSeed[] = [
         id: "p1",
         role: "steward",
         text: "Steward for Demo Personal Vault is isolated. Business Artifacts from Acme Italia S.r.l. are not available here.",
+      },
+    ],
+  },
+  {
+    summary: {
+      vaultId: "demo-france-vault",
+      entityName: "Demo Atelier SAS",
+      kind: "business",
+    },
+    manifest: clone(franceManifest as Manifest),
+    snapshot: clone(franceSnapshot as Manifest),
+    artifacts: clone([franceCash, francePnl] as Artifact[]),
+    changeCard: null,
+    inbox: [
+      {
+        id: "inbox-pcg",
+        title: "PCG Monthly P&L ready",
+        detail: "Synthetic French SAS statements can be read in any UI language.",
+        artifactId: "monthly-pnl",
+      },
+    ],
+    chat: [
+      {
+        id: "f1",
+        role: "steward",
+        text: "Steward for Demo Atelier SAS is bound to this French Vault only. PCG statutory labels stay native; the UI language is independent.",
       },
     ],
   },

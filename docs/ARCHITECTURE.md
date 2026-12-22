@@ -152,3 +152,4 @@ Both editions keep `/_OS/` in the Entity Vault and forbid cross-Vault aggregatio
 - JSON Schemas: [`specs/v0/`](../specs/v0/)
 - RBAC and Change Cards: [`RBAC_AND_CHANGE_CARD.md`](./RBAC_AND_CHANGE_CARD.md)
 - UI Shell: [`UI_SHELL.md`](./UI_SHELL.md)
+- Localization and taxonomies: [`LOCALIZATION_AND_TAXONOMIES.md`](./LOCALIZATION_AND_TAXONOMIES.md)

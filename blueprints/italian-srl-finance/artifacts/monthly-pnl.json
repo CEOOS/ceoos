@@ -7,15 +7,89 @@
   "verticalId": "finance",
   "folderId": null,
   "summary": "Synthetic monthly profit and loss for Acme Italia S.r.l.",
+  "displayLabels": {
+    "en": "Monthly P&L",
+    "it": "Conto economico mensile",
+    "fr": "Compte de résultat mensuel",
+    "de": "Monatliche GuV",
+    "es": "Pérdidas y ganancias mensuales",
+    "pt-BR": "DRE mensal"
+  },
   "payload": {
     "currency": "EUR",
     "period": "2026-11",
+    "accountingStandard": "IT-OIC",
     "rows": [
-      { "label": "Revenue", "amount": 45000 },
-      { "label": "Cost of goods", "amount": -12000 },
-      { "label": "Gross profit", "amount": 33000 },
-      { "label": "Operating expenses", "amount": -16000 },
-      { "label": "EBITDA", "amount": 17000 }
+      {
+        "code": "CE-A1",
+        "label": "Revenue",
+        "nativeLabel": "Ricavi delle vendite e delle prestazioni",
+        "displayLabels": {
+          "en": "Revenue",
+          "it": "Ricavi delle vendite e delle prestazioni",
+          "fr": "Chiffre d'affaires",
+          "de": "Umsatzerlöse",
+          "es": "Importe neto de la cifra de negocios",
+          "pt-BR": "Receita"
+        },
+        "amount": 45000
+      },
+      {
+        "code": "CE-B6",
+        "label": "Cost of goods",
+        "nativeLabel": "Costi per materie prime",
+        "displayLabels": {
+          "en": "Cost of goods",
+          "it": "Costi per materie prime",
+          "fr": "Coût des matières",
+          "de": "Materialaufwand",
+          "es": "Aprovisionamientos",
+          "pt-BR": "Custo das mercadorias"
+        },
+        "amount": -12000
+      },
+      {
+        "code": "CE-GROSS",
+        "label": "Gross profit",
+        "nativeLabel": "Margine lordo",
+        "displayLabels": {
+          "en": "Gross profit",
+          "it": "Margine lordo",
+          "fr": "Marge brute",
+          "de": "Rohertrag",
+          "es": "Margen bruto",
+          "pt-BR": "Lucro bruto"
+        },
+        "amount": 33000
+      },
+      {
+        "code": "CE-B7",
+        "label": "Operating expenses",
+        "nativeLabel": "Costi per servizi",
+        "displayLabels": {
+          "en": "Operating expenses",
+          "it": "Costi per servizi",
+          "fr": "Charges d'exploitation",
+          "de": "Betriebsaufwand",
+          "es": "Gastos de explotación",
+          "pt-BR": "Despesas operacionais"
+        },
+        "amount": -16000
+      },
+      {
+        "code": "CE-EBITDA",
+        "label": "EBITDA",
+        "nativeLabel": "Margine operativo lordo",
+        "displayLabels": {
+          "en": "EBITDA",
+          "it": "Margine operativo lordo",
+          "fr": "EBITDA",
+          "de": "EBITDA",
+          "es": "EBITDA",
+          "pt-BR": "EBITDA"
+        },
+        "amount": 17000
+      }
     ]
   }
 }

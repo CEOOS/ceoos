@@ -25,6 +25,10 @@
     "verticalId": { "type": ["string", "null"] },
     "folderId": { "type": ["string", "null"] },
     "summary": { "type": "string" },
+    "displayLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
     "payload": { "type": "object" }
   }
 }

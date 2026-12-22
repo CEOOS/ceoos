@@ -22,6 +22,8 @@ const schemaFiles = {
   artifact: "artifact.schema.json",
   changeCard: "change-card.schema.json",
   theme: "theme.schema.json",
+  jurisdictionPack: "jurisdiction-pack.schema.json",
+  jurisdictionRegistry: "jurisdiction-registry.schema.json",
 };
 
 async function walk(dir) {
@@ -51,6 +53,12 @@ function classify(file) {
   }
   if (rel.startsWith("blueprints/") && rel.endsWith("/blueprint.json")) {
     return { kind: "blueprint", rel };
+  }
+  if (rel === "blueprints/jurisdictions/registry.json") {
+    return { kind: "jurisdictionRegistry", rel };
+  }
+  if (rel.startsWith("blueprints/jurisdictions/") && rel.endsWith("/pack.json")) {
+    return { kind: "jurisdictionPack", rel };
   }
   if (
     (rel.startsWith("blueprints/") || rel.includes("/_OS/")) &&

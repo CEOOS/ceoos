@@ -20,6 +20,13 @@ export interface Manifest {
   steward: { botId: string; scope: "single-entity" };
   uiVersion: string;
   themeId?: string;
+  jurisdiction?: string;
+  legalForm?: string;
+  accountingStandard?: string;
+  currency?: string;
+  fiscalYear?: { startMonth: number; endMonth: number };
+  jurisdictionPackId?: string;
+  displayLabels?: Record<string, string>;
   verticals: { id: string; name: string; blueprintId?: string }[];
   folders: { id: string; name: string }[];
 }
@@ -33,6 +40,7 @@ export interface Artifact {
   verticalId?: string | null;
   folderId?: string | null;
   summary?: string;
+  displayLabels?: Record<string, string>;
   payload?: Record<string, unknown>;
 }
 

@@ -36,6 +36,15 @@
       "items": { "type": "string", "minLength": 1 }
     },
     "rulePackId": { "type": "string", "minLength": 1 },
+    "jurisdiction": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "legalForm": { "type": "string", "minLength": 1 },
+    "accountingStandard": { "type": "string", "minLength": 1 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "jurisdictionPackId": { "type": "string", "minLength": 1 },
+    "displayLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
     "synthetic": { "const": true }
   }
 }

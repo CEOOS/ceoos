@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "0",
+  "id": "fr-sas-pcg",
+  "country": "FR",
+  "legalForms": ["SAS"],
+  "currency": "EUR",
+  "fiscalYear": { "startMonth": 1, "endMonth": 12 },
+  "accountingStandard": "FR-PCG",
+  "nativeLocale": "fr",
+  "displayLabels": {
+    "en": "France SAS · PCG",
+    "fr": "France SAS · PCG",
+    "it": "Francia SAS · PCG",
+    "de": "Frankreich SAS · PCG",
+    "es": "Francia SAS · PCG",
+    "pt-BR": "França SAS · PCG"
+  },
+  "statements": {
+    "profitAndLoss": [
+      {
+        "code": "PCG-70",
+        "nativeLabel": "Ventes de produits fabriqués, prestations de services, marchandises",
+        "displayLabels": {
+          "en": "Sales of goods and services",
+          "fr": "Ventes de produits et prestations",
+          "it": "Vendite di beni e servizi",
+          "de": "Umsatzerlöse",
+          "es": "Ventas de bienes y servicios",
+          "pt-BR": "Vendas de bens e serviços"
+        }
+      },
+      {
+        "code": "PCG-60",
+        "nativeLabel": "Achats",
+        "displayLabels": {
+          "en": "Purchases",
+          "fr": "Achats",
+          "it": "Acquisti",
+          "de": "Einkauf",
+          "es": "Compras",
+          "pt-BR": "Compras"
+        }
+      },
+      {
+        "code": "PCG-RESULT",
+        "nativeLabel": "Résultat de l'exercice",
+        "displayLabels": {
+          "en": "Profit for the period",
+          "fr": "Résultat de l'exercice",
+          "it": "Risultato d'esercizio",
+          "de": "Jahresergebnis",
+          "es": "Resultado del ejercicio",
+          "pt-BR": "Resultado do exercício"
+        }
+      }
+    ],
+    "balanceSheet": [
+      {
+        "code": "PCG-2",
+        "nativeLabel": "Actif immobilisé",
+        "displayLabels": {
+          "en": "Fixed assets",
+          "fr": "Actif immobilisé",
+          "it": "Immobilizzazioni",
+          "de": "Anlagevermögen",
+          "es": "Activo no corriente",
+          "pt-BR": "Ativo não circulante"
+        }
+      },
+      {
+        "code": "PCG-5",
+        "nativeLabel": "Trésorerie",
+        "displayLabels": {
+          "en": "Cash and cash equivalents",
+          "fr": "Trésorerie",
+          "it": "Disponibilità liquide",
+          "de": "Zahlungsmittel",
+          "es": "Tesorería",
+          "pt-BR": "Caixa e equivalentes"
+        }
+      },
+      {
+        "code": "PCG-1",
+        "nativeLabel": "Capitaux propres",
+        "displayLabels": {
+          "en": "Equity",
+          "fr": "Capitaux propres",
+          "it": "Patrimonio netto",
+          "de": "Eigenkapital",
+          "es": "Patrimonio neto",
+          "pt-BR": "Patrimônio líquido"
+        }
+      }
+    ]
+  },
+  "synthetic": true
+}

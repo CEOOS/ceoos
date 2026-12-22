@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "0",
+  "id": "fr-sas-associative-v0",
+  "name": "Demo Atelier SAS associative classification",
+  "vaultScope": "intra-vault",
+  "signatureFormat": "CHANNEL_DIR|COUNTERPARTY",
+  "rules": [
+    {
+      "id": "inflow-demo-client-nord",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "inflow",
+        "COUNTERPARTY": "Demo Client Nord"
+      },
+      "assign": {
+        "verticalId": "finance",
+        "artifactId": "monthly-pnl",
+        "category": "pcg-70"
+      }
+    }
+  ]
+}

@@ -6,6 +6,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewPane } from "./components/PreviewPane";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { canChat, ROLES } from "./rbac/roles";
+import {
+  jurisdictionBadge,
+  localizedLabel,
+  t,
+  UI_LOCALE_LABELS,
+  UI_LOCALES,
+  type UiLocale,
+} from "./i18n/messages";
 import { applyTheme, THEMES } from "./theme/themes";
 import type { Artifact, ChangeCard, ChatMessage, InboxItem, Manifest, Role, TreeGroup } from "./types";
 import { DemoVaultAdapter } from "./vault/DemoVaultAdapter";
@@ -23,6 +31,7 @@ export default function App() {
   const [role, setRole] = useState<Role>("Owner");
   const [themeId, setThemeId] = useState(THEMES[0].id);
   const [themeName, setThemeName] = useState(THEMES[0].name);
+  const [uiLocale, setUiLocale] = useState<UiLocale>("en");
   const [manifest, setManifest] = useState<Manifest | null>(null);
   const [tree, setTree] = useState<TreeGroup[]>([]);
   const [artifact, setArtifact] = useState<Artifact | null>(null);
@@ -90,7 +99,9 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const copy = t(uiLocale);
   const entityName = manifest?.entity.displayName ?? "Vault";
+  const vaultBadge = jurisdictionBadge(manifest?.jurisdiction, manifest?.accountingStandard);
 
   async function selectArtifact(id: string) {
     setArtifact(await adapter.getArtifact(id));
@@ -114,7 +125,7 @@ export default function App() {
             onClick={() => setExpanded((current) => ({ ...current, [group.id]: !current[group.id] }))}
           >
             <span>{expanded[group.id] ? "▾" : "▸"}</span>
-            <span>{group.name}</span>
+            <span>{group.kind === "unassigned" ? copy.unassigned : group.name}</span>
             <em>{group.kind}</em>
           </button>
           {expanded[group.id] &&
@@ -125,7 +136,7 @@ export default function App() {
                 className={`tree-leaf ${artifact?.id === item.id ? "active" : ""}`}
                 onClick={() => void selectArtifact(item.id)}
               >
-                {item.title}
+                {localizedLabel(uiLocale, item.title, item.displayLabels)}
               </button>
             ))}
         </div>
@@ -172,11 +183,11 @@ export default function App() {
         placeholder={
           canChat(role)
             ? `Ask Grok inside ${entityName}${/\bvault\b/i.test(entityName) ? "" : " Vault"}... ⌘K`
-            : "Viewer role cannot send chat"
+            : copy.viewerChat
         }
       />
       <button type="submit" disabled={!canChat(role)}>
-        Send
+        {copy.send}
       </button>
     </form>
   );
@@ -196,6 +207,7 @@ export default function App() {
         }
       }
       role={role}
+      uiLocale={uiLocale}
       changeCard={changeCard}
       onAssign={(assignment) => {
         if (!artifact) return;
@@ -222,14 +234,26 @@ export default function App() {
               ceoos.org is the operating system for every CEO managing business, family, and personal life.
             </p>
             <strong>{entityName}</strong>
+            {vaultBadge && <span className="jurisdiction-badge">{vaultBadge}</span>}
           </div>
-          <span className="lock">🔒 Air-Gapped</span>
+          <span className="lock">🔒 {copy.airGapped}</span>
         </header>
         <div className="mobile-tools">
           <select value={vaultId} onChange={(event) => setVaultId(event.target.value)} aria-label="Vault switcher">
             {VAULTS.map((vault) => (
               <option key={vault.vaultId} value={vault.vaultId}>
                 {vault.entityName}
+              </option>
+            ))}
+          </select>
+          <select
+            value={uiLocale}
+            onChange={(event) => setUiLocale(event.target.value as UiLocale)}
+            aria-label="UI Language"
+          >
+            {UI_LOCALES.map((locale) => (
+              <option key={locale} value={locale}>
+                {UI_LOCALE_LABELS[locale]}
               </option>
             ))}
           </select>
@@ -244,10 +268,10 @@ export default function App() {
         {(mobileTab === "chat" || mobileTab === "inbox") && (
           <div className="segmented">
             <button type="button" className={centerTab === "chat" ? "on" : ""} onClick={() => { setCenterTab("chat"); setMobileTab("chat"); }}>
-              Chat
+              {copy.chat}
             </button>
             <button type="button" className={centerTab === "inbox" ? "on" : ""} onClick={() => { setCenterTab("inbox"); setMobileTab("inbox"); }}>
-              Inbox
+              {copy.inbox}
             </button>
           </div>
         )}
@@ -259,7 +283,7 @@ export default function App() {
               {composer}
               {artifact && (
                 <button type="button" className="cta" onClick={() => inputRef.current?.focus()}>
-                  Ask Grok about this
+                  {copy.askGrok}
                 </button>
               )}
             </>
@@ -277,7 +301,7 @@ export default function App() {
                   queueMicrotask(() => inputRef.current?.focus());
                 }}
               >
-                Ask Grok about this
+                {copy.askGrok}
               </button>
             </>
           )}
@@ -293,7 +317,7 @@ export default function App() {
                 if (tab === "chat" || tab === "inbox") setCenterTab(tab);
               }}
             >
-              {tab[0].toUpperCase() + tab.slice(1)}
+              {copy[tab]}
             </button>
           ))}
         </nav>
@@ -327,12 +351,15 @@ export default function App() {
       <section className="center">
         <header className="workspace-head">
           <div>
-            <p className="eyebrow">{manifest?.entity.kind} · {manifest?.vault.id}</p>
+            <p className="eyebrow">
+              {manifest?.entity.kind} · {manifest?.vault.id}
+              {vaultBadge ? ` · ${vaultBadge}` : ""}
+            </p>
             <h1>{entityName}</h1>
           </div>
           <div className="head-tools">
             <label>
-              Theme: {themeName}
+              {copy.theme}: {themeName}
               <select value={themeId} onChange={(event) => setThemeId(event.target.value)} aria-label="Theme selector">
                 {THEMES.map((theme) => (
                   <option key={theme.id} value={theme.id}>
@@ -342,7 +369,21 @@ export default function App() {
               </select>
             </label>
             <label>
-              Role
+              {copy.uiLanguage}
+              <select
+                value={uiLocale}
+                onChange={(event) => setUiLocale(event.target.value as UiLocale)}
+                aria-label="UI Language"
+              >
+                {UI_LOCALES.map((locale) => (
+                  <option key={locale} value={locale}>
+                    {UI_LOCALE_LABELS[locale]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {copy.role}
               <select value={role} onChange={(event) => setRole(event.target.value as Role)} aria-label="Role switcher">
                 {ROLES.map((item) => (
                   <option key={item} value={item}>
@@ -355,10 +396,10 @@ export default function App() {
         </header>
         <div className="tabs">
           <button type="button" className={centerTab === "chat" ? "on" : ""} onClick={() => setCenterTab("chat")}>
-            Chat
+            {copy.chat}
           </button>
           <button type="button" className={centerTab === "inbox" ? "on" : ""} onClick={() => setCenterTab("inbox")}>
-            Inbox
+            {copy.inbox}
           </button>
         </div>
         <div className="center-body">{centerTab === "chat" ? chatView : inboxView}</div>
