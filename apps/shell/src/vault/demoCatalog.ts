@@ -12,6 +12,10 @@ import vatAudit from "@examples/demo-vault/_OS/artifacts/vat-audit.json";
 import legalMemo from "@examples/demo-vault/_OS/artifacts/legal-memo.json";
 import unassignedReceipts from "@examples/demo-vault/_OS/artifacts/unassigned-receipts.json";
 import osChangeCard from "@examples/demo-vault/_OS/artifacts/os-change-card.json";
+import disclosureLedger from "@examples/demo-vault/_OS/artifacts/disclosure-ledger.json";
+import roundInfoPack from "@examples/demo-vault/_OS/artifacts/round-info-pack.json";
+import investorMemos from "@examples/demo-vault/_OS/artifacts/investor-memos.json";
+import inboundRequests from "@examples/demo-vault/_OS/artifacts/inbound-requests.json";
 import personalManifest from "@examples/demo-personal-vault/_OS/manifest.json";
 import householdCash from "@examples/demo-personal-vault/_OS/artifacts/household-cash.json";
 import readingNotes from "@examples/demo-personal-vault/_OS/artifacts/reading-notes.json";
@@ -19,6 +23,10 @@ import franceManifest from "@examples/demo-france-vault/_OS/manifest.json";
 import franceSnapshot from "@examples/demo-france-vault/_OS/ui_versions/v1/manifest.json";
 import francePnl from "@examples/demo-france-vault/_OS/artifacts/monthly-pnl.json";
 import franceCash from "@examples/demo-france-vault/_OS/artifacts/cash-flow-bridge.json";
+import franceDisclosure from "@examples/demo-france-vault/_OS/artifacts/disclosure-ledger.json";
+import franceRound from "@examples/demo-france-vault/_OS/artifacts/round-info-pack.json";
+import franceMemos from "@examples/demo-france-vault/_OS/artifacts/investor-memos.json";
+import franceInbound from "@examples/demo-france-vault/_OS/artifacts/inbound-requests.json";
 import type {
   Artifact,
   ChangeCard,
@@ -61,6 +69,10 @@ export const VAULT_SEEDS: VaultSeed[] = [
       legalMemo,
       unassignedReceipts,
       osChangeCard,
+      disclosureLedger,
+      roundInfoPack,
+      investorMemos,
+      inboundRequests,
     ] as Artifact[]),
     changeCard: clone(businessChangeCard as ChangeCard),
     inbox: [
@@ -94,6 +106,22 @@ export const VAULT_SEEDS: VaultSeed[] = [
           es: "La auditoría de IVA tiene una revisión",
           "pt-BR": "A auditoria de IVA tem um item para revisar",
           de: "USt-Prüfung hat einen Review-Punkt",
+        },
+      },
+      {
+        id: "inbox-investor",
+        title: "Inbound investor request awaiting pack review",
+        detail: "Demo Investor North asked for the staged round info pack.",
+        artifactId: "inbound-requests",
+        status: "unread",
+        priority: "high",
+        displayLabels: {
+          en: "Inbound investor request awaiting pack review",
+          it: "Richiesta investitore in attesa di revisione pack",
+          fr: "Demande investisseur en attente de revue du pack",
+          es: "Solicitud de inversor pendiente de revisión del pack",
+          "pt-BR": "Pedido de investidor aguardando revisão do pacote",
+          de: "Investorenanfrage wartet auf Paketprüfung",
         },
       },
     ],
@@ -142,6 +170,14 @@ export const VAULT_SEEDS: VaultSeed[] = [
           kind: "upcoming",
           status: "due",
           displayLabels: { en: "VAT period cut-off review", it: "Revisione cut-off periodo IVA", fr: "Revue de cut-off TVA", es: "Revisión de corte de IVA", "pt-BR": "Revisão de corte do IVA", de: "USt-Periodenabschluss prüfen" },
+        },
+        {
+          id: "evt-round",
+          title: "Demo Series A pack readiness review",
+          at: "2026-12-30T10:00:00Z",
+          kind: "upcoming",
+          status: "scheduled",
+          displayLabels: { en: "Demo Series A pack readiness review", it: "Revisione readiness pack Series A demo", fr: "Revue de préparation du pack Series A démo", es: "Revisión de preparación del pack Series A demo", "pt-BR": "Revisão de prontidão do pacote Series A demo", de: "Readiness-Review des Demo-Series-A-Pakets" },
         },
       ],
     },
@@ -245,7 +281,14 @@ export const VAULT_SEEDS: VaultSeed[] = [
     },
     manifest: clone(franceManifest as Manifest),
     snapshot: clone(franceSnapshot as Manifest),
-    artifacts: clone([franceCash, francePnl] as Artifact[]),
+    artifacts: clone([
+      franceCash,
+      francePnl,
+      franceDisclosure,
+      franceRound,
+      franceMemos,
+      franceInbound,
+    ] as Artifact[]),
     changeCard: null,
     inbox: [
       {

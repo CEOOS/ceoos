@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0",
+  "id": "inbound-requests",
+  "title": "Inbound Requests",
+  "kind": "inbound-requests",
+  "status": "live",
+  "verticalId": "investors",
+  "folderId": null,
+  "summary": "Synthetic inbound investor inquiries with NDA status and follow-up actions.",
+  "displayLabels": {
+    "en": "Inbound Requests",
+    "it": "Richieste in ingresso",
+    "fr": "Demandes entrantes",
+    "es": "Solicitudes entrantes",
+    "pt-BR": "Solicitações recebidas",
+    "de": "Eingehende Anfragen"
+  },
+  "payload": {
+    "requests": [
+      {
+        "id": "req-north",
+        "investor": "Demo Investor North",
+        "highlight": "Asked for the staged round info pack",
+        "nda": "signed",
+        "followUp": "Share staged pack after Owner review"
+      },
+      {
+        "id": "req-circle",
+        "investor": "Demo Shareholder Circle",
+        "highlight": "Requested the latest board memo",
+        "nda": "not-required",
+        "followUp": "Confirm disclosure ledger entry"
+      }
+    ]
+  }
+}

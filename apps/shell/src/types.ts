@@ -11,7 +11,11 @@ export type ArtifactKind =
   | "vat-audit"
   | "document"
   | "change-card"
-  | "note";
+  | "note"
+  | "disclosure-ledger"
+  | "round-pack"
+  | "investor-memo"
+  | "inbound-requests";
 
 export interface Manifest {
   schemaVersion: "0";

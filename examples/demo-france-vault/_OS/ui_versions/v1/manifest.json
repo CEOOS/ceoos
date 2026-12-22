@@ -23,7 +23,8 @@
   "fiscalYear": { "startMonth": 1, "endMonth": 12 },
   "jurisdictionPackId": "fr-sas-pcg",
   "verticals": [
-    { "id": "finance", "name": "Finance", "blueprintId": "fr-sas-pcg" }
+    { "id": "finance", "name": "Finance", "blueprintId": "fr-sas-pcg" },
+    { "id": "investors", "name": "Investors", "blueprintId": "investors" }
   ],
   "folders": [
     { "id": "year-end", "name": "Year End" }

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0",
+  "id": "investors-associative-v0",
+  "name": "Investors associative classification",
+  "vaultScope": "intra-vault",
+  "signatureFormat": "CHANNEL_DIR|COUNTERPARTY",
+  "rules": [
+    {
+      "id": "inbound-demo-investor-north",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "inbound",
+        "COUNTERPARTY": "Demo Investor North"
+      },
+      "assign": {
+        "verticalId": "investors",
+        "artifactId": "inbound-requests",
+        "category": "investor-inquiry"
+      }
+    },
+    {
+      "id": "disclosure-demo-shareholder-circle",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "outbound",
+        "COUNTERPARTY": "Demo Shareholder Circle"
+      },
+      "assign": {
+        "verticalId": "investors",
+        "artifactId": "disclosure-ledger",
+        "category": "disclosure"
+      }
+    }
+  ]
+}

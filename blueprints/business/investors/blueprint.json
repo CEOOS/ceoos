@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0",
+  "id": "investors",
+  "name": "Investors",
+  "entityKinds": ["business"],
+  "summary": "Synthetic Business Vertical Blueprint for investor disclosure, round readiness, memos, and inbound requests. Bridges stay intra-Vault across Finance and Legal.",
+  "homepage": "https://ceoos.org/blueprints",
+  "verticals": [{ "id": "investors", "name": "Investors" }],
+  "artifactIds": [
+    "disclosure-ledger",
+    "round-info-pack",
+    "investor-memos",
+    "inbound-requests"
+  ],
+  "rulePackId": "investors-associative-v0",
+  "displayLabels": {
+    "en": "Investors",
+    "it": "Investitori",
+    "fr": "Investisseurs",
+    "es": "Inversores",
+    "pt-BR": "Investidores",
+    "de": "Investoren"
+  },
+  "synthetic": true
+}

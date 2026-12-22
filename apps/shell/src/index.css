@@ -524,12 +524,16 @@ table {
   border-collapse: collapse;
 }
 
+th,
 td {
   padding: 8px 0;
   border-bottom: 1px solid var(--ceoos-border);
+  text-align: left;
+  vertical-align: top;
 }
 
-td:last-child {
+td:last-child,
+th:last-child {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }

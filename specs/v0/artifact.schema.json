@@ -18,7 +18,11 @@
         "vat-audit",
         "document",
         "change-card",
-        "note"
+        "note",
+        "disclosure-ledger",
+        "round-pack",
+        "investor-memo",
+        "inbound-requests"
       ]
     },
     "status": { "enum": ["live", "draft", "archived"] },

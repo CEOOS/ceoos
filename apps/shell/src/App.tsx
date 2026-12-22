@@ -169,7 +169,20 @@ export default function App() {
             onClick={() => setExpanded((current) => ({ ...current, [group.id]: !current[group.id] }))}
           >
             <span>{expanded[group.id] ? "▾" : "▸"}</span>
-            <span>{group.kind === "unassigned" ? copy.unassigned : group.name}</span>
+            <span>
+              {group.kind === "unassigned"
+                ? copy.unassigned
+                : group.id === "investors"
+                  ? localizedLabel(uiLocale, group.name, {
+                      en: "Investors",
+                      it: "Investitori",
+                      fr: "Investisseurs",
+                      es: "Inversores",
+                      "pt-BR": "Investidores",
+                      de: "Investoren",
+                    })
+                  : group.name}
+            </span>
             <em>{group.kind}</em>
           </button>
           {expanded[group.id] &&

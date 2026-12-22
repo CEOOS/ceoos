@@ -179,6 +179,85 @@ export function PreviewPane({
         </section>
       )}
 
+      {artifact.kind === "disclosure-ledger" && (
+        <section className="card">
+          <table>
+            <thead>
+              <tr>
+                <th>Investor</th>
+                <th>Date</th>
+                <th>Pack</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody>
+              {((payload.entries as { investor: string; date: string; version: string; pack: string; state: string; confidentiality: string }[]) ?? []).map(
+                (entry) => (
+                  <tr key={`${entry.investor}-${entry.version}-${entry.pack}`}>
+                    <td>{entry.investor}</td>
+                    <td>{entry.date}</td>
+                    <td>
+                      {entry.pack}
+                      <div className="muted">{entry.confidentiality}</div>
+                    </td>
+                    <td>{entry.state}</td>
+                  </tr>
+                ),
+              )}
+            </tbody>
+          </table>
+        </section>
+      )}
+
+      {artifact.kind === "round-pack" && (
+        <section className="card">
+          <p className="eyebrow">{String(payload.round ?? "Round pack")}</p>
+          <ul className="checks">
+            {((payload.readiness as { id: string; label: string; result: string }[]) ?? []).map((item) => (
+              <li key={item.id}>
+                <span>{item.label}</span>
+                <em className={item.result === "ready" ? "ok" : "warn"}>{item.result}</em>
+              </li>
+            ))}
+          </ul>
+          <p className="muted">Intra-Vault bridges only: Finance and Legal artifacts stay inside this Vault.</p>
+        </section>
+      )}
+
+      {artifact.kind === "investor-memo" && (
+        <section className="card">
+          <ul className="checks">
+            {((payload.highlights as { id: string; label: string; value: string }[]) ?? []).map((item) => (
+              <li key={item.id}>
+                <span>{item.label}</span>
+                <em className="ok">{item.value}</em>
+              </li>
+            ))}
+          </ul>
+          {((payload.memos as { id: string; title: string; excerpt: string }[]) ?? []).map((memo) => (
+            <article key={memo.id} className="doc">
+              <strong>{memo.title}</strong>
+              <p className="muted">{memo.excerpt}</p>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {artifact.kind === "inbound-requests" && (
+        <section className="card">
+          {((payload.requests as { id: string; investor: string; highlight: string; nda: string; followUp: string }[]) ?? []).map(
+            (request) => (
+              <article key={request.id} className="doc">
+                <strong>{request.investor}</strong>
+                <p>{request.highlight}</p>
+                <p className="muted">NDA: {request.nda}</p>
+                <p className="muted">{request.followUp}</p>
+              </article>
+            ),
+          )}
+        </section>
+      )}
+
       {(artifact.kind === "document" || artifact.kind === "note") && (
         <section className="card doc">
           <p>{String(payload.excerpt ?? payload.note ?? "Synthetic document preview.")}</p>
