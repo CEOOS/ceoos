@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "0",
+  "id": "disclosure-ledger",
+  "title": "Disclosure Ledger",
+  "kind": "disclosure-ledger",
+  "status": "live",
+  "verticalId": "investors",
+  "folderId": null,
+  "summary": "Synthetic ledger of what has been shared with each demo investor and what is staged next.",
+  "displayLabels": {
+    "en": "Disclosure Ledger",
+    "it": "Registro disclosure",
+    "fr": "Registre de communication",
+    "es": "Libro de divulgación",
+    "pt-BR": "Livro de divulgação",
+    "de": "Offenlegungsregister"
+  },
+  "payload": {
+    "entries": [
+      {
+        "investor": "Demo Investor North",
+        "date": "2026-11-12",
+        "version": "v3",
+        "pack": "Q3 KPI pack",
+        "confidentiality": "confidential",
+        "state": "shared"
+      },
+      {
+        "investor": "Demo Shareholder Circle",
+        "date": "2026-12-02",
+        "version": "v1",
+        "pack": "Board memo pack",
+        "confidentiality": "restricted",
+        "state": "shared"
+      },
+      {
+        "investor": "Demo Investor North",
+        "date": "2026-12-30",
+        "version": "v4-draft",
+        "pack": "Round info pack",
+        "confidentiality": "confidential",
+        "state": "staged"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "0",
+  "id": "sales",
+  "name": "Sales",
+  "entityKinds": [
+    "business"
+  ],
+  "summary": "Synthetic Sales and Online Revenue Monitoring Vertical. Revenue reconciliation bridges stay intra-Vault with Finance.",
+  "homepage": "https://ceoos.org/blueprints",
+  "verticals": [
+    {
+      "id": "sales",
+      "name": "Sales"
+    }
+  ],
+  "artifactIds": [
+    "online-sales",
+    "b2b-pipeline"
+  ],
+  "rulePackId": "sales-associative-v0",
+  "displayLabels": {
+    "en": "Sales",
+    "it": "Vendite",
+    "fr": "Ventes",
+    "es": "Ventas",
+    "pt-BR": "Vendas",
+    "de": "Vertrieb"
+  },
+  "synthetic": true,
+  "defaultHarness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "team_signoff",
+      "auditTrail": "hash_chained"
+    },
+    "contentHarness": {
+      "piiProtection": "strict_redact",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "founder-analytical-en",
+      "factGrounding": "vault_citations_required"
+    }
+  }
+}

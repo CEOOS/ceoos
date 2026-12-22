@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "0",
+  "id": "household-cash",
+  "title": "Household Cash Snapshot",
+  "kind": "note",
+  "status": "live",
+  "verticalId": "household",
+  "folderId": null,
+  "summary": "Synthetic household cash snapshot. Isolated from every Business Vault.",
+  "payload": {
+    "currency": "EUR",
+    "period": "2026-11",
+    "opening": 2400,
+    "closing": 2150,
+    "note": "Fictional personal figures for the Demo Personal Vault only."
+  }
+}

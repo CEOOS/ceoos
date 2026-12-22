@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0",
+  "id": "marketing-associative-v0",
+  "name": "Marketing associative classification",
+  "vaultScope": "intra-vault",
+  "signatureFormat": "CHANNEL_DIR|COUNTERPARTY",
+  "rules": [
+    {
+      "id": "inflow-demo-patreon",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "inflow",
+        "COUNTERPARTY": "Demo Membership Desk"
+      },
+      "assign": {
+        "verticalId": "marketing",
+        "artifactId": "creator-monetization",
+        "category": "membership"
+      }
+    },
+    {
+      "id": "outflow-demo-ads",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "outflow",
+        "COUNTERPARTY": "Demo Ads Network"
+      },
+      "assign": {
+        "verticalId": "marketing",
+        "artifactId": "adv-campaigns",
+        "category": "paid-media"
+      }
+    }
+  ]
+}

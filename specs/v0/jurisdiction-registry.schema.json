@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/jurisdiction-registry.schema.json",
+  "title": "ceoos Jurisdiction Registry",
+  "description": "Starter registry of target jurisdictions, legal forms, accounting standards, and currencies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "markets", "jurisdictions"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "markets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["europe", "americasOceania"],
+      "properties": {
+        "europe": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Z]{2}$" }
+        },
+        "americasOceania": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[A-Z]{2}$" }
+        }
+      }
+    },
+    "jurisdictions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "countries", "legalForms", "accountingStandards", "currencies"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "countries": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^[A-Z]{2}$" }
+          },
+          "legalForms": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "accountingStandards": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "statements"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "name": { "type": "string", "minLength": 1 },
+                "statements": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "enum": ["profit-and-loss", "balance-sheet"] }
+                }
+              }
+            }
+          },
+          "currencies": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^[A-Z]{3}$" }
+          },
+          "fallback": { "type": "boolean" },
+          "packId": { "type": "string" }
+        }
+      }
+    }
+  }
+}

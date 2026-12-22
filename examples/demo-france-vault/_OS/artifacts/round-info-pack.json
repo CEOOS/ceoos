@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0",
+  "id": "round-info-pack",
+  "title": "Upcoming Round Info Pack",
+  "kind": "round-pack",
+  "status": "draft",
+  "verticalId": "investors",
+  "folderId": null,
+  "summary": "Synthetic dataroom readiness checklist. Cap table and financial references bridge only inside this Vault.",
+  "displayLabels": {
+    "en": "Upcoming Round Info Pack",
+    "it": "Pack informativo round",
+    "fr": "Pack d'information du tour",
+    "es": "Pack de información de la ronda",
+    "pt-BR": "Pacote de informações da rodada",
+    "de": "Info-Paket der Finanzierungsrunde"
+  },
+  "payload": {
+    "round": "Demo Series A",
+    "readiness": [
+      { "id": "cap-table", "label": "Cap table snapshot from Finance", "result": "ready" },
+      { "id": "financial-pack", "label": "Monthly P&L and cash bridge from Finance", "result": "ready" },
+      { "id": "legal-pack", "label": "Governance memo from Legal", "result": "review" },
+      { "id": "nda-template", "label": "NDA template staged", "result": "ready" }
+    ],
+    "bridges": [
+      { "verticalId": "finance", "artifactId": "monthly-pnl" },
+      { "verticalId": "finance", "artifactId": "cash-flow-bridge" },
+      { "verticalId": "legal", "artifactId": "legal-memo" }
+    ]
+  }
+}

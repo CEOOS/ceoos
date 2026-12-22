@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "0",
+  "id": "sales-associative-v0",
+  "name": "Sales associative classification",
+  "vaultScope": "intra-vault",
+  "signatureFormat": "CHANNEL_DIR|COUNTERPARTY",
+  "rules": [
+    {
+      "id": "inflow-demo-checkout",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "inflow",
+        "COUNTERPARTY": "Demo Checkout Desk"
+      },
+      "assign": {
+        "verticalId": "sales",
+        "artifactId": "online-sales",
+        "category": "online-revenue"
+      }
+    },
+    {
+      "id": "pipeline-demo-enterprise",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "pipeline",
+        "COUNTERPARTY": "Demo Enterprise Account"
+      },
+      "assign": {
+        "verticalId": "sales",
+        "artifactId": "b2b-pipeline",
+        "category": "enterprise-deal"
+      }
+    }
+  ]
+}

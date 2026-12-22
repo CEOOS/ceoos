@@ -1,0 +1,32 @@
+ceoos (ceoos.org) — Copyright (c) 2026 TYNK SRL
+
+Split licensing
+---------------
+
+This repository uses a split licensing model:
+
+- Elastic License 2.0 (ELv2) governs the source-available core application,
+  including `apps/shell/` and the root packages. See the root `LICENSE` file.
+- Apache License 2.0 governs the open specifications, Vertical Blueprints, and
+  Community Themes in `specs/`, `blueprints/`, and `themes/`. See
+  `specs/LICENSE`, `blueprints/LICENSE`, and `themes/LICENSE`.
+
+No license in this repository grants trademark rights. See `TRADEMARKS.md`.
+
+Third-party software
+--------------------
+
+The UI Shell and validation tooling depend on third-party packages that remain
+under their own licenses. Production runtime dependencies of `apps/shell` are:
+
+- react — MIT
+- react-dom — MIT
+- scheduler — MIT
+
+Development and validation tooling includes packages under MIT, Apache-2.0,
+BSD-3-Clause, ISC, and CC-BY-4.0. Those packages are not relicensed by this
+NOTICE. Their license texts ship with the respective packages in
+`node_modules` after install.
+
+This product includes software developed by third parties. Use of those
+packages is subject to the licenses published by their authors.

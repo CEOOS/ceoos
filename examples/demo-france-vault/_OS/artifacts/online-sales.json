@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "0",
+  "id": "online-sales",
+  "title": "Online Sales Monitoring",
+  "kind": "online-sales",
+  "status": "live",
+  "verticalId": "sales",
+  "folderId": null,
+  "summary": "Synthetic daily checkout telemetry across demo storefronts, with an intra-Vault Finance bridge.",
+  "displayLabels": {
+    "en": "Online Sales Monitoring",
+    "it": "Monitoraggio vendite online",
+    "fr": "Suivi des ventes en ligne",
+    "es": "Monitoreo de ventas online",
+    "pt-BR": "Monitoramento de vendas online",
+    "de": "Online-Umsatzmonitoring"
+  },
+  "payload": {
+    "channels": [
+      { "id": "stripe", "name": "Stripe", "orders": 42, "revenue": "€6,180" },
+      { "id": "shopify", "name": "Shopify", "orders": 27, "revenue": "€3,940" },
+      { "id": "gumroad", "name": "Gumroad", "orders": 15, "revenue": "€1,220" }
+    ],
+    "kpis": [
+      { "id": "mrr", "label": "MRR", "value": "€11,400" },
+      { "id": "arr", "label": "ARR", "value": "€136,800" },
+      { "id": "cvr", "label": "Conversion rate", "value": "3.1%" },
+      { "id": "refunds", "label": "Refunds", "value": "1.4%" },
+      { "id": "churn", "label": "Churn", "value": "2.0%" }
+    ],
+    "bridge": { "verticalId": "finance", "artifactId": "monthly-pnl" }
+  }
+}

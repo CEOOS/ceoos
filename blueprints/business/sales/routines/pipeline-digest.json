@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "0",
+  "id": "pipeline-digest",
+  "title": "Pipeline digest",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic Sales routine that summarizes the B2B pipeline inside this Vault.",
+  "displayLabels": {
+    "en": "Pipeline digest",
+    "it": "Digest pipeline",
+    "fr": "Digest pipeline",
+    "es": "Digest del pipeline",
+    "pt-BR": "Digest do pipeline",
+    "de": "Pipeline-Digest"
+  },
+  "outputArtifactId": "b2b-pipeline",
+  "harness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "team_signoff",
+      "auditTrail": "hash_chained"
+    },
+    "contentHarness": {
+      "piiProtection": "strict_redact",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "founder-analytical-en",
+      "factGrounding": "vault_citations_required"
+    }
+  },
+  "trigger": {
+    "type": "cron",
+    "cron": {
+      "expression": "0 7 * * 1",
+      "timezone": "Europe/Rome"
+    }
+  },
+  "textual": {
+    "instructions": "Read B2B Pipeline and Online Sales in this Vault. Draft a weekly pipeline digest with cited figures.",
+    "expectedOutputs": [
+      "Pipeline digest note"
+    ],
+    "guardrails": [
+      "Redact customer PII",
+      "Stay inside this Vault"
+    ]
+  },
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-21T07:00:00Z"
+  }
+}

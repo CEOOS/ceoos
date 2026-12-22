@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0",
+  "id": "cc-add-treasury-vertical",
+  "title": "Add Treasury Vertical",
+  "authorRole": "Owner",
+  "status": "preview",
+  "rationale": "Synthetic proposal: add a Treasury Vertical so cash Artifacts can be grouped separately from Finance reporting.",
+  "targetPaths": ["/_OS/manifest.json"],
+  "diff": [
+    {
+      "path": "/_OS/manifest.json#verticals",
+      "before": "Finance, Tax, Legal",
+      "after": "Finance, Tax, Legal, Treasury"
+    },
+    {
+      "path": "/_OS/manifest.json#uiVersion",
+      "before": "v2",
+      "after": "v3"
+    }
+  ],
+  "rollback": {
+    "uiVersion": "v1",
+    "snapshotPath": "/_OS/ui_versions/v1"
+  }
+}

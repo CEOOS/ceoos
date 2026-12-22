@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "0",
+  "id": "investor-memos",
+  "title": "Investor Memos & Highlights",
+  "kind": "investor-memo",
+  "status": "live",
+  "verticalId": "investors",
+  "folderId": null,
+  "summary": "Synthetic periodic investor update, board memo, and KPI highlights.",
+  "displayLabels": {
+    "en": "Investor Memos & Highlights",
+    "it": "Memo e highlight investitori",
+    "fr": "Mémos et points investisseurs",
+    "es": "Memos y destacados de inversores",
+    "pt-BR": "Memos e destaques de investidores",
+    "de": "Investoren-Memos und Highlights"
+  },
+  "payload": {
+    "period": "2026-Q4",
+    "highlights": [
+      { "id": "kpi-revenue", "label": "Demo revenue run-rate", "value": "stable" },
+      { "id": "kpi-cash", "label": "Demo cash runway", "value": "within plan" },
+      { "id": "kpi-hiring", "label": "Demo hiring plan", "value": "on track" }
+    ],
+    "memos": [
+      {
+        "id": "memo-q4",
+        "title": "Q4 investor update",
+        "excerpt": "Synthetic quarterly note covering demo KPIs and the staged round pack."
+      },
+      {
+        "id": "memo-board",
+        "title": "Board memo",
+        "excerpt": "Synthetic board note. No real resolutions or parties are included."
+      }
+    ]
+  }
+}

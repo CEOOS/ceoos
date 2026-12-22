@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "0",
+  "id": "slack-pulse-digest",
+  "title": "Slack Pulse digest",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic Slack slash-command routine that summarizes this Vault Pulse.",
+  "displayLabels": {
+    "en": "Slack Pulse digest",
+    "it": "Digest Pulse Slack",
+    "fr": "Digest Pulse Slack",
+    "es": "Digest Pulse de Slack",
+    "pt-BR": "Digest Pulse do Slack",
+    "de": "Slack-Pulse-Digest"
+  },
+  "summaryDisplayLabels": {
+    "en": "Synthetic Slack slash-command routine that summarizes this Vault Pulse.",
+    "it": "Routine sintetica con comando Slack che riassume il Pulse di questo Vault.",
+    "fr": "Routine synthétique à commande Slack qui résume le Pulse de ce Vault.",
+    "es": "Rutina sintética con comando de Slack que resume el Pulse de este Vault.",
+    "pt-BR": "Rotina sintética com comando Slack que resume o Pulse deste Vault.",
+    "de": "Synthetische Slack-Befehl-Routine, die den Pulse dieses Vaults zusammenfasst."
+  },
+  "trigger": {
+    "type": "slack_command",
+    "slack_command": {
+      "command": "/ceoos-pulse",
+      "channel": "#demo-ops"
+    }
+  },
+  "textual": {
+    "instructions": "Summarize Key Facts, upcoming events, and unread Inbox items for this Vault only.",
+    "expectedOutputs": [
+      "Slack digest message"
+    ],
+    "guardrails": [
+      "Never include another Vault",
+      "Do not post secrets"
+    ]
+  },
+  "lastRun": {
+    "status": "never"
+  },
+  "outputArtifactId": "monthly-pnl",
+  "harness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "none",
+      "auditTrail": "standard"
+    },
+    "contentHarness": {
+      "piiProtection": "vault_only_no_external",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "none",
+      "factGrounding": "vault_citations_required"
+    }
+  }
+}

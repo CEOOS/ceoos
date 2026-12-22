@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/theme.schema.json",
+  "title": "ceoos Community Theme",
+  "description": "Pluggable visual theme hosted under /themes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "version", "tokensCss", "tokens"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "minLength": 1 },
+    "author": { "type": "string" },
+    "tokensCss": { "type": "string", "minLength": 1 },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bg",
+        "surface",
+        "surface2",
+        "border",
+        "text",
+        "textMuted",
+        "accent",
+        "accentSoft",
+        "danger",
+        "warning",
+        "radius"
+      ],
+      "properties": {
+        "bg": { "type": "string" },
+        "surface": { "type": "string" },
+        "surface2": { "type": "string" },
+        "border": { "type": "string" },
+        "text": { "type": "string" },
+        "textMuted": { "type": "string" },
+        "accent": { "type": "string" },
+        "accentSoft": { "type": "string" },
+        "danger": { "type": "string" },
+        "warning": { "type": "string" },
+        "radius": { "type": "string" }
+      }
+    }
+  }
+}

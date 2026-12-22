@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "0",
+  "id": "vat-audit",
+  "title": "VAT Audit",
+  "kind": "vat-audit",
+  "status": "live",
+  "verticalId": "tax",
+  "folderId": null,
+  "summary": "Synthetic VAT control checklist for Acme Italia S.r.l.",
+  "payload": {
+    "period": "2026-Q4",
+    "checks": [
+      { "id": "output-sample", "label": "Output VAT sample reconciled", "result": "pass" },
+      { "id": "input-sample", "label": "Input VAT sample matched to Demo Supplier Beta", "result": "pass" },
+      { "id": "timing", "label": "Period cut-off reviewed", "result": "review" }
+    ]
+  }
+}

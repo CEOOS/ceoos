@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "0",
+  "id": "cash-flow-bridge",
+  "title": "Cash Flow Bridge",
+  "kind": "cash-flow-bridge",
+  "status": "live",
+  "verticalId": "finance",
+  "folderId": null,
+  "summary": "Synthetic intra-Vault cash bridge for Acme Italia S.r.l.",
+  "payload": {
+    "currency": "EUR",
+    "period": "2026-11",
+    "opening": 120000,
+    "closing": 134000,
+    "steps": [
+      { "label": "Opening cash", "amount": 120000 },
+      { "label": "Operating inflow", "amount": 45000 },
+      { "label": "Operating outflow", "amount": -28000 },
+      { "label": "Investing", "amount": -8000 },
+      { "label": "Financing", "amount": 5000 },
+      { "label": "Closing cash", "amount": 134000 }
+    ],
+    "series": [120000, 128000, 131000, 126000, 134000, 134000]
+  }
+}

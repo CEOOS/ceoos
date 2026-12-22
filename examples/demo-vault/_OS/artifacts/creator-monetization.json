@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0",
+  "id": "creator-monetization",
+  "title": "Streaming, Patreon & Creator Monetization",
+  "kind": "creator-monetization",
+  "status": "live",
+  "verticalId": "marketing",
+  "folderId": null,
+  "summary": "Synthetic memberships, sponsorships, and affiliate deals with an intra-Vault Finance bridge.",
+  "displayLabels": {
+    "en": "Streaming, Patreon & Creator Monetization",
+    "it": "Streaming, Patreon e monetizzazione creator",
+    "fr": "Streaming, Patreon et monétisation créateur",
+    "es": "Streaming, Patreon y monetización creator",
+    "pt-BR": "Streaming, Patreon e monetização de creator",
+    "de": "Streaming, Patreon und Creator-Monetarisierung"
+  },
+  "payload": {
+    "streams": [
+      { "id": "patreon", "label": "Patreon / memberships", "value": "€2,400 demo MRR" },
+      { "id": "sponsors", "label": "Brand sponsorships", "value": "2 active demo deals" },
+      { "id": "affiliate", "label": "Affiliate deals", "value": "€610 demo month" }
+    ],
+    "bridge": { "verticalId": "finance", "artifactId": "cash-flow-bridge" }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/manifest.schema.json",
+  "title": "ceoos Vault Manifest",
+  "description": "Declarative identity and layout of a single air-gapped Entity Vault.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "entity", "vault", "steward", "uiVersion", "verticals", "folders"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "displayName", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "displayName": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["business", "family", "personal"] }
+      }
+    },
+    "vault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "adapter", "isolation"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "adapter": { "enum": ["google-drive", "s3", "local"] },
+        "isolation": { "const": "air-gapped" }
+      }
+    },
+    "steward": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["botId", "scope"],
+      "properties": {
+        "botId": { "type": "string", "minLength": 1 },
+        "scope": { "const": "single-entity" }
+      }
+    },
+    "uiVersion": { "type": "string", "minLength": 1 },
+    "themeId": { "type": "string", "minLength": 1 },
+    "jurisdiction": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "legalForm": { "type": "string", "minLength": 1 },
+    "accountingStandard": { "type": "string", "minLength": 1 },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "fiscalYear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startMonth", "endMonth"],
+      "properties": {
+        "startMonth": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "endMonth": { "type": "integer", "minimum": 1, "maximum": 12 }
+      }
+    },
+    "jurisdictionPackId": { "type": "string", "minLength": 1 },
+    "displayLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "verticals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "blueprintId": { "type": "string" }
+        }
+      }
+    },
+    "folders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

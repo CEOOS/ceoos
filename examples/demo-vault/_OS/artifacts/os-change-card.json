@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "0",
+  "id": "os-change-card",
+  "title": "Change Card · Add Treasury Vertical",
+  "kind": "change-card",
+  "status": "draft",
+  "verticalId": null,
+  "folderId": null,
+  "summary": "Owner-only proposal to add a Treasury Vertical to this Vault /_OS/.",
+  "payload": {
+    "changeCardId": "cc-add-treasury-vertical"
+  }
+}

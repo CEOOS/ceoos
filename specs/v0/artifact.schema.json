@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/artifact.schema.json",
+  "title": "ceoos Artifact",
+  "description": "A Vault-local Artifact definition previewed by the UI Shell.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "kind", "status"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "kind": {
+      "enum": [
+        "cash-flow-bridge",
+        "monthly-pnl",
+        "cpb-radar",
+        "vat-audit",
+        "document",
+        "change-card",
+        "note",
+        "disclosure-ledger",
+        "round-pack",
+        "investor-memo",
+        "inbound-requests",
+        "social-editorial",
+        "creator-monetization",
+        "adv-campaigns",
+        "media-kit",
+        "online-sales",
+        "b2b-pipeline"
+      ]
+    },
+    "status": { "enum": ["live", "draft", "archived"] },
+    "verticalId": { "type": ["string", "null"] },
+    "folderId": { "type": ["string", "null"] },
+    "summary": { "type": "string" },
+    "displayLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "payload": { "type": "object" }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "0",
+  "id": "b2b-pipeline",
+  "title": "B2B / Enterprise Pipeline",
+  "kind": "b2b-pipeline",
+  "status": "live",
+  "verticalId": "sales",
+  "folderId": null,
+  "summary": "Synthetic enterprise deals, stages, weighted forecast, and renewal tracker.",
+  "displayLabels": {
+    "en": "B2B / Enterprise Pipeline",
+    "it": "Pipeline B2B / enterprise",
+    "fr": "Pipeline B2B / enterprise",
+    "es": "Pipeline B2B / enterprise",
+    "pt-BR": "Pipeline B2B / enterprise",
+    "de": "B2B- / Enterprise-Pipeline"
+  },
+  "payload": {
+    "forecast": "€48,000 weighted demo",
+    "deals": [
+      { "id": "deal-a", "account": "Demo Enterprise Account", "stage": "proposal", "amount": "€24,000", "weight": "40%" },
+      { "id": "deal-b", "account": "Demo Studio Partner", "stage": "negotiation", "amount": "€18,000", "weight": "60%" }
+    ],
+    "renewals": [
+      { "id": "ren-a", "account": "Demo Retain Co", "date": "2027-01-15", "status": "on-track" }
+    ]
+  }
+}

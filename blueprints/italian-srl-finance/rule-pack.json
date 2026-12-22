@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0",
+  "id": "italian-srl-associative-v0",
+  "name": "Italian S.r.l. associative classification",
+  "vaultScope": "intra-vault",
+  "signatureFormat": "CHANNEL_DIR|COUNTERPARTY",
+  "rules": [
+    {
+      "id": "inflow-demo-customer-alpha",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "inflow",
+        "COUNTERPARTY": "Demo Customer Alpha"
+      },
+      "assign": {
+        "verticalId": "finance",
+        "artifactId": "cash-flow-bridge",
+        "category": "operating-inflow"
+      }
+    },
+    {
+      "id": "outflow-demo-supplier-beta",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "outflow",
+        "COUNTERPARTY": "Demo Supplier Beta"
+      },
+      "assign": {
+        "verticalId": "finance",
+        "artifactId": "monthly-pnl",
+        "category": "operating-outflow"
+      }
+    },
+    {
+      "id": "outflow-demo-tax-desk",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "outflow",
+        "COUNTERPARTY": "Demo Tax Desk"
+      },
+      "assign": {
+        "verticalId": "tax",
+        "artifactId": "vat-audit",
+        "category": "vat-settlement"
+      }
+    },
+    {
+      "id": "inflow-demo-counsel-retainer",
+      "signature": "CHANNEL_DIR|COUNTERPARTY",
+      "match": {
+        "CHANNEL_DIR": "outflow",
+        "COUNTERPARTY": "Demo Counsel LLP"
+      },
+      "assign": {
+        "verticalId": "legal",
+        "folderId": "q4-closing",
+        "category": "legal-retainer"
+      }
+    }
+  ]
+}

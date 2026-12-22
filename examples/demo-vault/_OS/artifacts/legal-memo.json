@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "0",
+  "id": "legal-memo",
+  "title": "Q4 Governance Memo",
+  "kind": "document",
+  "status": "live",
+  "verticalId": "legal",
+  "folderId": "q4-closing",
+  "summary": "Synthetic governance memo for the fictional Acme Italia S.r.l. Q4 close.",
+  "payload": {
+    "pages": 2,
+    "excerpt": "This placeholder memo records a fictional board pack checklist. No real resolutions or parties are included."
+  }
+}

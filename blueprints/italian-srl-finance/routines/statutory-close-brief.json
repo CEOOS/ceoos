@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "0",
+  "id": "statutory-close-brief",
+  "title": "Statutory close brief",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic Finance routine that drafts a statutory close brief from this Vault only.",
+  "displayLabels": {
+    "en": "Statutory close brief",
+    "it": "Brief di chiusura statutaria",
+    "fr": "Brief de clôture statutaire",
+    "es": "Brief de cierre estatutario",
+    "pt-BR": "Brief de fechamento estatutário",
+    "de": "Statutory-Abschlussbriefing"
+  },
+  "outputArtifactId": "monthly-pnl",
+  "harness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "owner_change_card",
+      "auditTrail": "hash_chained"
+    },
+    "contentHarness": {
+      "piiProtection": "vault_only_no_external",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "formal-statutory-it",
+      "factGrounding": "vault_citations_required"
+    }
+  },
+  "trigger": {
+    "type": "cron",
+    "cron": {
+      "expression": "0 8 1 * *",
+      "timezone": "Europe/Rome"
+    }
+  },
+  "textual": {
+    "instructions": "Read Monthly P&L and VAT Audit in this Vault. Draft a formal-statutory-it close brief with native statutory labels.",
+    "expectedOutputs": [
+      "Statutory close brief"
+    ],
+    "guardrails": [
+      "Keep native OIC labels",
+      "Owner Change Card before /_OS/ mutation"
+    ]
+  },
+  "lastRun": {
+    "status": "never"
+  }
+}

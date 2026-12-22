@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "0",
+  "id": "media-kit",
+  "title": "Media Kit & Brand Deliverables",
+  "kind": "media-kit",
+  "status": "live",
+  "verticalId": "marketing",
+  "folderId": null,
+  "summary": "Synthetic rate card, sponsor briefs, and deliverable tracker.",
+  "displayLabels": {
+    "en": "Media Kit & Brand Deliverables",
+    "it": "Media kit e deliverable brand",
+    "fr": "Media kit et livrables marque",
+    "es": "Media kit y entregables de marca",
+    "pt-BR": "Media kit e entregáveis de marca",
+    "de": "Media Kit und Marken-Deliverables"
+  },
+  "payload": {
+    "rateCard": [
+      { "id": "yt-integration", "label": "YouTube integration", "rate": "€800 demo" },
+      { "id": "newsletter", "label": "Newsletter mention", "rate": "€250 demo" },
+      { "id": "stream", "label": "Live stream slot", "rate": "€400 demo" }
+    ],
+    "deliverables": [
+      { "id": "brief-a", "sponsor": "Demo Sponsor Atelier", "status": "in-progress" },
+      { "id": "brief-b", "sponsor": "Demo Brand North", "status": "delivered" }
+    ]
+  }
+}

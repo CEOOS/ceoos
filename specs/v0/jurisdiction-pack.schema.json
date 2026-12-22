@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/jurisdiction-pack.schema.json",
+  "title": "ceoos Jurisdiction Pack",
+  "description": "Community Jurisdiction Pack with bilingual statutory P&L and Balance Sheet taxonomies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "country",
+    "legalForms",
+    "currency",
+    "accountingStandard",
+    "nativeLocale",
+    "statements"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "id": { "type": "string", "minLength": 1 },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "legalForms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "fiscalYear": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startMonth", "endMonth"],
+      "properties": {
+        "startMonth": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "endMonth": { "type": "integer", "minimum": 1, "maximum": 12 }
+      }
+    },
+    "accountingStandard": { "type": "string", "minLength": 1 },
+    "nativeLocale": { "type": "string", "minLength": 2 },
+    "displayLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "statements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profitAndLoss", "balanceSheet"],
+      "properties": {
+        "profitAndLoss": { "$ref": "#/$defs/taxonomy" },
+        "balanceSheet": { "$ref": "#/$defs/taxonomy" }
+      }
+    },
+    "synthetic": { "const": true },
+    "defaultHarness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["processHarness", "contentHarness"],
+      "properties": {
+        "processHarness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["singleVaultLock", "schemaValidation", "approvalGate", "dryRunPreview", "auditTrail"],
+          "properties": {
+            "singleVaultLock": { "const": true },
+            "schemaValidation": { "const": "strict" },
+            "approvalGate": { "enum": ["owner_change_card", "team_signoff", "none"] },
+            "dryRunPreview": { "type": "boolean" },
+            "auditTrail": { "enum": ["hash_chained", "standard"] }
+          }
+        },
+        "contentHarness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["piiProtection", "zeroDataLeakPolicy", "brandVoiceProfile", "factGrounding"],
+          "properties": {
+            "piiProtection": { "enum": ["strict_redact", "vault_only_no_external", "standard"] },
+            "zeroDataLeakPolicy": { "const": true },
+            "brandVoiceProfile": { "type": "string", "minLength": 1 },
+            "factGrounding": { "enum": ["vault_citations_required", "best_effort"] }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "taxonomy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "nativeLabel", "displayLabels"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "nativeLabel": { "type": "string", "minLength": 1 },
+          "displayLabels": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

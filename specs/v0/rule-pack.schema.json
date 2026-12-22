@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/rule-pack.schema.json",
+  "title": "ceoos Rule Pack",
+  "description": "Signature-based associative classification rules that run intra-Vault.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "vaultScope", "signatureFormat", "rules"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "vaultScope": { "const": "intra-vault" },
+    "signatureFormat": {
+      "type": "string",
+      "description": "Pipe-delimited field signature, e.g. CHANNEL_DIR|COUNTERPARTY",
+      "pattern": "^[A-Z][A-Z0-9_]*(\\|[A-Z][A-Z0-9_]*)+$"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "signature", "match", "assign"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "signature": { "type": "string", "minLength": 1 },
+          "match": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": "string" }
+          },
+          "assign": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["verticalId"],
+            "properties": {
+              "verticalId": { "type": "string", "minLength": 1 },
+              "folderId": { "type": "string" },
+              "artifactId": { "type": "string" },
+              "category": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

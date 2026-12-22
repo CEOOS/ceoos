@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "0",
+  "id": "weekend-plan-review",
+  "title": "Weekend plan review",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic personal routine. Isolated from every Business Vault.",
+  "displayLabels": {
+    "en": "Weekend plan review",
+    "it": "Revisione piano weekend",
+    "fr": "Revue du plan week-end",
+    "es": "Revisión del plan de fin de semana",
+    "pt-BR": "Revisão do plano de fim de semana",
+    "de": "Wochenendplan prüfen"
+  },
+  "summaryDisplayLabels": {
+    "en": "Synthetic personal routine. Isolated from every Business Vault.",
+    "it": "Routine personale sintetica. Isolata da ogni Vault Business.",
+    "fr": "Routine personnelle synthétique. Isolée de chaque Vault Business.",
+    "es": "Rutina personal sintética. Aislada de cada Vault Business.",
+    "pt-BR": "Rotina pessoal sintética. Isolada de cada Vault Business.",
+    "de": "Synthetische persönliche Routine. Isoliert von jedem Business-Vault."
+  },
+  "trigger": {
+    "type": "manual",
+    "manual": {
+      "label": "Review weekend plan"
+    }
+  },
+  "textual": {
+    "instructions": "Read Reading Notes and Household Cash Snapshot in this Personal Vault and draft a weekend checklist.",
+    "expectedOutputs": [
+      "Weekend checklist note"
+    ],
+    "guardrails": [
+      "Never read a Business Vault"
+    ]
+  },
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-20T18:10:00Z"
+  },
+  "outputArtifactId": "reading-notes",
+  "harness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "none",
+      "auditTrail": "standard"
+    },
+    "contentHarness": {
+      "piiProtection": "vault_only_no_external",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "none",
+      "factGrounding": "best_effort"
+    }
+  }
+}
