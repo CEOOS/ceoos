@@ -266,8 +266,16 @@ a {
 }
 
 .status-tag.done,
-.status-tag.scheduled {
+.status-tag.scheduled,
+.status-tag.shared {
   color: var(--ceoos-accent);
+}
+
+.disclosure-row + .disclosure-row,
+.doc + .doc {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ceoos-border);
 }
 
 @media (max-width: 960px) {

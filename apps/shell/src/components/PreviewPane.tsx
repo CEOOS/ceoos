@@ -181,31 +181,20 @@ export function PreviewPane({
 
       {artifact.kind === "disclosure-ledger" && (
         <section className="card">
-          <table>
-            <thead>
-              <tr>
-                <th>Investor</th>
-                <th>Date</th>
-                <th>Pack</th>
-                <th>State</th>
-              </tr>
-            </thead>
-            <tbody>
-              {((payload.entries as { investor: string; date: string; version: string; pack: string; state: string; confidentiality: string }[]) ?? []).map(
-                (entry) => (
-                  <tr key={`${entry.investor}-${entry.version}-${entry.pack}`}>
-                    <td>{entry.investor}</td>
-                    <td>{entry.date}</td>
-                    <td>
-                      {entry.pack}
-                      <div className="muted">{entry.confidentiality}</div>
-                    </td>
-                    <td>{entry.state}</td>
-                  </tr>
-                ),
-              )}
-            </tbody>
-          </table>
+          {((payload.entries as { investor: string; date: string; version: string; pack: string; state: string; confidentiality: string }[]) ?? []).map(
+            (entry) => (
+              <article key={`${entry.investor}-${entry.version}-${entry.pack}`} className="doc disclosure-row">
+                <strong>{entry.investor}</strong>
+                <p>
+                  {entry.pack} · {entry.version}
+                </p>
+                <p className="muted">
+                  {entry.date} · {entry.confidentiality}
+                </p>
+                <em className={`status-tag ${entry.state === "shared" ? "done" : "pending"}`}>{entry.state}</em>
+              </article>
+            ),
+          )}
         </section>
       )}
 
