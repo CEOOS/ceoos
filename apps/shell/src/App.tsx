@@ -5,6 +5,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewPane } from "./components/PreviewPane";
 import { PulsePane } from "./components/PulsePane";
+import { RoutinePreview } from "./components/RoutinePreview";
+import { RoutinesPane } from "./components/RoutinesPane";
 import { LoginScreen, type LlmProvider } from "./components/LoginScreen";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { canChat, ROLES } from "./rbac/roles";
@@ -25,13 +27,14 @@ import type {
   Manifest,
   PulseSnapshot,
   Role,
+  Routine,
   TreeGroup,
 } from "./types";
 import { DemoVaultAdapter } from "./vault/DemoVaultAdapter";
 import { listVaultSummaries } from "./vault/demoCatalog";
 import type { VaultAdapter } from "./vault/VaultAdapter";
 
-type CenterTab = "chat" | "inbox" | "pulse";
+type CenterTab = "chat" | "inbox" | "pulse" | "routines";
 type MobileTab = "vault" | "chat" | "inbox" | "preview";
 
 const VAULTS = listVaultSummaries();
@@ -50,6 +53,8 @@ export default function App() {
   const [changeCard, setChangeCard] = useState<ChangeCard | null>(null);
   const [inbox, setInbox] = useState<InboxItem[]>([]);
   const [pulse, setPulse] = useState<PulseSnapshot | null>(null);
+  const [routines, setRoutines] = useState<Routine[]>([]);
+  const [selectedRoutineId, setSelectedRoutineId] = useState<string | null>(null);
   const [selectedInboxId, setSelectedInboxId] = useState<string | null>(null);
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
@@ -62,13 +67,14 @@ export default function App() {
 
   const reload = useCallback(
     async (preferredArtifactId?: string) => {
-      const [nextManifest, nextTree, nextInbox, nextChat, nextCard, nextPulse] = await Promise.all([
+      const [nextManifest, nextTree, nextInbox, nextChat, nextCard, nextPulse, nextRoutines] = await Promise.all([
         adapter.getManifest(),
         adapter.listTree(),
         adapter.listInbox(),
         adapter.listChat(),
         adapter.getActiveChangeCard(),
         adapter.getPulse(),
+        adapter.listRoutines(),
       ]);
       setManifest(nextManifest);
       setTree(nextTree);
@@ -76,6 +82,10 @@ export default function App() {
       setChat(nextChat);
       setChangeCard(nextCard);
       setPulse(nextPulse);
+      setRoutines(nextRoutines);
+      setSelectedRoutineId((current) =>
+        current && nextRoutines.some((item) => item.id === current) ? current : null,
+      );
       setExpanded((current) => {
         const next = { ...current };
         for (const group of nextTree) {
@@ -97,6 +107,7 @@ export default function App() {
     setArtifact(null);
     setDraft("");
     setSelectedInboxId(null);
+    setSelectedRoutineId(null);
     setCenterTab("chat");
     void reload();
   }, [reload]);
@@ -122,6 +133,7 @@ export default function App() {
   const vaultBadge = jurisdictionBadge(manifest?.jurisdiction, manifest?.accountingStandard);
   const unreadCount = inbox.filter((item) => item.status === "unread" || item.status === "pending").length;
   const selectedInbox = inbox.find((item) => item.id === selectedInboxId) ?? null;
+  const selectedRoutine = routines.find((item) => item.id === selectedRoutineId) ?? null;
 
   const pulseNav = (
       <button
@@ -134,6 +146,20 @@ export default function App() {
       >
       <span>{copy.pulse}</span>
       <em>{unreadCount}</em>
+    </button>
+  );
+
+  const routinesNav = (
+    <button
+      type="button"
+      className={`pulse-nav ${centerTab === "routines" ? "active" : ""}`}
+      onClick={() => {
+        setCenterTab((current) => (current === "routines" ? "chat" : "routines"));
+        if (isMobile) setMobileTab("vault");
+      }}
+    >
+      <span>{copy.routines}</span>
+      <em>{routines.length}</em>
     </button>
   );
 
@@ -150,8 +176,22 @@ export default function App() {
   }
 
   async function selectArtifact(id: string) {
+    setSelectedRoutineId(null);
     setArtifact(await adapter.getArtifact(id));
     if (isMobile) setMobileTab("preview");
+  }
+
+  function selectRoutine(routine: Routine) {
+    setSelectedRoutineId(routine.id);
+    setCenterTab("routines");
+    if (isMobile) setMobileTab("preview");
+  }
+
+  async function runRoutine(routineId: string) {
+    const next = await adapter.runRoutine(routineId);
+    setRoutines(next);
+    setSelectedRoutineId(routineId);
+    setCenterTab("routines");
   }
 
   async function sendChat() {
@@ -264,7 +304,9 @@ export default function App() {
     </form>
   );
 
-  const preview = (
+  const preview = selectedRoutine ? (
+    <RoutinePreview routine={selectedRoutine} uiLocale={uiLocale} onRun={(id) => void runRoutine(id)} />
+  ) : (
     <PreviewPane
       artifact={artifact}
       manifest={
@@ -294,6 +336,16 @@ export default function App() {
         if (!changeCard) return;
         void adapter.rollbackChangeCard(changeCard.id).then(() => reload(artifact?.id));
       }}
+    />
+  );
+
+  const routinesView = (
+    <RoutinesPane
+      routines={routines}
+      selectedRoutineId={selectedRoutineId}
+      uiLocale={uiLocale}
+      onSelect={selectRoutine}
+      onRun={(id) => void runRoutine(id)}
     />
   );
 
@@ -359,6 +411,7 @@ export default function App() {
           {mobileTab === "vault" && (
             <>
               {pulseNav}
+              {routinesNav}
               {centerTab === "pulse" ? (
                 <PulsePane
                   pulse={pulse}
@@ -368,6 +421,8 @@ export default function App() {
                   onSelectInbox={(item) => void openInboxItem(item)}
                   onDiscuss={discussInboxItem}
                 />
+              ) : centerTab === "routines" ? (
+                routinesView
               ) : (
                 treeView
               )}
@@ -442,6 +497,7 @@ export default function App() {
           </select>
         </label>
         {pulseNav}
+        {routinesNav}
         {treeView}
       </aside>
 
@@ -452,7 +508,7 @@ export default function App() {
               {manifest?.entity.kind} · {manifest?.vault.id}
               {vaultBadge ? ` · ${vaultBadge}` : ""}
             </p>
-            <h1>{centerTab === "pulse" ? copy.pulse : entityName}</h1>
+            <h1>{centerTab === "pulse" ? copy.pulse : centerTab === "routines" ? copy.routines : entityName}</h1>
           </div>
           <div className="head-tools">
             <label>
@@ -512,6 +568,8 @@ export default function App() {
               onSelectInbox={(item) => void openInboxItem(item)}
               onDiscuss={discussInboxItem}
             />
+          ) : centerTab === "routines" ? (
+            routinesView
           ) : centerTab === "chat" ? (
             chatView
           ) : (

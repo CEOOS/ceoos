@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "0",
+  "id": "month-end-close",
+  "title": "Month-end close",
+  "mode": "flow",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic 1-click month-end close flow for this Business Vault.",
+  "displayLabels": {
+    "en": "Month-end close",
+    "it": "Chiusura di fine mese",
+    "fr": "Clôture de fin de mois",
+    "es": "Cierre de fin de mes",
+    "pt-BR": "Fechamento de fim de mês",
+    "de": "Monatsabschluss"
+  },
+  "trigger": {
+    "type": "manual",
+    "manual": { "label": "Run month-end close" }
+  },
+  "flow": {
+    "steps": [
+      {
+        "id": "ask",
+        "name": "Collect close notes from Chat",
+        "type": "chat_input",
+        "prompt": "Any demo close notes for this month?",
+        "inputs": ["chat.prompt"],
+        "outputs": ["close.notes"],
+        "status": "idle"
+      },
+      {
+        "id": "collect",
+        "name": "Collect Finance and Tax Artifacts",
+        "type": "task",
+        "taskKind": "data_processing",
+        "inputs": ["vault.artifacts", "close.notes"],
+        "outputs": ["close.bundle"],
+        "status": "idle"
+      },
+      {
+        "id": "review",
+        "name": "VAT review approval card",
+        "type": "manual_card",
+        "prompt": "Confirm VAT Audit review items before drafting the close memo.",
+        "approvalRequired": true,
+        "inputs": ["close.bundle"],
+        "outputs": ["close.ready"],
+        "condition": "no blocking review items",
+        "status": "idle"
+      },
+      {
+        "id": "draft",
+        "name": "Draft close memo",
+        "type": "task",
+        "taskKind": "email_draft",
+        "approvalRequired": true,
+        "inputs": ["close.bundle", "close.ready"],
+        "outputs": ["legal.close-memo"],
+        "status": "idle"
+      }
+    ],
+    "edges": [
+      { "from": "ask", "to": "collect" },
+      { "from": "collect", "to": "review" },
+      { "from": "review", "to": "draft", "when": "close.ready == true" }
+    ]
+  },
+  "lastRun": { "status": "failed", "at": "2026-11-30T18:00:00Z" }
+}

@@ -21,6 +21,7 @@ Minimum width: about 960px. Three columns:
 - Brand: `ceoos` / `ceoos.org`
 - Isolated **Vault Switcher** pill with lock indicator (`Air-Gapped`)
 - **Pulse** entry below the Vault Switcher, scoped to the active Vault, with an unread/pending Inbox count
+- **Routines** entry below Pulse and above Verticals, scoped to the active Vault, with mode, trigger, last-run status, and 1-click run
 - 2-level expandable tree:
   - level 1: Verticals (Finance, Tax, Legal, …) and custom Folders (Q4 Closing, …)
   - level 2: Artifacts assigned to that Vertical or Folder
@@ -47,6 +48,7 @@ Dynamic **Preview** panel for the active Artifact:
 - VAT Audit
 - PDF / document viewer (placeholder in the prototype)
 - Change Card diff + 1-click rollback
+- Routine definition: textual SOP, or a connected flow pipeline with `Cron` / `Webhook` / `Manual Card` / `Chat Input` / `Task` step badges
 - secondary views as needed
 
 ## Mobile — bottom-bar layout

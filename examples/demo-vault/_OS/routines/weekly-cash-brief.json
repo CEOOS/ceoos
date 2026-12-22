@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "0",
+  "id": "weekly-cash-brief",
+  "title": "Weekly cash brief",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic weekly SOP that drafts a cash brief from this Business Vault only.",
+  "displayLabels": {
+    "en": "Weekly cash brief",
+    "it": "Brief cassa settimanale",
+    "fr": "Brief trésorerie hebdomadaire",
+    "es": "Brief de caja semanal",
+    "pt-BR": "Brief de caixa semanal",
+    "de": "Wöchentliches Cash-Briefing"
+  },
+  "trigger": {
+    "type": "cron",
+    "cron": { "expression": "0 8 * * 1", "timezone": "Europe/Rome" }
+  },
+  "textual": {
+    "instructions": "Read the Cash Flow Bridge and Monthly P&L in this Vault. Draft a short weekly cash brief for the Owner.",
+    "expectedOutputs": ["Weekly cash brief Artifact", "Pulse inbox note"],
+    "guardrails": [
+      "Never read another Vault",
+      "Do not invent counterparties",
+      "Keep statutory labels native"
+    ]
+  },
+  "lastRun": { "status": "success", "at": "2026-12-21T08:00:00Z" }
+}

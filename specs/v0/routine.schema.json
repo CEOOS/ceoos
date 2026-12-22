@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ceoos.org/specs/v0/routine.schema.json",
+  "title": "ceoos Vault Routine",
+  "description": "Declarative Vault-scoped routine for recurring or event-driven work. Stored in /_OS/routines/ and mutated only through Owner Change Cards. Flow steps use a unified type set: manual_card, chat_input, webhook, cron, task.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "title", "mode", "vaultScope", "trigger", "lastRun"],
+  "properties": {
+    "schemaVersion": { "const": "0" },
+    "id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "mode": { "enum": ["textual", "flow"] },
+    "vaultScope": { "const": "intra-vault" },
+    "summary": { "type": "string" },
+    "displayLabels": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["cron", "webhook", "slack_command", "manual"] },
+        "cron": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["expression", "timezone"],
+          "properties": {
+            "expression": { "type": "string", "minLength": 1 },
+            "timezone": { "type": "string", "minLength": 1 }
+          }
+        },
+        "webhook": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source", "event"],
+          "properties": {
+            "source": { "type": "string", "minLength": 1 },
+            "event": { "type": "string", "minLength": 1 }
+          }
+        },
+        "slack_command": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["command"],
+          "properties": {
+            "command": { "type": "string", "minLength": 1 },
+            "channel": { "type": "string" }
+          }
+        },
+        "manual": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["label"],
+          "properties": {
+            "label": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "cron" } } },
+          "then": {
+            "required": ["cron"],
+            "properties": { "cron": { "$ref": "#/properties/trigger/properties/cron" } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "webhook" } } },
+          "then": {
+            "required": ["webhook"],
+            "properties": { "webhook": { "$ref": "#/properties/trigger/properties/webhook" } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "slack_command" } } },
+          "then": {
+            "required": ["slack_command"],
+            "properties": { "slack_command": { "$ref": "#/properties/trigger/properties/slack_command" } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "manual" } } },
+          "then": {
+            "required": ["manual"],
+            "properties": { "manual": { "$ref": "#/properties/trigger/properties/manual" } }
+          }
+        }
+      ]
+    },
+    "textual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instructions", "expectedOutputs", "guardrails"],
+      "properties": {
+        "instructions": { "type": "string", "minLength": 1 },
+        "expectedOutputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "guardrails": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps", "edges"],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "type", "inputs", "outputs"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "name": { "type": "string", "minLength": 1 },
+              "type": {
+                "enum": ["manual_card", "chat_input", "webhook", "cron", "task"]
+              },
+              "inputs": { "type": "array", "items": { "type": "string" } },
+              "outputs": { "type": "array", "items": { "type": "string" } },
+              "status": { "enum": ["idle", "waiting", "running", "success", "failed", "skipped"] },
+              "prompt": { "type": "string" },
+              "approvalRequired": { "type": "boolean" },
+              "webhookDirection": { "enum": ["inbound", "outbound"] },
+              "taskKind": {
+                "enum": [
+                  "data_processing",
+                  "statutory_reconciliation",
+                  "email_draft",
+                  "email_send",
+                  "artifact_generation",
+                  "slack_notification",
+                  "system"
+                ]
+              },
+              "condition": { "type": "string" }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string", "minLength": 1 },
+              "to": { "type": "string", "minLength": 1 },
+              "when": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "lastRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["never", "success", "failed", "running"] },
+        "at": { "type": "string" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "const": "textual" } } },
+      "then": {
+        "required": ["textual"],
+        "properties": {
+          "textual": { "$ref": "#/properties/textual" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "flow" } } },
+      "then": {
+        "required": ["flow"],
+        "properties": {
+          "flow": { "$ref": "#/properties/flow" }
+        }
+      }
+    }
+  ]
+}

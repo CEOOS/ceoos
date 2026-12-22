@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "0",
+  "id": "household-cash-check",
+  "title": "Household cash check",
+  "mode": "flow",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic personal flow. Isolated from every Business Vault.",
+  "displayLabels": {
+    "en": "Household cash check",
+    "it": "Controllo cassa familiare",
+    "fr": "Contrôle de trésorerie du foyer",
+    "es": "Control de caja del hogar",
+    "pt-BR": "Checagem de caixa doméstico",
+    "de": "Haushaltskasse prüfen"
+  },
+  "trigger": {
+    "type": "cron",
+    "cron": { "expression": "0 19 * * 5", "timezone": "Europe/Rome" }
+  },
+  "flow": {
+    "steps": [
+      {
+        "id": "schedule",
+        "name": "Friday evening timer",
+        "type": "cron",
+        "inputs": ["trigger.cron"],
+        "outputs": ["timer.tick"],
+        "status": "success"
+      },
+      {
+        "id": "read-cash",
+        "name": "Read Household Cash Snapshot",
+        "type": "task",
+        "taskKind": "data_processing",
+        "inputs": ["timer.tick", "personal.household-cash"],
+        "outputs": ["cash.snapshot"],
+        "status": "success"
+      },
+      {
+        "id": "ask",
+        "name": "Optional weekend note",
+        "type": "chat_input",
+        "prompt": "Any personal note for this weekend cash check?",
+        "inputs": ["cash.snapshot"],
+        "outputs": ["weekend.note"],
+        "status": "idle"
+      },
+      {
+        "id": "publish",
+        "name": "Write personal Pulse note",
+        "type": "task",
+        "taskKind": "artifact_generation",
+        "inputs": ["cash.snapshot", "weekend.note"],
+        "outputs": ["pulse.note"],
+        "status": "idle"
+      }
+    ],
+    "edges": [
+      { "from": "schedule", "to": "read-cash" },
+      { "from": "read-cash", "to": "ask" },
+      { "from": "ask", "to": "publish" }
+    ]
+  },
+  "lastRun": { "status": "success", "at": "2026-12-19T19:00:00Z" }
+}

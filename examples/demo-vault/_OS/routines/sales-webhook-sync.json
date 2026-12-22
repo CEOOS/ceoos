@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "0",
+  "id": "sales-webhook-sync",
+  "title": "Sales webhook sync",
+  "mode": "flow",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic AI-native flow that reconciles a demo checkout webhook against Finance inside this Vault.",
+  "displayLabels": {
+    "en": "Sales webhook sync",
+    "it": "Sync webhook vendite",
+    "fr": "Sync webhook ventes",
+    "es": "Sync webhook de ventas",
+    "pt-BR": "Sync de webhook de vendas",
+    "de": "Sales-Webhook-Sync"
+  },
+  "trigger": {
+    "type": "webhook",
+    "webhook": { "source": "stripe", "event": "checkout.session.completed" }
+  },
+  "flow": {
+    "steps": [
+      {
+        "id": "ingest",
+        "name": "Ingest demo checkout event",
+        "type": "webhook",
+        "webhookDirection": "inbound",
+        "inputs": ["webhook.payload"],
+        "outputs": ["sales.event"],
+        "status": "success"
+      },
+      {
+        "id": "reconcile",
+        "name": "Reconcile against Finance P&L",
+        "type": "task",
+        "taskKind": "statutory_reconciliation",
+        "inputs": ["sales.event", "finance.monthly-pnl"],
+        "outputs": ["reconcile.result"],
+        "condition": "event belongs to this Vault",
+        "status": "success"
+      },
+      {
+        "id": "approve",
+        "name": "Owner approval card",
+        "type": "manual_card",
+        "prompt": "Approve posting this demo checkout into the Vault Pulse note?",
+        "approvalRequired": true,
+        "inputs": ["reconcile.result"],
+        "outputs": ["approval.decision"],
+        "status": "waiting"
+      },
+      {
+        "id": "publish",
+        "name": "Publish Pulse note",
+        "type": "task",
+        "taskKind": "artifact_generation",
+        "inputs": ["approval.decision"],
+        "outputs": ["pulse.note"],
+        "status": "idle"
+      },
+      {
+        "id": "notify",
+        "name": "Notify demo ops channel",
+        "type": "task",
+        "taskKind": "slack_notification",
+        "inputs": ["pulse.note"],
+        "outputs": ["slack.message"],
+        "status": "idle"
+      }
+    ],
+    "edges": [
+      { "from": "ingest", "to": "reconcile" },
+      { "from": "reconcile", "to": "approve", "when": "reconcile.result == ok" },
+      { "from": "approve", "to": "publish", "when": "approval.decision == approved" },
+      { "from": "publish", "to": "notify" }
+    ]
+  },
+  "lastRun": { "status": "running", "at": "2026-12-22T07:14:00Z" }
+}

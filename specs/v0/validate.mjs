@@ -24,6 +24,7 @@ const schemaFiles = {
   theme: "theme.schema.json",
   jurisdictionPack: "jurisdiction-pack.schema.json",
   jurisdictionRegistry: "jurisdiction-registry.schema.json",
+  routine: "routine.schema.json",
 };
 
 async function walk(dir) {
@@ -77,6 +78,9 @@ function classify(file) {
     rel.includes("/_OS/artifacts/")
   ) {
     return { kind: "artifact", rel };
+  }
+  if (rel.includes("/_OS/routines/")) {
+    return { kind: "routine", rel };
   }
   return { kind: "unknown", rel };
 }

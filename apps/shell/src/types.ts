@@ -125,3 +125,56 @@ export interface ThemeMeta {
   name: string;
   css: string;
 }
+
+export type RoutineMode = "textual" | "flow";
+export type RoutineTriggerType = "cron" | "webhook" | "slack_command" | "manual";
+export type RoutineRunStatus = "never" | "success" | "failed" | "running";
+export type RoutineStepType = "manual_card" | "chat_input" | "webhook" | "cron" | "task";
+export type RoutineStepStatus = "idle" | "waiting" | "running" | "success" | "failed" | "skipped";
+export type RoutineTaskKind =
+  | "data_processing"
+  | "statutory_reconciliation"
+  | "email_draft"
+  | "email_send"
+  | "artifact_generation"
+  | "slack_notification"
+  | "system";
+
+export interface Routine {
+  schemaVersion: "0";
+  id: string;
+  title: string;
+  mode: RoutineMode;
+  vaultScope: "intra-vault";
+  summary?: string;
+  displayLabels?: Record<string, string>;
+  trigger: {
+    type: RoutineTriggerType;
+    cron?: { expression: string; timezone: string };
+    webhook?: { source: string; event: string };
+    slack_command?: { command: string; channel?: string };
+    manual?: { label: string };
+  };
+  textual?: {
+    instructions: string;
+    expectedOutputs: string[];
+    guardrails: string[];
+  };
+  flow?: {
+    steps: {
+      id: string;
+      name: string;
+      type: RoutineStepType;
+      inputs: string[];
+      outputs: string[];
+      status?: RoutineStepStatus;
+      prompt?: string;
+      approvalRequired?: boolean;
+      webhookDirection?: "inbound" | "outbound";
+      taskKind?: RoutineTaskKind;
+      condition?: string;
+    }[];
+    edges: { from: string; to: string; when?: string }[];
+  };
+  lastRun: { status: RoutineRunStatus; at?: string };
+}

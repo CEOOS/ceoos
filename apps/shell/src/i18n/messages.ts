@@ -54,6 +54,33 @@ type Messages = {
   loginPrivacy: string;
   signedInWith: string;
   signOut: string;
+  routines: string;
+  routinesHint: string;
+  textual: string;
+  flow: string;
+  trigger: string;
+  cron: string;
+  webhook: string;
+  slack: string;
+  manual: string;
+  runNow: string;
+  lastRun: string;
+  neverRun: string;
+  success: string;
+  failed: string;
+  running: string;
+  guardrails: string;
+  steps: string;
+  expectedOutputs: string;
+  instructions: string;
+  flowPipeline: string;
+  manualCard: string;
+  chatInput: string;
+  task: string;
+  approvalGate: string;
+  idle: string;
+  waiting: string;
+  skipped: string;
 };
 
 const MESSAGES: Record<UiLocale, Messages> = {
@@ -97,6 +124,33 @@ const MESSAGES: Record<UiLocale, Messages> = {
     loginPrivacy: "Chats stay 100% private per user. Only the Owner can apply /_OS/ Change Cards.",
     signedInWith: "Signed in with",
     signOut: "Sign out",
+    routines: "Routines",
+    routinesHint: "Vault-scoped automations. Routines never cross Vaults.",
+    textual: "Textual",
+    flow: "Flow",
+    trigger: "Trigger",
+    cron: "Cron",
+    webhook: "Webhook",
+    slack: "Slack",
+    manual: "Manual",
+    runNow: "Run now",
+    lastRun: "Last run",
+    neverRun: "Never run",
+    success: "Success",
+    failed: "Failed",
+    running: "Running",
+    guardrails: "Guardrails",
+    steps: "Steps",
+    expectedOutputs: "Expected outputs",
+    instructions: "Instructions",
+    flowPipeline: "Flow pipeline",
+    manualCard: "Manual Card",
+    chatInput: "Chat Input",
+    task: "Task",
+    approvalGate: "Approval gate",
+    idle: "Idle",
+    waiting: "Waiting",
+    skipped: "Skipped",
   },
   it: {
     theme: "Tema",
@@ -138,6 +192,33 @@ const MESSAGES: Record<UiLocale, Messages> = {
     loginPrivacy: "Le chat restano private per utente. Solo l'Owner può applicare le Change Card /_OS/.",
     signedInWith: "Accesso con",
     signOut: "Esci",
+    routines: "Routine",
+    routinesHint: "Automazioni isolate nel Vault. Le routine non attraversano i Vault.",
+    textual: "Testuale",
+    flow: "Flusso",
+    trigger: "Trigger",
+    cron: "Cron",
+    webhook: "Webhook",
+    slack: "Slack",
+    manual: "Manuale",
+    runNow: "Esegui ora",
+    lastRun: "Ultima esecuzione",
+    neverRun: "Mai eseguita",
+    success: "Successo",
+    failed: "Fallita",
+    running: "In corso",
+    guardrails: "Vincoli",
+    steps: "Passi",
+    expectedOutputs: "Output attesi",
+    instructions: "Istruzioni",
+    flowPipeline: "Pipeline del flusso",
+    manualCard: "Scheda manuale",
+    chatInput: "Input Chat",
+    task: "Task",
+    approvalGate: "Gate di approvazione",
+    idle: "Inattivo",
+    waiting: "In attesa",
+    skipped: "Saltato",
   },
   fr: {
     theme: "Thème",
@@ -179,6 +260,33 @@ const MESSAGES: Record<UiLocale, Messages> = {
     loginPrivacy: "Les chats restent privés par utilisateur. Seul l'Owner peut appliquer les Change Cards /_OS/.",
     signedInWith: "Connecté avec",
     signOut: "Déconnexion",
+    routines: "Routines",
+    routinesHint: "Automatisations isolées dans le Vault. Les routines ne traversent jamais les Vaults.",
+    textual: "Textuel",
+    flow: "Flux",
+    trigger: "Déclencheur",
+    cron: "Cron",
+    webhook: "Webhook",
+    slack: "Slack",
+    manual: "Manuel",
+    runNow: "Exécuter",
+    lastRun: "Dernière exécution",
+    neverRun: "Jamais exécutée",
+    success: "Succès",
+    failed: "Échec",
+    running: "En cours",
+    guardrails: "Garde-fous",
+    steps: "Étapes",
+    expectedOutputs: "Sorties attendues",
+    instructions: "Instructions",
+    flowPipeline: "Pipeline du flux",
+    manualCard: "Carte manuelle",
+    chatInput: "Saisie Chat",
+    task: "Tâche",
+    approvalGate: "Porte d'approbation",
+    idle: "Inactif",
+    waiting: "En attente",
+    skipped: "Ignoré",
   },
   es: {
     theme: "Tema",
@@ -220,6 +328,33 @@ const MESSAGES: Record<UiLocale, Messages> = {
     loginPrivacy: "Los chats son privados por usuario. Solo el Owner puede aplicar Change Cards /_OS/.",
     signedInWith: "Sesión con",
     signOut: "Salir",
+    routines: "Rutinas",
+    routinesHint: "Automatizaciones aisladas en el Vault. Las rutinas nunca cruzan Vaults.",
+    textual: "Textual",
+    flow: "Flujo",
+    trigger: "Disparador",
+    cron: "Cron",
+    webhook: "Webhook",
+    slack: "Slack",
+    manual: "Manual",
+    runNow: "Ejecutar ahora",
+    lastRun: "Última ejecución",
+    neverRun: "Nunca ejecutada",
+    success: "Éxito",
+    failed: "Fallida",
+    running: "En curso",
+    guardrails: "Salvaguardas",
+    steps: "Pasos",
+    expectedOutputs: "Salidas esperadas",
+    instructions: "Instrucciones",
+    flowPipeline: "Pipeline del flujo",
+    manualCard: "Tarjeta manual",
+    chatInput: "Entrada de Chat",
+    task: "Tarea",
+    approvalGate: "Puerta de aprobación",
+    idle: "Inactivo",
+    waiting: "En espera",
+    skipped: "Omitido",
   },
   "pt-BR": {
     theme: "Tema",
@@ -261,6 +396,33 @@ const MESSAGES: Record<UiLocale, Messages> = {
     loginPrivacy: "Os chats permanecem privados por usuário. Somente o Owner pode aplicar Change Cards /_OS/.",
     signedInWith: "Conectado com",
     signOut: "Sair",
+    routines: "Rotinas",
+    routinesHint: "Automações isoladas no Vault. As rotinas nunca cruzam Vaults.",
+    textual: "Textual",
+    flow: "Fluxo",
+    trigger: "Gatilho",
+    cron: "Cron",
+    webhook: "Webhook",
+    slack: "Slack",
+    manual: "Manual",
+    runNow: "Executar agora",
+    lastRun: "Última execução",
+    neverRun: "Nunca executada",
+    success: "Sucesso",
+    failed: "Falhou",
+    running: "Em execução",
+    guardrails: "Salvaguardas",
+    steps: "Etapas",
+    expectedOutputs: "Saídas esperadas",
+    instructions: "Instruções",
+    flowPipeline: "Pipeline do fluxo",
+    manualCard: "Cartão manual",
+    chatInput: "Entrada do Chat",
+    task: "Tarefa",
+    approvalGate: "Portão de aprovação",
+    idle: "Ocioso",
+    waiting: "Aguardando",
+    skipped: "Ignorado",
   },
   de: {
     theme: "Thema",
@@ -302,6 +464,33 @@ const MESSAGES: Record<UiLocale, Messages> = {
     loginPrivacy: "Chats bleiben privat pro Nutzer. Nur der Owner kann /_OS/-Change Cards anwenden.",
     signedInWith: "Angemeldet mit",
     signOut: "Abmelden",
+    routines: "Routinen",
+    routinesHint: "Vault-gebundene Automatisierungen. Routinen wechseln nie den Vault.",
+    textual: "Textuell",
+    flow: "Ablauf",
+    trigger: "Auslöser",
+    cron: "Cron",
+    webhook: "Webhook",
+    slack: "Slack",
+    manual: "Manuell",
+    runNow: "Jetzt ausführen",
+    lastRun: "Letzter Lauf",
+    neverRun: "Nie ausgeführt",
+    success: "Erfolg",
+    failed: "Fehlgeschlagen",
+    running: "Läuft",
+    guardrails: "Leitplanken",
+    steps: "Schritte",
+    expectedOutputs: "Erwartete Ausgaben",
+    instructions: "Anweisungen",
+    flowPipeline: "Ablauf-Pipeline",
+    manualCard: "Manuelle Karte",
+    chatInput: "Chat-Eingabe",
+    task: "Aufgabe",
+    approvalGate: "Freigabe-Gate",
+    idle: "Bereit",
+    waiting: "Wartend",
+    skipped: "Übersprungen",
   },
 };
 

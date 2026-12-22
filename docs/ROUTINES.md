@@ -1,0 +1,60 @@
+# Vault-Scoped Routines
+
+ceoos Routines are an AI-native, Vault-scoped automation layer. They live in `/_OS/routines/` and never read, write, or trigger another Vault.
+
+Creating or editing a routine is an `/_OS/` mutation: only the Owner can apply it, through a Change Card with preview diff and 1-click rollback (`/_OS/ui_versions/`).
+
+## Authoring modes
+
+| Mode | Purpose |
+| --- | --- |
+| `textual` | Natural-language SOP or prompt, with expected outputs and guardrails |
+| `flow` | Structured step DAG with unified step types, conditions, inputs, outputs, and edges |
+
+## Unified flow step types
+
+Every `flow` step uses one of:
+
+| Type | Role |
+| --- | --- |
+| `manual_card` | Human-in-the-loop input or approval card inside the flow |
+| `chat_input` | Natural-language prompt or input from Chat |
+| `webhook` | Inbound or outbound webhook event |
+| `cron` | Scheduled trigger or wait timer |
+| `task` | Executable AI or system task: data processing, statutory reconciliation, email draft/send with an approval gate, Artifact generation, Slack notification |
+
+## Trigger types
+
+| Trigger | Config |
+| --- | --- |
+| `cron` | Schedule expression and timezone |
+| `webhook` | External source and event, for example Stripe, Shopify, or an accounting sync |
+| `slack_command` | Slash command and optional channel |
+| `manual` | 1-click in-app command |
+
+## Isolation
+
+- Switching Vaults replaces the Routines list completely.
+- Business, Family, and Personal routines never mix.
+- Webhook and Slack triggers still execute against the bound Vault only.
+
+## Schema
+
+See [`specs/v0/routine.schema.json`](../specs/v0/routine.schema.json).
+
+Sample routines:
+
+- Business: `examples/demo-vault/_OS/routines/`
+- French Business: `examples/demo-france-vault/_OS/routines/`
+- Personal: `examples/demo-personal-vault/_OS/routines/`
+
+## Shell
+
+The UI Shell shows a Vault-scoped **Routines** section below Pulse and above Verticals. Each row shows mode (`Textual` / `Flow`), trigger (`Cron` / `Webhook` / `Slack` / `Manual`), last-run status, and a 1-click manual trigger preview.
+
+Selecting a routine opens its definition in Preview:
+
+- `textual` routines show instructions, expected outputs, and guardrails
+- `flow` routines show a connected Obsidian Dark node pipeline with type badges (`Cron`, `Webhook`, `Manual Card`, `Chat Input`, `Task`) and step status
+
+Labels follow the independent UI language switcher.

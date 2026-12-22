@@ -9,6 +9,7 @@ import type {
   InboxItem,
   Manifest,
   PulseSnapshot,
+  Routine,
   TreeGroup,
 } from "../types";
 
@@ -23,6 +24,8 @@ export interface VaultAdapter {
   ): Promise<void>;
   listInbox(): Promise<InboxItem[]>;
   getPulse(): Promise<PulseSnapshot>;
+  listRoutines(): Promise<Routine[]>;
+  runRoutine(routineId: string): Promise<Routine[]>;
   listChat(): Promise<ChatMessage[]>;
   sendChat(text: string): Promise<ChatMessage[]>;
   getActiveChangeCard(): Promise<ChangeCard | null>;

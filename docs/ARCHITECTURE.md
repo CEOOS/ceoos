@@ -31,7 +31,7 @@ Isolation rules:
 1. Data **never** crosses Vault boundaries.
 2. Data **never** mixes or aggregates across Vaults in UI, search, chat, inbox, or Steward memory.
 3. Bridges (Cash Flow Bridge, VAT Audit, and similar) run **intra-Vault** only, inside one Entity.
-4. Switching Vaults in the Shell tears down the previous Vault session: tree, chat, inbox, preview, and Steward context.
+4. Switching Vaults in the Shell tears down the previous Vault session: tree, Pulse, Routines, chat, inbox, preview, and Steward context.
 
 The Shell encodes this with a lock indicator labeled `Air-Gapped` and a Vault Switcher that loads a single `VaultAdapter` instance at a time.
 
@@ -45,6 +45,7 @@ Every Vault stores a declarative operating system at `/_OS/`:
   verticals/             # Vertical Blueprints installed in this Vault
   rules/                 # Rule Packs (associative classification)
   artifacts/             # Artifact definitions and live views
+  routines/              # Vault-scoped textual and flow Routines
   ui_versions/           # Immutable snapshots for Change Card rollback
 ```
 
@@ -156,3 +157,4 @@ Both editions keep `/_OS/` in the Entity Vault and forbid cross-Vault aggregatio
 - RBAC and Change Cards: [`RBAC_AND_CHANGE_CARD.md`](./RBAC_AND_CHANGE_CARD.md)
 - UI Shell: [`UI_SHELL.md`](./UI_SHELL.md)
 - Localization and taxonomies: [`LOCALIZATION_AND_TAXONOMIES.md`](./LOCALIZATION_AND_TAXONOMIES.md)
+- Vault-scoped Routines: [`ROUTINES.md`](./ROUTINES.md)

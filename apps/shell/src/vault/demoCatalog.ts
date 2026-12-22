@@ -39,6 +39,13 @@ import franceAds from "@examples/demo-france-vault/_OS/artifacts/adv-campaigns.j
 import franceMedia from "@examples/demo-france-vault/_OS/artifacts/media-kit.json";
 import franceSales from "@examples/demo-france-vault/_OS/artifacts/online-sales.json";
 import francePipeline from "@examples/demo-france-vault/_OS/artifacts/b2b-pipeline.json";
+import weeklyCashBrief from "@examples/demo-vault/_OS/routines/weekly-cash-brief.json";
+import salesWebhookSync from "@examples/demo-vault/_OS/routines/sales-webhook-sync.json";
+import slackPulseDigest from "@examples/demo-vault/_OS/routines/slack-pulse-digest.json";
+import monthEndClose from "@examples/demo-vault/_OS/routines/month-end-close.json";
+import weekendPlanReview from "@examples/demo-personal-vault/_OS/routines/weekend-plan-review.json";
+import householdCashCheck from "@examples/demo-personal-vault/_OS/routines/household-cash-check.json";
+import pcgMonthBrief from "@examples/demo-france-vault/_OS/routines/pcg-month-brief.json";
 import type {
   Artifact,
   ChangeCard,
@@ -46,6 +53,7 @@ import type {
   InboxItem,
   Manifest,
   PulseSnapshot,
+  Routine,
   VaultSummary,
 } from "../types";
 
@@ -58,6 +66,7 @@ export interface VaultSeed {
   inbox: InboxItem[];
   chat: ChatMessage[];
   pulse: PulseSnapshot;
+  routines: Routine[];
 }
 
 function clone<T>(value: T): T {
@@ -93,6 +102,7 @@ export const VAULT_SEEDS: VaultSeed[] = [
       b2bPipeline,
     ] as Artifact[]),
     changeCard: clone(businessChangeCard as ChangeCard),
+    routines: clone([weeklyCashBrief, salesWebhookSync, slackPulseDigest, monthEndClose] as Routine[]),
     inbox: [
       {
         id: "inbox-receipts",
@@ -290,6 +300,7 @@ export const VAULT_SEEDS: VaultSeed[] = [
         text: "Steward for Demo Personal Vault is isolated. Business Artifacts from Acme Italia S.r.l. are not available here.",
       },
     ],
+    routines: clone([weekendPlanReview, householdCashCheck] as Routine[]),
   },
   {
     summary: {
@@ -387,6 +398,7 @@ export const VAULT_SEEDS: VaultSeed[] = [
         text: "Steward for Demo Atelier SAS is bound to this French Vault only. PCG statutory labels stay native; the UI language is independent.",
       },
     ],
+    routines: clone([pcgMonthBrief] as Routine[]),
   },
 ];
 

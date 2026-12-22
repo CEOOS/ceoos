@@ -116,7 +116,7 @@ The prototype ships three isolated synthetic Vaults:
 | Demo France Vault | Demo Atelier SAS | Business · `FR · PCG` |
 | Demo Personal Vault | Demo Personal Vault | Personal |
 
-Switching Vaults reloads the tree, Pulse, chat, inbox, and preview from that Vault only. Pulse shows Key Facts, Recent & Upcoming Events, and the Full Inbox for the active Vault. Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
+Switching Vaults reloads the tree, Pulse, Routines, chat, inbox, and preview from that Vault only. Pulse shows Key Facts, Recent & Upcoming Events, and the Full Inbox for the active Vault. Routines live in `/_OS/routines/` as `textual` SOPs or `flow` pipelines with unified step types (`manual_card`, `chat_input`, `webhook`, `cron`, `task`) and triggers (`cron`, `webhook`, `slack_command`, `manual`). Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
 
 Production build and checks:
 
@@ -134,6 +134,7 @@ npm --prefix apps/shell run build
 | [docs/RBAC_AND_CHANGE_CARD.md](./docs/RBAC_AND_CHANGE_CARD.md) | Login with Grok, Claude, or ChatGPT, private chats, RBAC, Change Card lifecycle |
 | [docs/UI_SHELL.md](./docs/UI_SHELL.md) | Desktop / mobile interaction spec and theme token contract |
 | [docs/LOCALIZATION_AND_TAXONOMIES.md](./docs/LOCALIZATION_AND_TAXONOMIES.md) | Decoupled UI language vs Vault jurisdiction and statutory taxonomies |
+| [docs/ROUTINES.md](./docs/ROUTINES.md) | Vault-scoped Routines: textual SOPs, flow pipelines, triggers, isolation |
 | [specs/v0/](./specs/v0/) | Declarative JSON Schemas |
 | [blueprints/](./blueprints/) | Community Vertical Blueprints, including Business `investors`, `marketing`, and `sales` |
 | [themes/](./themes/) | Community Themes |

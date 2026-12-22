@@ -9,6 +9,7 @@ import type {
   InboxItem,
   Manifest,
   PulseSnapshot,
+  Routine,
   TreeGroup,
 } from "../types";
 import type { VaultAdapter } from "./VaultAdapter";
@@ -91,6 +92,21 @@ export class DemoVaultAdapter implements VaultAdapter {
 
   async getPulse(): Promise<PulseSnapshot> {
     return structuredClone(this.seed().pulse);
+  }
+
+  async listRoutines(): Promise<Routine[]> {
+    return structuredClone(this.seed().routines);
+  }
+
+  async runRoutine(routineId: string): Promise<Routine[]> {
+    const seed = this.seed();
+    const routine = seed.routines.find((item) => item.id === routineId);
+    if (!routine) throw new Error(`Routine ${routineId} is not in vault ${this.vaultId}`);
+    routine.lastRun = { status: "success", at: new Date().toISOString() };
+    if (routine.flow) {
+      routine.flow.steps = routine.flow.steps.map((step) => ({ ...step, status: "success" }));
+    }
+    return structuredClone(seed.routines);
   }
 
   async listChat(): Promise<ChatMessage[]> {
