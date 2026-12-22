@@ -13,18 +13,36 @@
     "pt-BR": "Brief de caixa semanal",
     "de": "Wöchentliches Cash-Briefing"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic weekly SOP that drafts a cash brief from this Business Vault only.",
+    "it": "SOP settimanale sintetica che redige un brief cassa solo da questo Vault Business.",
+    "fr": "SOP hebdomadaire synthétique qui rédige un brief trésorerie uniquement depuis ce Vault Business.",
+    "es": "SOP semanal sintético que redacta un brief de caja solo desde este Vault Business.",
+    "pt-BR": "SOP semanal sintético que redige um brief de caixa apenas deste Vault Business.",
+    "de": "Synthetische Wochen-SOP, die ein Cash-Briefing nur aus diesem Business-Vault erstellt."
+  },
   "trigger": {
     "type": "cron",
-    "cron": { "expression": "0 8 * * 1", "timezone": "Europe/Rome" }
+    "cron": {
+      "expression": "0 8 * * 1",
+      "timezone": "Europe/Rome"
+    }
   },
   "textual": {
     "instructions": "Read the Cash Flow Bridge and Monthly P&L in this Vault. Draft a short weekly cash brief for the Owner.",
-    "expectedOutputs": ["Weekly cash brief Artifact", "Pulse inbox note"],
+    "expectedOutputs": [
+      "Weekly cash brief Artifact",
+      "Pulse inbox note"
+    ],
     "guardrails": [
       "Never read another Vault",
       "Do not invent counterparties",
       "Keep statutory labels native"
     ]
   },
-  "lastRun": { "status": "success", "at": "2026-12-21T08:00:00Z" }
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-21T08:00:00Z"
+  },
+  "outputArtifactId": "cash-flow-bridge"
 }

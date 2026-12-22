@@ -9,7 +9,7 @@ Creating or editing a routine is an `/_OS/` mutation: only the Owner can apply i
 | Mode | Purpose |
 | --- | --- |
 | `textual` | Natural-language SOP or prompt, with expected outputs and guardrails |
-| `flow` | Structured step DAG with unified step types, conditions, inputs, outputs, and edges |
+| `flow` | Structured step DAG with unified step types, swimlanes, conditions, inputs, outputs, and edges |
 
 ## Unified flow step types
 
@@ -21,7 +21,19 @@ Every `flow` step uses one of:
 | `chat_input` | Natural-language prompt or input from Chat |
 | `webhook` | Inbound or outbound webhook event |
 | `cron` | Scheduled trigger or wait timer |
+| `slack_command` | Slack slash-command or channel input |
 | `task` | Executable AI or system task: data processing, statutory reconciliation, email draft/send with an approval gate, Artifact generation, Slack notification |
+
+## Swimlanes
+
+Every `flow` step declares `lane`:
+
+| Lane | Contents |
+| --- | --- |
+| `inputs` | Manual Card, Chat, Cron, Webhook, Slack |
+| `internal_tasks` | Steward Bot automated and AI steps |
+| `team` | Tasks or approvals assigned to human teammates or advisors, with an optional `assignee` label and role. Shown when a routine includes `team` steps |
+| `outputs` | Vault Artifacts, Pulse/Inbox items, email, Slack posts, outbound webhooks |
 
 ## Trigger types
 
@@ -55,6 +67,13 @@ The UI Shell shows a Vault-scoped **Routines** section below Pulse and above Ver
 Selecting a routine opens its definition in Preview:
 
 - `textual` routines show instructions, expected outputs, and guardrails
-- `flow` routines show a connected Obsidian Dark node pipeline with type badges (`Cron`, `Webhook`, `Manual Card`, `Chat Input`, `Task`) and step status
+- `flow` routines show Obsidian Dark swimlanes (`Inputs`, `Internal Tasks`, optional `Team`, `Outputs`) with step cards, type badges, assignee badges, and directional flow indicators
+
+The active Vault Inbox and Pulse Full Inbox also receive:
+
+- **Assigned Team Tasks** from `team`-lane steps, with an assignee badge and 1-click open to the routine step in Preview
+- **Routine Run Notifications** with `Running` / `Completed` pills, a timestamp, and a quick link to the routine output Artifact
+
+Business routine tasks and notifications never appear in Family or Personal Inboxes.
 
 Labels follow the independent UI language switcher.

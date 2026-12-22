@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewPane } from "./components/PreviewPane";
 import { PulsePane } from "./components/PulsePane";
+import { InboxItemCard } from "./components/InboxItemCard";
 import { RoutinePreview } from "./components/RoutinePreview";
 import { RoutinesPane } from "./components/RoutinesPane";
 import { LoginScreen, type LlmProvider } from "./components/LoginScreen";
@@ -55,6 +56,7 @@ export default function App() {
   const [pulse, setPulse] = useState<PulseSnapshot | null>(null);
   const [routines, setRoutines] = useState<Routine[]>([]);
   const [selectedRoutineId, setSelectedRoutineId] = useState<string | null>(null);
+  const [selectedStepId, setSelectedStepId] = useState<string | null>(null);
   const [selectedInboxId, setSelectedInboxId] = useState<string | null>(null);
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
@@ -108,6 +110,7 @@ export default function App() {
     setDraft("");
     setSelectedInboxId(null);
     setSelectedRoutineId(null);
+    setSelectedStepId(null);
     setCenterTab("chat");
     void reload();
   }, [reload]);
@@ -165,6 +168,22 @@ export default function App() {
 
   async function openInboxItem(item: InboxItem) {
     setSelectedInboxId(item.id);
+    if (item.kind === "team_task" && item.routineId) {
+      const routine = routines.find((entry) => entry.id === item.routineId);
+      if (routine) {
+        setSelectedStepId(item.routineStepId ?? null);
+        selectRoutine(routine);
+      }
+      return;
+    }
+    if (item.kind === "routine_run") {
+      if (item.artifactId) await selectArtifact(item.artifactId);
+      else if (item.routineId) {
+        const routine = routines.find((entry) => entry.id === item.routineId);
+        if (routine) selectRoutine(routine);
+      }
+      return;
+    }
     if (item.artifactId) await selectArtifact(item.artifactId);
   }
 
@@ -177,6 +196,7 @@ export default function App() {
 
   async function selectArtifact(id: string) {
     setSelectedRoutineId(null);
+    setSelectedStepId(null);
     setArtifact(await adapter.getArtifact(id));
     if (isMobile) setMobileTab("preview");
   }
@@ -190,8 +210,10 @@ export default function App() {
   async function runRoutine(routineId: string) {
     const next = await adapter.runRoutine(routineId);
     setRoutines(next);
+    setInbox(await adapter.listInbox());
     setSelectedRoutineId(routineId);
     setCenterTab("routines");
+    if (isMobile) setMobileTab("preview");
   }
 
   async function sendChat() {
@@ -270,9 +292,8 @@ export default function App() {
     <ul className="inbox">
       {inbox.map((item) => (
         <li key={item.id}>
-          <button type="button" onClick={() => item.artifactId && void selectArtifact(item.artifactId)}>
-            <strong>{item.title}</strong>
-            <span>{item.detail}</span>
+          <button type="button" onClick={() => void openInboxItem(item)}>
+            <InboxItemCard item={item} uiLocale={uiLocale} />
           </button>
         </li>
       ))}
@@ -305,7 +326,13 @@ export default function App() {
   );
 
   const preview = selectedRoutine ? (
-    <RoutinePreview routine={selectedRoutine} uiLocale={uiLocale} onRun={(id) => void runRoutine(id)} />
+    <RoutinePreview
+      routine={selectedRoutine}
+      uiLocale={uiLocale}
+      inboxItem={selectedInbox}
+      selectedStepId={selectedStepId}
+      onRun={(id) => void runRoutine(id)}
+    />
   ) : (
     <PreviewPane
       artifact={artifact}
@@ -343,8 +370,12 @@ export default function App() {
     <RoutinesPane
       routines={routines}
       selectedRoutineId={selectedRoutineId}
+      selectedStepId={selectedStepId}
       uiLocale={uiLocale}
-      onSelect={selectRoutine}
+      onSelect={(routine) => {
+        setSelectedStepId(null);
+        selectRoutine(routine);
+      }}
       onRun={(id) => void runRoutine(id)}
     />
   );
@@ -477,7 +508,7 @@ export default function App() {
   }
 
   return (
-    <div className="shell desktop">
+    <div className={`shell desktop ${selectedRoutine?.mode === "flow" ? "routine-flow" : ""}`}>
       <aside className="left">
         <div className="brand-block">
           <p className="brand">ceoos</p>
@@ -550,14 +581,16 @@ export default function App() {
             </button>
           </div>
         </header>
-        <div className="tabs">
-          <button type="button" className={centerTab === "chat" ? "on" : ""} onClick={() => setCenterTab("chat")}>
-            {copy.chat}
-          </button>
-          <button type="button" className={centerTab === "inbox" ? "on" : ""} onClick={() => setCenterTab("inbox")}>
-            {copy.inbox}
-          </button>
-        </div>
+        {centerTab !== "pulse" && centerTab !== "routines" && (
+          <div className="tabs">
+            <button type="button" className={centerTab === "chat" ? "on" : ""} onClick={() => setCenterTab("chat")}>
+              {copy.chat}
+            </button>
+            <button type="button" className={centerTab === "inbox" ? "on" : ""} onClick={() => setCenterTab("inbox")}>
+              {copy.inbox}
+            </button>
+          </div>
+        )}
         <div className="center-body">
           {centerTab === "pulse" ? (
             <PulsePane

@@ -36,7 +36,7 @@ Every Artifact can be assigned to a Vertical or a Folder from Preview.
 - Two tabs: `Chat` | `Inbox`
 - Bottom command / chat input: `Ask Grok inside <Entity> Vault... ⌘K`
 
-Chat answers stay inside the active Entity Vault. Inbox lists Vault-local items that need attention.
+Chat answers stay inside the active Entity Vault. Inbox lists Vault-local items that need attention, including Routine Team tasks and Routine run notifications for that Vault only.
 
 ### Right column
 
@@ -48,7 +48,7 @@ Dynamic **Preview** panel for the active Artifact:
 - VAT Audit
 - PDF / document viewer (placeholder in the prototype)
 - Change Card diff + 1-click rollback
-- Routine definition: textual SOP, or a connected flow pipeline with `Cron` / `Webhook` / `Manual Card` / `Chat Input` / `Task` step badges
+- Routine definition: textual SOP, or swimlanes for `Inputs`, `Internal Tasks`, optional `Team`, and `Outputs`
 - secondary views as needed
 
 ## Mobile — bottom-bar layout

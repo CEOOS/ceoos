@@ -5,6 +5,7 @@
 import type { Artifact, ChangeCard, InboxItem, Manifest, Role } from "../types";
 import { canAssign, canMutateOs } from "../rbac/roles";
 import { localizedLabel, t, type UiLocale } from "../i18n/messages";
+import { InboxItemCard } from "./InboxItemCard";
 
 interface PreviewPaneProps {
   artifact: Artifact | null;
@@ -109,12 +110,7 @@ export function PreviewPane({
       {inboxItem && (
         <section className="card inbox-detail">
           <p className="eyebrow">{copy.inboxDetails}</p>
-          <strong>{localizedLabel(uiLocale, inboxItem.title, inboxItem.displayLabels)}</strong>
-          <p className="muted">{inboxItem.detail}</p>
-          <span className="inbox-meta">
-            <em className={`status-tag ${inboxItem.status}`}>{copy[inboxItem.status]}</em>
-            <em className={`status-tag ${inboxItem.priority}`}>{copy[inboxItem.priority]}</em>
-          </span>
+          <InboxItemCard item={inboxItem} uiLocale={uiLocale} />
         </section>
       )}
 

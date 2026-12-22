@@ -13,14 +13,34 @@
     "pt-BR": "Brief mensal PCG",
     "de": "Monatliches PCG-Briefing"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic French Vault routine. Isolated from Acme Italia and Personal Vaults.",
+    "it": "Routine sintetica del Vault francese. Isolata dai Vault Acme Italia e Personale.",
+    "fr": "Routine synthétique du Vault français. Isolée des Vaults Acme Italia et Personnel.",
+    "es": "Rutina sintética del Vault francés. Aislada de los Vaults Acme Italia y Personal.",
+    "pt-BR": "Rotina sintética do Vault francês. Isolada dos Vaults Acme Italia e Pessoal.",
+    "de": "Synthetische Routine des französischen Vaults. Isoliert von Acme Italia und Personal Vaults."
+  },
   "trigger": {
     "type": "cron",
-    "cron": { "expression": "0 9 1 * *", "timezone": "Europe/Paris" }
+    "cron": {
+      "expression": "0 9 1 * *",
+      "timezone": "Europe/Paris"
+    }
   },
   "textual": {
     "instructions": "Read the PCG Monthly P&L in this Vault and draft a month brief.",
-    "expectedOutputs": ["PCG month brief"],
-    "guardrails": ["Stay inside Demo Atelier SAS", "Keep native PCG labels on statutory export"]
+    "expectedOutputs": [
+      "PCG month brief"
+    ],
+    "guardrails": [
+      "Stay inside Demo Atelier SAS",
+      "Keep native PCG labels on statutory export"
+    ]
   },
-  "lastRun": { "status": "success", "at": "2026-12-01T09:00:00Z" }
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-01T09:00:00Z"
+  },
+  "outputArtifactId": "monthly-pnl"
 }

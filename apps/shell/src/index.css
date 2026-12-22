@@ -101,6 +101,10 @@ a {
   overflow: hidden;
 }
 
+.desktop.routine-flow {
+  grid-template-columns: 240px minmax(280px, 1fr) minmax(420px, 46%);
+}
+
 .left,
 .center,
 .preview {
@@ -297,22 +301,91 @@ a {
   white-space: nowrap;
 }
 
-.flow-pipeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.swimlanes {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
 }
 
-.flow-node-wrap {
+.swimlane-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.swimlane {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--ceoos-border);
+  border-radius: 12px;
+  background: var(--ceoos-surface-2);
+}
+
+.swimlane.team {
+  border-color: color-mix(in srgb, var(--ceoos-warning) 45%, var(--ceoos-border));
+}
+
+.swimlane-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swimlane-head span {
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ceoos-accent-soft);
+  color: var(--ceoos-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.swimlane-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.swimlane-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--ceoos-accent);
+  font-size: 16px;
+  flex: 0 0 auto;
+}
+
+.assignee-badge {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 6px 0 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ceoos-accent-soft);
+  color: var(--ceoos-accent);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.swimlane-board {
+  overflow: auto;
 }
 
 .flow-node {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px;
   border: 1px solid var(--ceoos-border);
   border-radius: 12px;
   background: var(--ceoos-surface);
@@ -328,14 +401,14 @@ a {
 }
 
 .flow-icon {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--ceoos-accent-soft);
   color: var(--ceoos-accent);
-  font-size: 16px;
+  font-size: 14px;
 }
 
 .flow-node-head {
@@ -345,21 +418,18 @@ a {
   margin-bottom: 4px;
 }
 
-.flow-connector {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 0;
-  color: var(--ceoos-text-muted);
-  font-size: 11px;
-}
+@media (max-width: 960px) {
+  .swimlanes {
+    flex-direction: column;
+  }
 
-.flow-connector span {
-  width: 2px;
-  height: 18px;
-  background: linear-gradient(var(--ceoos-accent), var(--ceoos-border));
-  border-radius: 999px;
+  .swimlane-wrap {
+    flex-direction: column;
+  }
+
+  .swimlane-arrow {
+    transform: rotate(90deg);
+  }
 }
 
 .pulse-nav em {
@@ -460,8 +530,25 @@ a {
 
 .status-tag.done,
 .status-tag.scheduled,
-.status-tag.shared {
+.status-tag.shared,
+.status-tag.completed,
+.status-tag.success {
   color: var(--ceoos-accent);
+}
+
+.status-tag.running,
+.status-tag.pending {
+  color: var(--ceoos-warning);
+}
+
+.flow-node.selected {
+  border-color: var(--ceoos-accent);
+  box-shadow: 0 0 0 1px var(--ceoos-accent);
+}
+
+.inbox button .assignee-badge,
+.inbox-detail .assignee-badge {
+  margin: 0;
 }
 
 .disclosure-row + .disclosure-row,
@@ -544,6 +631,20 @@ a {
   border-bottom: 1px solid var(--ceoos-border);
 }
 
+.workspace-head {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.workspace-head > div {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.workspace-head .eyebrow {
+  overflow-wrap: anywhere;
+}
+
 .preview .panel-head {
   padding: 0 0 16px;
 }
@@ -562,9 +663,18 @@ a {
 
 .head-tools {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: flex-end;
+  justify-content: flex-end;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.head-tools .sign-out {
+  width: auto;
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 .jurisdiction-badge {

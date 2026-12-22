@@ -5,6 +5,7 @@
 import { useMemo, useState } from "react";
 import { localizedLabel, t, type UiLocale } from "../i18n/messages";
 import type { InboxItem, InboxPriority, InboxStatus, PulseSnapshot } from "../types";
+import { InboxItemCard } from "./InboxItemCard";
 
 interface PulsePaneProps {
   pulse: PulseSnapshot | null;
@@ -115,12 +116,7 @@ export function PulsePane({
                 className={selectedInboxId === item.id ? "active" : ""}
                 onClick={() => onSelectInbox(item)}
               >
-                <strong>{localizedLabel(uiLocale, item.title, item.displayLabels)}</strong>
-                <span>{item.detail}</span>
-                <span className="inbox-meta">
-                  <em className={`status-tag ${item.status}`}>{copy[item.status]}</em>
-                  <em className={`status-tag ${item.priority}`}>{copy[item.priority]}</em>
-                </span>
+                <InboxItemCard item={item} uiLocale={uiLocale} />
               </button>
               <button type="button" className="ghost discuss" onClick={() => onDiscuss(item)}>
                 {copy.discussInChat}

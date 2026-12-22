@@ -13,66 +13,189 @@
     "pt-BR": "Sync de webhook de vendas",
     "de": "Sales-Webhook-Sync"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic AI-native flow that reconciles a demo checkout webhook against Finance inside this Vault.",
+    "it": "Flusso AI-native sintetico che riconcilia un webhook di checkout demo con Finance in questo Vault.",
+    "fr": "Flux AI-native synthétique qui rapproche un webhook de checkout démo avec Finance dans ce Vault.",
+    "es": "Flujo AI-native sintético que concilia un webhook de checkout demo con Finance dentro de este Vault.",
+    "pt-BR": "Fluxo AI-native sintético que reconcilia um webhook de checkout demo com Finance neste Vault.",
+    "de": "Synthetischer AI-nativer Ablauf, der einen Demo-Checkout-Webhook mit Finance in diesem Vault abstimmt."
+  },
   "trigger": {
     "type": "webhook",
-    "webhook": { "source": "stripe", "event": "checkout.session.completed" }
+    "webhook": {
+      "source": "stripe",
+      "event": "checkout.session.completed"
+    }
   },
   "flow": {
     "steps": [
       {
         "id": "ingest",
         "name": "Ingest demo checkout event",
-        "type": "webhook",
         "webhookDirection": "inbound",
-        "inputs": ["webhook.payload"],
-        "outputs": ["sales.event"],
-        "status": "success"
+        "inputs": [
+          "webhook.payload"
+        ],
+        "outputs": [
+          "sales.event"
+        ],
+        "status": "success",
+        "displayLabels": {
+          "en": "Ingest demo checkout event",
+          "it": "Acquisisci evento checkout demo",
+          "fr": "Ingérer l'événement checkout démo",
+          "es": "Ingerir evento de checkout demo",
+          "pt-BR": "Ingerir evento de checkout demo",
+          "de": "Demo-Checkout-Ereignis einlesen"
+        },
+        "stepType": "webhook",
+        "lane": "inputs"
       },
       {
         "id": "reconcile",
         "name": "Reconcile against Finance P&L",
-        "type": "task",
         "taskKind": "statutory_reconciliation",
-        "inputs": ["sales.event", "finance.monthly-pnl"],
-        "outputs": ["reconcile.result"],
+        "inputs": [
+          "sales.event",
+          "finance.monthly-pnl"
+        ],
+        "outputs": [
+          "reconcile.result"
+        ],
         "condition": "event belongs to this Vault",
-        "status": "success"
+        "status": "success",
+        "displayLabels": {
+          "en": "Reconcile against Finance P&L",
+          "it": "Riconcilia con il P&L Finance",
+          "fr": "Rapprocher avec le P&L Finance",
+          "es": "Conciliar con el PyG de Finance",
+          "pt-BR": "Reconciliar com o DRE de Finance",
+          "de": "Mit Finance-GuV abstimmen"
+        },
+        "conditionDisplayLabels": {
+          "en": "event belongs to this Vault",
+          "it": "l'evento appartiene a questo Vault",
+          "fr": "l'événement appartient à ce Vault",
+          "es": "el evento pertenece a este Vault",
+          "pt-BR": "o evento pertence a este Vault",
+          "de": "Ereignis gehört zu diesem Vault"
+        },
+        "stepType": "task",
+        "lane": "internal_tasks"
       },
       {
         "id": "approve",
         "name": "Owner approval card",
-        "type": "manual_card",
         "prompt": "Approve posting this demo checkout into the Vault Pulse note?",
         "approvalRequired": true,
-        "inputs": ["reconcile.result"],
-        "outputs": ["approval.decision"],
-        "status": "waiting"
+        "inputs": [
+          "reconcile.result"
+        ],
+        "outputs": [
+          "approval.decision"
+        ],
+        "status": "waiting",
+        "displayLabels": {
+          "en": "Owner approval card",
+          "it": "Scheda di approvazione Owner",
+          "fr": "Carte d'approbation Owner",
+          "es": "Tarjeta de aprobación Owner",
+          "pt-BR": "Cartão de aprovação Owner",
+          "de": "Owner-Freigabekarte"
+        },
+        "promptDisplayLabels": {
+          "en": "Approve posting this demo checkout into the Vault Pulse note?",
+          "it": "Approvare la registrazione di questo checkout demo nella nota Pulse del Vault?",
+          "fr": "Approuver l'enregistrement de ce checkout démo dans la note Pulse du Vault ?",
+          "es": "¿Aprobar el registro de este checkout demo en la nota Pulse del Vault?",
+          "pt-BR": "Aprovar o lançamento deste checkout demo na nota Pulse do Vault?",
+          "de": "Diesen Demo-Checkout in die Vault-Pulse-Notiz übernehmen?"
+        },
+        "stepType": "manual_card",
+        "lane": "team",
+        "assignee": {
+          "label": "Owner",
+          "role": "Owner",
+          "displayLabels": {
+            "en": "Owner",
+            "it": "Owner",
+            "fr": "Owner",
+            "es": "Owner",
+            "pt-BR": "Owner",
+            "de": "Owner"
+          }
+        }
       },
       {
         "id": "publish",
         "name": "Publish Pulse note",
-        "type": "task",
         "taskKind": "artifact_generation",
-        "inputs": ["approval.decision"],
-        "outputs": ["pulse.note"],
-        "status": "idle"
+        "inputs": [
+          "approval.decision"
+        ],
+        "outputs": [
+          "pulse.note"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Publish Pulse note",
+          "it": "Pubblica nota Pulse",
+          "fr": "Publier la note Pulse",
+          "es": "Publicar nota Pulse",
+          "pt-BR": "Publicar nota Pulse",
+          "de": "Pulse-Notiz veröffentlichen"
+        },
+        "stepType": "task",
+        "lane": "outputs"
       },
       {
         "id": "notify",
         "name": "Notify demo ops channel",
-        "type": "task",
         "taskKind": "slack_notification",
-        "inputs": ["pulse.note"],
-        "outputs": ["slack.message"],
-        "status": "idle"
+        "inputs": [
+          "pulse.note"
+        ],
+        "outputs": [
+          "slack.message"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Notify demo ops channel",
+          "it": "Notifica il canale ops demo",
+          "fr": "Notifier le canal ops démo",
+          "es": "Notificar el canal ops demo",
+          "pt-BR": "Notificar o canal ops demo",
+          "de": "Demo-Ops-Kanal benachrichtigen"
+        },
+        "stepType": "task",
+        "lane": "outputs"
       }
     ],
     "edges": [
-      { "from": "ingest", "to": "reconcile" },
-      { "from": "reconcile", "to": "approve", "when": "reconcile.result == ok" },
-      { "from": "approve", "to": "publish", "when": "approval.decision == approved" },
-      { "from": "publish", "to": "notify" }
+      {
+        "from": "ingest",
+        "to": "reconcile"
+      },
+      {
+        "from": "reconcile",
+        "to": "approve",
+        "when": "reconcile.result == ok"
+      },
+      {
+        "from": "approve",
+        "to": "publish",
+        "when": "approval.decision == approved"
+      },
+      {
+        "from": "publish",
+        "to": "notify"
+      }
     ]
   },
-  "lastRun": { "status": "running", "at": "2026-12-22T07:14:00Z" }
+  "lastRun": {
+    "status": "running",
+    "at": "2026-12-22T07:14:00Z"
+  },
+  "outputArtifactId": "online-sales"
 }

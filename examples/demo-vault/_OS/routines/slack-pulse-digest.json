@@ -13,14 +13,33 @@
     "pt-BR": "Digest Pulse do Slack",
     "de": "Slack-Pulse-Digest"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic Slack slash-command routine that summarizes this Vault Pulse.",
+    "it": "Routine sintetica con comando Slack che riassume il Pulse di questo Vault.",
+    "fr": "Routine synthétique à commande Slack qui résume le Pulse de ce Vault.",
+    "es": "Rutina sintética con comando de Slack que resume el Pulse de este Vault.",
+    "pt-BR": "Rotina sintética com comando Slack que resume o Pulse deste Vault.",
+    "de": "Synthetische Slack-Befehl-Routine, die den Pulse dieses Vaults zusammenfasst."
+  },
   "trigger": {
     "type": "slack_command",
-    "slack_command": { "command": "/ceoos-pulse", "channel": "#demo-ops" }
+    "slack_command": {
+      "command": "/ceoos-pulse",
+      "channel": "#demo-ops"
+    }
   },
   "textual": {
     "instructions": "Summarize Key Facts, upcoming events, and unread Inbox items for this Vault only.",
-    "expectedOutputs": ["Slack digest message"],
-    "guardrails": ["Never include another Vault", "Do not post secrets"]
+    "expectedOutputs": [
+      "Slack digest message"
+    ],
+    "guardrails": [
+      "Never include another Vault",
+      "Do not post secrets"
+    ]
   },
-  "lastRun": { "status": "never" }
+  "lastRun": {
+    "status": "never"
+  },
+  "outputArtifactId": "monthly-pnl"
 }

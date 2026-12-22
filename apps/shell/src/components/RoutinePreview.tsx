@@ -3,17 +3,20 @@
  * SPDX-License-Identifier: Elastic-2.0
  */
 import { localizedLabel, t, type UiLocale } from "../i18n/messages";
-import type { Routine } from "../types";
-import { FlowPipeline } from "./FlowPipeline";
+import type { InboxItem, Routine } from "../types";
+import { InboxItemCard } from "./InboxItemCard";
+import { FlowSwimlanes } from "./FlowSwimlanes";
 import { runStatusLabel, triggerLabel } from "./RoutinesPane";
 
 interface RoutinePreviewProps {
   routine: Routine;
   uiLocale: UiLocale;
+  inboxItem?: InboxItem | null;
+  selectedStepId?: string | null;
   onRun: (routineId: string) => void;
 }
 
-export function RoutinePreview({ routine, uiLocale, onRun }: RoutinePreviewProps) {
+export function RoutinePreview({ routine, uiLocale, inboxItem, selectedStepId, onRun }: RoutinePreviewProps) {
   const copy = t(uiLocale);
   const title = localizedLabel(uiLocale, routine.title, routine.displayLabels);
 
@@ -27,7 +30,14 @@ export function RoutinePreview({ routine, uiLocale, onRun }: RoutinePreviewProps
         <span className="live-badge">{copy.liveVault}</span>
       </header>
 
-      <p className="muted">{routine.summary}</p>
+      {inboxItem && (
+        <section className="card inbox-detail">
+          <p className="eyebrow">{copy.inboxDetails}</p>
+          <InboxItemCard item={inboxItem} uiLocale={uiLocale} />
+        </section>
+      )}
+
+      <p className="muted">{localizedLabel(uiLocale, routine.summary ?? "", routine.summaryDisplayLabels)}</p>
       <div className="routine-badges preview-badges">
         <em className={`mode-badge ${routine.mode}`}>{routine.mode === "flow" ? copy.flow : copy.textual}</em>
         <em className={`trigger-badge ${routine.trigger.type}`}>{triggerLabel(routine, uiLocale)}</em>
@@ -54,7 +64,12 @@ export function RoutinePreview({ routine, uiLocale, onRun }: RoutinePreviewProps
         )}
         {routine.trigger.manual && <p>{routine.trigger.manual.label}</p>}
         <p className="muted">
-          {copy.lastRun}: {routine.lastRun.at ?? copy.neverRun}
+          {copy.lastRun}:{" "}
+          {routine.lastRun.at
+            ? new Intl.DateTimeFormat(uiLocale, { dateStyle: "medium", timeStyle: "short" }).format(
+                new Date(routine.lastRun.at),
+              )
+            : copy.neverRun}
         </p>
         <button type="button" className="cta" onClick={() => onRun(routine.id)}>
           {copy.runNow}
@@ -82,8 +97,8 @@ export function RoutinePreview({ routine, uiLocale, onRun }: RoutinePreviewProps
 
       {routine.mode === "flow" && (
         <section className="card">
-          <p className="eyebrow">{copy.flowPipeline}</p>
-          <FlowPipeline routine={routine} uiLocale={uiLocale} />
+          <p className="eyebrow">{copy.swimlanes}</p>
+          <FlowSwimlanes routine={routine} uiLocale={uiLocale} selectedStepId={selectedStepId} />
         </section>
       )}
     </aside>

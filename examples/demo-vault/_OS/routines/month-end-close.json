@@ -13,57 +13,171 @@
     "pt-BR": "Fechamento de fim de mês",
     "de": "Monatsabschluss"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic 1-click month-end close flow for this Business Vault.",
+    "it": "Flusso sintetico di chiusura di fine mese in un clic per questo Vault Business.",
+    "fr": "Flux synthétique de clôture de fin de mois en un clic pour ce Vault Business.",
+    "es": "Flujo sintético de cierre de fin de mes en un clic para este Vault Business.",
+    "pt-BR": "Fluxo sintético de fechamento de fim de mês em um clique para este Vault Business.",
+    "de": "Synthetischer 1-Klick-Monatsabschluss für dieses Business-Vault."
+  },
   "trigger": {
     "type": "manual",
-    "manual": { "label": "Run month-end close" }
+    "manual": {
+      "label": "Run month-end close"
+    }
   },
   "flow": {
     "steps": [
       {
         "id": "ask",
         "name": "Collect close notes from Chat",
-        "type": "chat_input",
         "prompt": "Any demo close notes for this month?",
-        "inputs": ["chat.prompt"],
-        "outputs": ["close.notes"],
-        "status": "idle"
+        "inputs": [
+          "chat.prompt"
+        ],
+        "outputs": [
+          "close.notes"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Collect close notes from Chat",
+          "it": "Raccogli note di chiusura dalla Chat",
+          "fr": "Collecter les notes de clôture depuis le Chat",
+          "es": "Recoger notas de cierre desde el Chat",
+          "pt-BR": "Coletar notas de fechamento do Chat",
+          "de": "Abschlussnotizen aus dem Chat holen"
+        },
+        "promptDisplayLabels": {
+          "en": "Any demo close notes for this month?",
+          "it": "Ci sono note demo di chiusura per questo mese?",
+          "fr": "Des notes de clôture démo pour ce mois ?",
+          "es": "¿Hay notas demo de cierre para este mes?",
+          "pt-BR": "Há notas demo de fechamento para este mês?",
+          "de": "Gibt es Demo-Abschlussnotizen für diesen Monat?"
+        },
+        "stepType": "chat_input",
+        "lane": "inputs"
       },
       {
         "id": "collect",
         "name": "Collect Finance and Tax Artifacts",
-        "type": "task",
         "taskKind": "data_processing",
-        "inputs": ["vault.artifacts", "close.notes"],
-        "outputs": ["close.bundle"],
-        "status": "idle"
+        "inputs": [
+          "vault.artifacts",
+          "close.notes"
+        ],
+        "outputs": [
+          "close.bundle"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Collect Finance and Tax Artifacts",
+          "it": "Raccogli Artifact Finance e Tax",
+          "fr": "Collecter les Artifacts Finance et Tax",
+          "es": "Recoger Artifacts de Finance y Tax",
+          "pt-BR": "Coletar Artifacts de Finance e Tax",
+          "de": "Finance- und Tax-Artifacts sammeln"
+        },
+        "stepType": "task",
+        "lane": "internal_tasks"
       },
       {
         "id": "review",
         "name": "VAT review approval card",
-        "type": "manual_card",
         "prompt": "Confirm VAT Audit review items before drafting the close memo.",
         "approvalRequired": true,
-        "inputs": ["close.bundle"],
-        "outputs": ["close.ready"],
+        "inputs": [
+          "close.bundle"
+        ],
+        "outputs": [
+          "close.ready"
+        ],
         "condition": "no blocking review items",
-        "status": "idle"
+        "status": "idle",
+        "displayLabels": {
+          "en": "VAT review approval card",
+          "it": "Scheda di approvazione revisione IVA",
+          "fr": "Carte d'approbation revue TVA",
+          "es": "Tarjeta de aprobación revisión IVA",
+          "pt-BR": "Cartão de aprovação revisão de IVA",
+          "de": "USt-Prüfungs-Freigabekarte"
+        },
+        "promptDisplayLabels": {
+          "en": "Confirm VAT Audit review items before drafting the close memo.",
+          "it": "Conferma le voci di revisione VAT Audit prima di redigere il memo di chiusura.",
+          "fr": "Confirmer les éléments de revue VAT Audit avant de rédiger le mémo de clôture.",
+          "es": "Confirma los ítems de revisión VAT Audit antes de redactar el memo de cierre.",
+          "pt-BR": "Confirme os itens de revisão VAT Audit antes de redigir o memo de fechamento.",
+          "de": "VAT-Audit-Prüfpunkte bestätigen, bevor das Abschlussmemo entsteht."
+        },
+        "conditionDisplayLabels": {
+          "en": "no blocking review items",
+          "it": "nessuna voce di revisione bloccante",
+          "fr": "aucun élément de revue bloquant",
+          "es": "ningún ítem de revisión bloqueante",
+          "pt-BR": "nenhum item de revisão bloqueante",
+          "de": "keine blockierenden Prüfpunkte"
+        },
+        "stepType": "manual_card",
+        "lane": "team",
+        "assignee": {
+          "label": "Demo Accountant",
+          "role": "Advisor",
+          "displayLabels": {
+            "en": "Demo Accountant",
+            "it": "Commercialista demo",
+            "fr": "Expert-comptable démo",
+            "es": "Contable demo",
+            "pt-BR": "Contador demo",
+            "de": "Demo-Steuerberater"
+          }
+        }
       },
       {
         "id": "draft",
         "name": "Draft close memo",
-        "type": "task",
         "taskKind": "email_draft",
         "approvalRequired": true,
-        "inputs": ["close.bundle", "close.ready"],
-        "outputs": ["legal.close-memo"],
-        "status": "idle"
+        "inputs": [
+          "close.bundle",
+          "close.ready"
+        ],
+        "outputs": [
+          "legal.close-memo"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Draft close memo",
+          "it": "Redigi memo di chiusura",
+          "fr": "Rédiger le mémo de clôture",
+          "es": "Redactar memo de cierre",
+          "pt-BR": "Redigir memo de fechamento",
+          "de": "Abschlussmemo entwerfen"
+        },
+        "stepType": "task",
+        "lane": "outputs"
       }
     ],
     "edges": [
-      { "from": "ask", "to": "collect" },
-      { "from": "collect", "to": "review" },
-      { "from": "review", "to": "draft", "when": "close.ready == true" }
+      {
+        "from": "ask",
+        "to": "collect"
+      },
+      {
+        "from": "collect",
+        "to": "review"
+      },
+      {
+        "from": "review",
+        "to": "draft",
+        "when": "close.ready == true"
+      }
     ]
   },
-  "lastRun": { "status": "failed", "at": "2026-11-30T18:00:00Z" }
+  "lastRun": {
+    "status": "failed",
+    "at": "2026-11-30T18:00:00Z"
+  },
+  "outputArtifactId": "vat-audit"
 }

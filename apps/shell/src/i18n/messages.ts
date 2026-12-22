@@ -81,6 +81,16 @@ type Messages = {
   idle: string;
   waiting: string;
   skipped: string;
+  inbound: string;
+  outbound: string;
+  swimlanes: string;
+  laneInputs: string;
+  laneInternal: string;
+  laneTeam: string;
+  laneOutputs: string;
+  teamTask: string;
+  routineRun: string;
+  completed: string;
 };
 
 const MESSAGES: Record<UiLocale, Messages> = {
@@ -151,6 +161,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     idle: "Idle",
     waiting: "Waiting",
     skipped: "Skipped",
+    inbound: "Inbound",
+    outbound: "Outbound",
+    swimlanes: "Swimlanes",
+    laneInputs: "Inputs",
+    laneInternal: "Internal Tasks",
+    laneTeam: "Team",
+    laneOutputs: "Outputs",
+    teamTask: "Team task",
+    routineRun: "Routine run",
+    completed: "Completed",
   },
   it: {
     theme: "Tema",
@@ -219,6 +239,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     idle: "Inattivo",
     waiting: "In attesa",
     skipped: "Saltato",
+    inbound: "In ingresso",
+    outbound: "In uscita",
+    swimlanes: "Corsie",
+    laneInputs: "Input",
+    laneInternal: "Task interni",
+    laneTeam: "Team",
+    laneOutputs: "Output",
+    teamTask: "Task team",
+    routineRun: "Esecuzione routine",
+    completed: "Completata",
   },
   fr: {
     theme: "Thème",
@@ -287,6 +317,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     idle: "Inactif",
     waiting: "En attente",
     skipped: "Ignoré",
+    inbound: "Entrant",
+    outbound: "Sortant",
+    swimlanes: "Couloirs",
+    laneInputs: "Entrées",
+    laneInternal: "Tâches internes",
+    laneTeam: "Équipe",
+    laneOutputs: "Sorties",
+    teamTask: "Tâche d'équipe",
+    routineRun: "Exécution de routine",
+    completed: "Terminée",
   },
   es: {
     theme: "Tema",
@@ -355,6 +395,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     idle: "Inactivo",
     waiting: "En espera",
     skipped: "Omitido",
+    inbound: "Entrante",
+    outbound: "Saliente",
+    swimlanes: "Carriles",
+    laneInputs: "Entradas",
+    laneInternal: "Tareas internas",
+    laneTeam: "Equipo",
+    laneOutputs: "Salidas",
+    teamTask: "Tarea de equipo",
+    routineRun: "Ejecución de rutina",
+    completed: "Completada",
   },
   "pt-BR": {
     theme: "Tema",
@@ -423,6 +473,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     idle: "Ocioso",
     waiting: "Aguardando",
     skipped: "Ignorado",
+    inbound: "Entrada",
+    outbound: "Saída",
+    swimlanes: "Raias",
+    laneInputs: "Entradas",
+    laneInternal: "Tarefas internas",
+    laneTeam: "Equipe",
+    laneOutputs: "Saídas",
+    teamTask: "Tarefa da equipe",
+    routineRun: "Execução da rotina",
+    completed: "Concluída",
   },
   de: {
     theme: "Thema",
@@ -491,6 +551,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     idle: "Bereit",
     waiting: "Wartend",
     skipped: "Übersprungen",
+    inbound: "Eingehend",
+    outbound: "Ausgehend",
+    swimlanes: "Bahnen",
+    laneInputs: "Eingaben",
+    laneInternal: "Interne Aufgaben",
+    laneTeam: "Team",
+    laneOutputs: "Ausgaben",
+    teamTask: "Team-Aufgabe",
+    routineRun: "Routinenlauf",
+    completed: "Abgeschlossen",
   },
 };
 

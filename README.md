@@ -116,7 +116,7 @@ The prototype ships three isolated synthetic Vaults:
 | Demo France Vault | Demo Atelier SAS | Business · `FR · PCG` |
 | Demo Personal Vault | Demo Personal Vault | Personal |
 
-Switching Vaults reloads the tree, Pulse, Routines, chat, inbox, and preview from that Vault only. Pulse shows Key Facts, Recent & Upcoming Events, and the Full Inbox for the active Vault. Routines live in `/_OS/routines/` as `textual` SOPs or `flow` pipelines with unified step types (`manual_card`, `chat_input`, `webhook`, `cron`, `task`) and triggers (`cron`, `webhook`, `slack_command`, `manual`). Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
+Switching Vaults reloads the tree, Pulse, Routines, chat, inbox, and preview from that Vault only. Inbox and Pulse Full Inbox include that Vault's Routine Team tasks and run notifications. Pulse shows Key Facts, Recent & Upcoming Events, and the Full Inbox for the active Vault. Routines live in `/_OS/routines/` as `textual` SOPs or `flow` pipelines with unified step types (`manual_card`, `chat_input`, `webhook`, `cron`, `slack_command`, `task`), swimlanes (`inputs`, `internal_tasks`, `team`, `outputs`), and triggers (`cron`, `webhook`, `slack_command`, `manual`). Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
 
 Production build and checks:
 

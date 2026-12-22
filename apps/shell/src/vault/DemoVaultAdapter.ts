@@ -102,10 +102,32 @@ export class DemoVaultAdapter implements VaultAdapter {
     const seed = this.seed();
     const routine = seed.routines.find((item) => item.id === routineId);
     if (!routine) throw new Error(`Routine ${routineId} is not in vault ${this.vaultId}`);
-    routine.lastRun = { status: "success", at: new Date().toISOString() };
+    const at = new Date().toISOString();
+    routine.lastRun = { status: "success", at };
     if (routine.flow) {
       routine.flow.steps = routine.flow.steps.map((step) => ({ ...step, status: "success" }));
     }
+    const noticeId = `inbox-run-${routine.id}`;
+    const notice = {
+      id: noticeId,
+      title: `${routine.title} completed`,
+      detail: `Routine run finished inside ${seed.manifest.entity.displayName} only.`,
+      artifactId: routine.outputArtifactId,
+      status: "unread" as const,
+      priority: "medium" as const,
+      kind: "routine_run" as const,
+      routineId: routine.id,
+      runStatus: "completed" as const,
+      at,
+      displayLabels: routine.displayLabels
+        ? Object.fromEntries(
+            Object.entries(routine.displayLabels).map(([locale, label]) => [locale, `${label} · completed`]),
+          )
+        : undefined,
+    };
+    const existing = seed.inbox.findIndex((item) => item.id === noticeId);
+    if (existing >= 0) seed.inbox[existing] = notice;
+    else seed.inbox.unshift(notice);
     return structuredClone(seed.routines);
   }
 

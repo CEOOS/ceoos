@@ -13,14 +13,32 @@
     "pt-BR": "Revisão do plano de fim de semana",
     "de": "Wochenendplan prüfen"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic personal routine. Isolated from every Business Vault.",
+    "it": "Routine personale sintetica. Isolata da ogni Vault Business.",
+    "fr": "Routine personnelle synthétique. Isolée de chaque Vault Business.",
+    "es": "Rutina personal sintética. Aislada de cada Vault Business.",
+    "pt-BR": "Rotina pessoal sintética. Isolada de cada Vault Business.",
+    "de": "Synthetische persönliche Routine. Isoliert von jedem Business-Vault."
+  },
   "trigger": {
     "type": "manual",
-    "manual": { "label": "Review weekend plan" }
+    "manual": {
+      "label": "Review weekend plan"
+    }
   },
   "textual": {
     "instructions": "Read Reading Notes and Household Cash Snapshot in this Personal Vault and draft a weekend checklist.",
-    "expectedOutputs": ["Weekend checklist note"],
-    "guardrails": ["Never read a Business Vault"]
+    "expectedOutputs": [
+      "Weekend checklist note"
+    ],
+    "guardrails": [
+      "Never read a Business Vault"
+    ]
   },
-  "lastRun": { "status": "success", "at": "2026-12-20T18:10:00Z" }
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-20T18:10:00Z"
+  },
+  "outputArtifactId": "reading-notes"
 }

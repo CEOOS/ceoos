@@ -13,53 +13,139 @@
     "pt-BR": "Checagem de caixa doméstico",
     "de": "Haushaltskasse prüfen"
   },
+  "summaryDisplayLabels": {
+    "en": "Synthetic personal flow. Isolated from every Business Vault.",
+    "it": "Flusso personale sintetico. Isolato da ogni Vault Business.",
+    "fr": "Flux personnel synthétique. Isolé de chaque Vault Business.",
+    "es": "Flujo personal sintético. Aislado de cada Vault Business.",
+    "pt-BR": "Fluxo pessoal sintético. Isolado de cada Vault Business.",
+    "de": "Synthetischer persönlicher Ablauf. Isoliert von jedem Business-Vault."
+  },
   "trigger": {
     "type": "cron",
-    "cron": { "expression": "0 19 * * 5", "timezone": "Europe/Rome" }
+    "cron": {
+      "expression": "0 19 * * 5",
+      "timezone": "Europe/Rome"
+    }
   },
   "flow": {
     "steps": [
       {
         "id": "schedule",
         "name": "Friday evening timer",
-        "type": "cron",
-        "inputs": ["trigger.cron"],
-        "outputs": ["timer.tick"],
-        "status": "success"
+        "inputs": [
+          "trigger.cron"
+        ],
+        "outputs": [
+          "timer.tick"
+        ],
+        "status": "success",
+        "displayLabels": {
+          "en": "Friday evening timer",
+          "it": "Timer del venerdì sera",
+          "fr": "Minuteur du vendredi soir",
+          "es": "Temporizador del viernes por la tarde",
+          "pt-BR": "Timer de sexta à noite",
+          "de": "Freitagabend-Timer"
+        },
+        "stepType": "cron",
+        "lane": "inputs"
       },
       {
         "id": "read-cash",
         "name": "Read Household Cash Snapshot",
-        "type": "task",
         "taskKind": "data_processing",
-        "inputs": ["timer.tick", "personal.household-cash"],
-        "outputs": ["cash.snapshot"],
-        "status": "success"
+        "inputs": [
+          "timer.tick",
+          "personal.household-cash"
+        ],
+        "outputs": [
+          "cash.snapshot"
+        ],
+        "status": "success",
+        "displayLabels": {
+          "en": "Read Household Cash Snapshot",
+          "it": "Leggi Snapshot cassa familiare",
+          "fr": "Lire l'instantané de trésorerie du foyer",
+          "es": "Leer instantánea de caja del hogar",
+          "pt-BR": "Ler snapshot de caixa doméstico",
+          "de": "Haushaltskassen-Snapshot lesen"
+        },
+        "stepType": "task",
+        "lane": "internal_tasks"
       },
       {
         "id": "ask",
         "name": "Optional weekend note",
-        "type": "chat_input",
         "prompt": "Any personal note for this weekend cash check?",
-        "inputs": ["cash.snapshot"],
-        "outputs": ["weekend.note"],
-        "status": "idle"
+        "inputs": [
+          "cash.snapshot"
+        ],
+        "outputs": [
+          "weekend.note"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Optional weekend note",
+          "it": "Nota weekend facoltativa",
+          "fr": "Note week-end facultative",
+          "es": "Nota opcional de fin de semana",
+          "pt-BR": "Nota opcional de fim de semana",
+          "de": "Optionale Wochenendnotiz"
+        },
+        "promptDisplayLabels": {
+          "en": "Any personal note for this weekend cash check?",
+          "it": "C'è una nota personale per questo controllo cassa del weekend?",
+          "fr": "Une note personnelle pour ce contrôle de trésorerie du week-end ?",
+          "es": "¿Alguna nota personal para este control de caja del fin de semana?",
+          "pt-BR": "Alguma nota pessoal para esta checagem de caixa do fim de semana?",
+          "de": "Eine persönliche Notiz für diese Wochenend-Kassenprüfung?"
+        },
+        "stepType": "chat_input",
+        "lane": "inputs"
       },
       {
         "id": "publish",
         "name": "Write personal Pulse note",
-        "type": "task",
         "taskKind": "artifact_generation",
-        "inputs": ["cash.snapshot", "weekend.note"],
-        "outputs": ["pulse.note"],
-        "status": "idle"
+        "inputs": [
+          "cash.snapshot",
+          "weekend.note"
+        ],
+        "outputs": [
+          "pulse.note"
+        ],
+        "status": "idle",
+        "displayLabels": {
+          "en": "Write personal Pulse note",
+          "it": "Scrivi nota Pulse personale",
+          "fr": "Écrire la note Pulse personnelle",
+          "es": "Escribir nota Pulse personal",
+          "pt-BR": "Escrever nota Pulse pessoal",
+          "de": "Persönliche Pulse-Notiz schreiben"
+        },
+        "stepType": "task",
+        "lane": "outputs"
       }
     ],
     "edges": [
-      { "from": "schedule", "to": "read-cash" },
-      { "from": "read-cash", "to": "ask" },
-      { "from": "ask", "to": "publish" }
+      {
+        "from": "schedule",
+        "to": "read-cash"
+      },
+      {
+        "from": "read-cash",
+        "to": "ask"
+      },
+      {
+        "from": "ask",
+        "to": "publish"
+      }
     ]
   },
-  "lastRun": { "status": "success", "at": "2026-12-19T19:00:00Z" }
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-19T19:00:00Z"
+  },
+  "outputArtifactId": "household-cash"
 }

@@ -69,6 +69,9 @@ export interface ChangeCard {
 export type InboxStatus = "unread" | "pending" | "done";
 export type InboxPriority = "high" | "medium" | "low";
 
+export type InboxKind = "artifact" | "team_task" | "routine_run";
+export type RoutineNoticeStatus = "running" | "completed";
+
 export interface InboxItem {
   id: string;
   title: string;
@@ -77,6 +80,16 @@ export interface InboxItem {
   status: InboxStatus;
   priority: InboxPriority;
   displayLabels?: Record<string, string>;
+  kind?: InboxKind;
+  routineId?: string;
+  routineStepId?: string;
+  runStatus?: RoutineNoticeStatus;
+  at?: string;
+  assignee?: {
+    label: string;
+    role?: string;
+    displayLabels?: Record<string, string>;
+  };
 }
 
 export interface PulseFact {
@@ -129,7 +142,8 @@ export interface ThemeMeta {
 export type RoutineMode = "textual" | "flow";
 export type RoutineTriggerType = "cron" | "webhook" | "slack_command" | "manual";
 export type RoutineRunStatus = "never" | "success" | "failed" | "running";
-export type RoutineStepType = "manual_card" | "chat_input" | "webhook" | "cron" | "task";
+export type RoutineStepType = "manual_card" | "chat_input" | "webhook" | "cron" | "slack_command" | "task";
+export type RoutineLane = "inputs" | "internal_tasks" | "team" | "outputs";
 export type RoutineStepStatus = "idle" | "waiting" | "running" | "success" | "failed" | "skipped";
 export type RoutineTaskKind =
   | "data_processing"
@@ -148,6 +162,8 @@ export interface Routine {
   vaultScope: "intra-vault";
   summary?: string;
   displayLabels?: Record<string, string>;
+  summaryDisplayLabels?: Record<string, string>;
+  outputArtifactId?: string;
   trigger: {
     type: RoutineTriggerType;
     cron?: { expression: string; timezone: string };
@@ -164,7 +180,8 @@ export interface Routine {
     steps: {
       id: string;
       name: string;
-      type: RoutineStepType;
+      stepType: RoutineStepType;
+      lane: RoutineLane;
       inputs: string[];
       outputs: string[];
       status?: RoutineStepStatus;
@@ -173,6 +190,14 @@ export interface Routine {
       webhookDirection?: "inbound" | "outbound";
       taskKind?: RoutineTaskKind;
       condition?: string;
+      displayLabels?: Record<string, string>;
+      promptDisplayLabels?: Record<string, string>;
+      conditionDisplayLabels?: Record<string, string>;
+      assignee?: {
+        label: string;
+        role?: string;
+        displayLabels?: Record<string, string>;
+      };
     }[];
     edges: { from: string; to: string; when?: string }[];
   };
