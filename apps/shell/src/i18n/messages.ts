@@ -104,6 +104,16 @@ type Messages = {
   standard: string;
   enabled: string;
   disabled: string;
+  processHarness: string;
+  contentHarness: string;
+  piiProtection: string;
+  zeroDataLeakPolicy: string;
+  brandVoiceProfile: string;
+  factGrounding: string;
+  strictRedact: string;
+  vaultOnlyNoExternal: string;
+  vaultCitationsRequired: string;
+  bestEffort: string;
 };
 
 const MESSAGES: Record<UiLocale, Messages> = {
@@ -197,6 +207,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     standard: "Standard",
     enabled: "On",
     disabled: "Off",
+    processHarness: "Process Harness",
+    contentHarness: "Content Harness",
+    piiProtection: "PII protection",
+    zeroDataLeakPolicy: "Zero data leak",
+    brandVoiceProfile: "Brand voice",
+    factGrounding: "Fact grounding",
+    strictRedact: "Strict redact",
+    vaultOnlyNoExternal: "Vault only",
+    vaultCitationsRequired: "Vault citations required",
+    bestEffort: "Best effort",
   },
   it: {
     theme: "Tema",
@@ -288,6 +308,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     standard: "Standard",
     enabled: "On",
     disabled: "Off",
+    processHarness: "Harness di processo",
+    contentHarness: "Harness di contenuto",
+    piiProtection: "Protezione PII",
+    zeroDataLeakPolicy: "Zero fuga dati",
+    brandVoiceProfile: "Voce del brand",
+    factGrounding: "Ancoraggio ai fatti",
+    strictRedact: "Redazione stretta",
+    vaultOnlyNoExternal: "Solo Vault",
+    vaultCitationsRequired: "Citazioni Vault obbligatorie",
+    bestEffort: "Best effort",
   },
   fr: {
     theme: "Thème",
@@ -379,6 +409,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     standard: "Standard",
     enabled: "On",
     disabled: "Off",
+    processHarness: "Harnais de processus",
+    contentHarness: "Harnais de contenu",
+    piiProtection: "Protection PII",
+    zeroDataLeakPolicy: "Zéro fuite de données",
+    brandVoiceProfile: "Voix de marque",
+    factGrounding: "Ancrage factuel",
+    strictRedact: "Caviardage strict",
+    vaultOnlyNoExternal: "Vault uniquement",
+    vaultCitationsRequired: "Citations Vault requises",
+    bestEffort: "Best effort",
   },
   es: {
     theme: "Tema",
@@ -470,6 +510,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     standard: "Estándar",
     enabled: "On",
     disabled: "Off",
+    processHarness: "Arnés de proceso",
+    contentHarness: "Arnés de contenido",
+    piiProtection: "Protección PII",
+    zeroDataLeakPolicy: "Cero fuga de datos",
+    brandVoiceProfile: "Voz de marca",
+    factGrounding: "Anclaje factual",
+    strictRedact: "Redacción estricta",
+    vaultOnlyNoExternal: "Solo Vault",
+    vaultCitationsRequired: "Citas Vault obligatorias",
+    bestEffort: "Best effort",
   },
   "pt-BR": {
     theme: "Tema",
@@ -561,6 +611,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     standard: "Padrão",
     enabled: "On",
     disabled: "Off",
+    processHarness: "Harness de processo",
+    contentHarness: "Harness de conteúdo",
+    piiProtection: "Proteção de PII",
+    zeroDataLeakPolicy: "Zero vazamento de dados",
+    brandVoiceProfile: "Voz da marca",
+    factGrounding: "Ancoragem factual",
+    strictRedact: "Redação estrita",
+    vaultOnlyNoExternal: "Somente Vault",
+    vaultCitationsRequired: "Citações do Vault obrigatórias",
+    bestEffort: "Best effort",
   },
   de: {
     theme: "Thema",
@@ -652,6 +712,16 @@ const MESSAGES: Record<UiLocale, Messages> = {
     standard: "Standard",
     enabled: "An",
     disabled: "Aus",
+    processHarness: "Prozess-Harness",
+    contentHarness: "Inhalts-Harness",
+    piiProtection: "PII-Schutz",
+    zeroDataLeakPolicy: "Kein Datenleck",
+    brandVoiceProfile: "Markenstimme",
+    factGrounding: "Faktenbindung",
+    strictRedact: "Strikte Schwärzung",
+    vaultOnlyNoExternal: "Nur Vault",
+    vaultCitationsRequired: "Vault-Zitate erforderlich",
+    bestEffort: "Best effort",
   },
 };
 

@@ -596,6 +596,30 @@ a {
   color: var(--ceoos-text-muted);
 }
 
+.harness-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.desktop.routine-flow .harness-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.harness-block {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--ceoos-border);
+  border-radius: 12px;
+  background: var(--ceoos-surface-2);
+}
+
+.harness-list strong {
+  text-align: right;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
 .disclosure-row + .disclosure-row,
 .doc + .doc {
   margin-top: 12px;

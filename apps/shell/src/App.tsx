@@ -509,7 +509,7 @@ export default function App() {
   return (
     <div
       className={`shell desktop ${
-        centerTab === "routines" && selectedRoutine?.mode === "flow" ? "routine-flow" : ""
+        centerTab === "routines" && selectedRoutine ? "routine-flow" : ""
       }`}
     >
       <aside className="left">

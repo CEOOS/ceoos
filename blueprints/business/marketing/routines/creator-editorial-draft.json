@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "0",
+  "id": "creator-editorial-draft",
+  "title": "Creator editorial draft",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic Marketing routine that drafts creator editorial copy from this Vault only.",
+  "displayLabels": {
+    "en": "Creator editorial draft",
+    "it": "Bozza editoriale creator",
+    "fr": "Brouillon éditorial creator",
+    "es": "Borrador editorial creator",
+    "pt-BR": "Rascunho editorial creator",
+    "de": "Creator-Editorial-Entwurf"
+  },
+  "outputArtifactId": "social-editorial",
+  "harness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "team_signoff",
+      "auditTrail": "standard"
+    },
+    "contentHarness": {
+      "piiProtection": "strict_redact",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "creator-warm-en",
+      "factGrounding": "vault_citations_required"
+    }
+  },
+  "trigger": {
+    "type": "manual",
+    "manual": {
+      "label": "Draft creator editorial"
+    }
+  },
+  "textual": {
+    "instructions": "Read Social & Editorial and Media Kit in this Vault. Draft a creator post in the creator-warm-en voice.",
+    "expectedOutputs": [
+      "Social editorial draft Artifact"
+    ],
+    "guardrails": [
+      "Redact PII",
+      "Cite Vault figures only",
+      "Never send outside this Vault without Team sign-off"
+    ]
+  },
+  "lastRun": {
+    "status": "never"
+  }
+}

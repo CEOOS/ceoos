@@ -49,7 +49,37 @@
         "balanceSheet": { "$ref": "#/$defs/taxonomy" }
       }
     },
-    "synthetic": { "const": true }
+    "synthetic": { "const": true },
+    "defaultHarness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["processHarness", "contentHarness"],
+      "properties": {
+        "processHarness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["singleVaultLock", "schemaValidation", "approvalGate", "dryRunPreview", "auditTrail"],
+          "properties": {
+            "singleVaultLock": { "const": true },
+            "schemaValidation": { "const": "strict" },
+            "approvalGate": { "enum": ["owner_change_card", "team_signoff", "none"] },
+            "dryRunPreview": { "type": "boolean" },
+            "auditTrail": { "enum": ["hash_chained", "standard"] }
+          }
+        },
+        "contentHarness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["piiProtection", "zeroDataLeakPolicy", "brandVoiceProfile", "factGrounding"],
+          "properties": {
+            "piiProtection": { "enum": ["strict_redact", "vault_only_no_external", "standard"] },
+            "zeroDataLeakPolicy": { "const": true },
+            "brandVoiceProfile": { "type": "string", "minLength": 1 },
+            "factGrounding": { "enum": ["vault_citations_required", "best_effort"] }
+          }
+        }
+      }
+    }
   },
   "$defs": {
     "taxonomy": {

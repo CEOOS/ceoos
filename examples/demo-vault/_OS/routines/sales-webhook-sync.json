@@ -199,10 +199,18 @@
   },
   "outputArtifactId": "online-sales",
   "harness": {
-    "singleVaultLock": true,
-    "schemaValidation": "strict",
-    "approvalGate": "team_signoff",
-    "dryRunPreview": true,
-    "auditTrail": "hash_chained"
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "team_signoff",
+      "auditTrail": "hash_chained"
+    },
+    "contentHarness": {
+      "piiProtection": "strict_redact",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "founder-analytical-en",
+      "factGrounding": "vault_citations_required"
+    }
   }
 }

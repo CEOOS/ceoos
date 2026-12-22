@@ -2,10 +2,17 @@
   "schemaVersion": "0",
   "id": "marketing",
   "name": "Marketing",
-  "entityKinds": ["business"],
+  "entityKinds": [
+    "business"
+  ],
   "summary": "Synthetic Marketing and Creator Growth Vertical for lean companies and one-person creator businesses. Monetization bridges stay intra-Vault with Finance.",
   "homepage": "https://ceoos.org/blueprints",
-  "verticals": [{ "id": "marketing", "name": "Marketing" }],
+  "verticals": [
+    {
+      "id": "marketing",
+      "name": "Marketing"
+    }
+  ],
   "artifactIds": [
     "social-editorial",
     "creator-monetization",
@@ -21,5 +28,20 @@
     "pt-BR": "Marketing",
     "de": "Marketing"
   },
-  "synthetic": true
+  "synthetic": true,
+  "defaultHarness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "team_signoff",
+      "auditTrail": "standard"
+    },
+    "contentHarness": {
+      "piiProtection": "strict_redact",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "creator-warm-en",
+      "factGrounding": "vault_citations_required"
+    }
+  }
 }

@@ -47,28 +47,60 @@ export function RoutinePreview({ routine, uiLocale, inboxItem, selectedStepId, o
 
       <section className="card harness-card">
         <p className="eyebrow">{copy.executionHarness}</p>
-        <ul className="harness-list">
-          <li>
-            <span>{copy.singleVaultLock}</span>
-            <strong>{routine.harness.singleVaultLock ? copy.enabled : copy.disabled}</strong>
-          </li>
-          <li>
-            <span>{copy.schemaValidation}</span>
-            <strong>{routine.harness.schemaValidation}</strong>
-          </li>
-          <li>
-            <span>{copy.approvalGatePolicy}</span>
-            <strong>{approvalGateLabel(routine.harness.approvalGate, uiLocale)}</strong>
-          </li>
-          <li>
-            <span>{copy.dryRunPreview}</span>
-            <strong>{routine.harness.dryRunPreview ? copy.enabled : copy.disabled}</strong>
-          </li>
-          <li>
-            <span>{copy.auditTrail}</span>
-            <strong>{routine.harness.auditTrail === "hash_chained" ? copy.hashChained : copy.standard}</strong>
-          </li>
-        </ul>
+        <div className="harness-grid">
+          <section className="harness-block">
+            <p className="eyebrow">{copy.processHarness}</p>
+            <ul className="harness-list">
+              <li>
+                <span>{copy.singleVaultLock}</span>
+                <strong>{routine.harness.processHarness.singleVaultLock ? copy.enabled : copy.disabled}</strong>
+              </li>
+              <li>
+                <span>{copy.schemaValidation}</span>
+                <strong>{routine.harness.processHarness.schemaValidation}</strong>
+              </li>
+              <li>
+                <span>{copy.approvalGatePolicy}</span>
+                <strong>{approvalGateLabel(routine.harness.processHarness.approvalGate, uiLocale)}</strong>
+              </li>
+              <li>
+                <span>{copy.dryRunPreview}</span>
+                <strong>{routine.harness.processHarness.dryRunPreview ? copy.enabled : copy.disabled}</strong>
+              </li>
+              <li>
+                <span>{copy.auditTrail}</span>
+                <strong>
+                  {routine.harness.processHarness.auditTrail === "hash_chained" ? copy.hashChained : copy.standard}
+                </strong>
+              </li>
+            </ul>
+          </section>
+          <section className="harness-block">
+            <p className="eyebrow">{copy.contentHarness}</p>
+            <ul className="harness-list">
+              <li>
+                <span>{copy.piiProtection}</span>
+                <strong>{piiLabel(routine.harness.contentHarness.piiProtection, uiLocale)}</strong>
+              </li>
+              <li>
+                <span>{copy.zeroDataLeakPolicy}</span>
+                <strong>{routine.harness.contentHarness.zeroDataLeakPolicy ? copy.enabled : copy.disabled}</strong>
+              </li>
+              <li>
+                <span>{copy.brandVoiceProfile}</span>
+                <strong>{routine.harness.contentHarness.brandVoiceProfile}</strong>
+              </li>
+              <li>
+                <span>{copy.factGrounding}</span>
+                <strong>
+                  {routine.harness.contentHarness.factGrounding === "vault_citations_required"
+                    ? copy.vaultCitationsRequired
+                    : copy.bestEffort}
+                </strong>
+              </li>
+            </ul>
+          </section>
+        </div>
       </section>
 
       <section className="card">
@@ -132,9 +164,22 @@ export function RoutinePreview({ routine, uiLocale, inboxItem, selectedStepId, o
   );
 }
 
-function approvalGateLabel(gate: Routine["harness"]["approvalGate"], uiLocale: UiLocale): string {
+function approvalGateLabel(
+  gate: Routine["harness"]["processHarness"]["approvalGate"],
+  uiLocale: UiLocale,
+): string {
   const copy = t(uiLocale);
   if (gate === "owner_change_card") return copy.ownerChangeCard;
   if (gate === "team_signoff") return copy.teamSignoff;
   return copy.none;
+}
+
+function piiLabel(
+  value: Routine["harness"]["contentHarness"]["piiProtection"],
+  uiLocale: UiLocale,
+): string {
+  const copy = t(uiLocale);
+  if (value === "strict_redact") return copy.strictRedact;
+  if (value === "vault_only_no_external") return copy.vaultOnlyNoExternal;
+  return copy.standard;
 }

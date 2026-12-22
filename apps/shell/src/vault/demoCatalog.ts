@@ -43,6 +43,9 @@ import weeklyCashBrief from "@examples/demo-vault/_OS/routines/weekly-cash-brief
 import salesWebhookSync from "@examples/demo-vault/_OS/routines/sales-webhook-sync.json";
 import slackPulseDigest from "@examples/demo-vault/_OS/routines/slack-pulse-digest.json";
 import monthEndClose from "@examples/demo-vault/_OS/routines/month-end-close.json";
+import creatorEditorialDraft from "@examples/demo-vault/_OS/routines/creator-editorial-draft.json";
+import investorMemoDraft from "@examples/demo-vault/_OS/routines/investor-memo-draft.json";
+import pipelineDigest from "@examples/demo-vault/_OS/routines/pipeline-digest.json";
 import weekendPlanReview from "@examples/demo-personal-vault/_OS/routines/weekend-plan-review.json";
 import householdCashCheck from "@examples/demo-personal-vault/_OS/routines/household-cash-check.json";
 import pcgMonthBrief from "@examples/demo-france-vault/_OS/routines/pcg-month-brief.json";
@@ -102,7 +105,15 @@ export const VAULT_SEEDS: VaultSeed[] = [
       b2bPipeline,
     ] as Artifact[]),
     changeCard: clone(businessChangeCard as ChangeCard),
-    routines: clone([weeklyCashBrief, salesWebhookSync, slackPulseDigest, monthEndClose] as Routine[]),
+    routines: clone([
+      weeklyCashBrief,
+      salesWebhookSync,
+      slackPulseDigest,
+      monthEndClose,
+      creatorEditorialDraft,
+      investorMemoDraft,
+      pipelineDigest,
+    ] as Routine[]),
     inbox: [
       {
         id: "inbox-receipts",

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "0",
+  "id": "investor-memo-draft",
+  "title": "Investor memo draft",
+  "mode": "textual",
+  "vaultScope": "intra-vault",
+  "summary": "Synthetic Investors routine that drafts a memo from this Vault only.",
+  "displayLabels": {
+    "en": "Investor memo draft",
+    "it": "Bozza memo investitori",
+    "fr": "Brouillon de mémo investisseurs",
+    "es": "Borrador de memo de inversores",
+    "pt-BR": "Rascunho de memo de investidores",
+    "de": "Investorenmemo-Entwurf"
+  },
+  "outputArtifactId": "investor-memos",
+  "harness": {
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "owner_change_card",
+      "auditTrail": "hash_chained"
+    },
+    "contentHarness": {
+      "piiProtection": "strict_redact",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "founder-analytical-en",
+      "factGrounding": "vault_citations_required"
+    }
+  },
+  "trigger": {
+    "type": "manual",
+    "manual": {
+      "label": "Draft investor memo"
+    }
+  },
+  "textual": {
+    "instructions": "Read Investor Memos, Disclosure Ledger, and Round Info Pack in this Vault. Draft a founder-analytical memo with Vault citations.",
+    "expectedOutputs": [
+      "Investor memo draft"
+    ],
+    "guardrails": [
+      "No fabricated metrics",
+      "Owner Change Card before any external send"
+    ]
+  },
+  "lastRun": {
+    "status": "success",
+    "at": "2026-12-18T11:00:00Z"
+  }
+}

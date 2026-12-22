@@ -37,7 +37,11 @@ Every `flow` step declares `lane`:
 
 ## AI Execution Harness
 
-Every Routine carries a deterministic `harness` policy so Grok, Claude, and ChatGPT execute under the same auditable contract:
+Every Routine carries a deterministic `harness` with two required blocks. Core and `specs/v0/` lock the hard invariants. Vertical Blueprints and Jurisdiction Packs publish domain-specific default profiles that installed routines copy into `/_OS/routines/`.
+
+### Process Harness
+
+Execution and operational safety:
 
 | Field | Rule |
 | --- | --- |
@@ -46,6 +50,17 @@ Every Routine carries a deterministic `harness` policy so Grok, Claude, and Chat
 | `approvalGate` | `"owner_change_card"`, `"team_signoff"`, or `"none"`. Required before side effects such as external sends or `/_OS/` mutations |
 | `dryRunPreview` | Boolean. When true, the Shell shows a dry-run preview before execution |
 | `auditTrail` | `"hash_chained"` or `"standard"` |
+
+### Content Harness
+
+Output, privacy, and generative content safety:
+
+| Field | Rule |
+| --- | --- |
+| `piiProtection` | `"strict_redact"`, `"vault_only_no_external"`, or `"standard"` |
+| `zeroDataLeakPolicy` | Always `true`. Vault data never leaves authorized channels |
+| `brandVoiceProfile` | Voice id such as `"founder-analytical-en"`, `"formal-statutory-it"`, `"creator-warm-en"`, or `"none"` |
+| `factGrounding` | `"vault_citations_required"` or `"best_effort"` |
 
 ## Trigger types
 
@@ -71,12 +86,13 @@ Sample routines:
 - Business: `examples/demo-vault/_OS/routines/`
 - French Business: `examples/demo-france-vault/_OS/routines/`
 - Personal: `examples/demo-personal-vault/_OS/routines/`
+- Blueprint defaults and starter routines: `blueprints/*/blueprint.json`, `blueprints/*/routines/`, `blueprints/jurisdictions/fr-sas-pcg/pack.json`
 
 ## Shell
 
 The UI Shell shows a Vault-scoped **Routines** section below Pulse and above Verticals. Each row shows mode (`Textual` / `Flow`), trigger (`Cron` / `Webhook` / `Slack` / `Manual`), last-run status, and a 1-click manual trigger preview.
 
-Selecting a routine opens its definition in Preview, including an **Execution Harness** badge and policy summary:
+Selecting a routine opens its definition in Preview, including **Process Harness** and **Content Harness** sub-blocks:
 
 - `textual` routines show instructions, expected outputs, and guardrails
 - `flow` routines show Obsidian Dark swimlanes (`Inputs`, `Internal Tasks`, optional `Team`, `Outputs`) with step cards, type badges, assignee badges, and directional flow indicators

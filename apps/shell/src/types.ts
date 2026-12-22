@@ -148,12 +148,27 @@ export type RoutineStepStatus = "idle" | "waiting" | "running" | "success" | "fa
 export type RoutineApprovalGate = "owner_change_card" | "team_signoff" | "none";
 export type RoutineAuditTrail = "hash_chained" | "standard";
 
-export interface RoutineHarness {
+export type RoutinePiiProtection = "strict_redact" | "vault_only_no_external" | "standard";
+export type RoutineFactGrounding = "vault_citations_required" | "best_effort";
+
+export interface RoutineProcessHarness {
   singleVaultLock: true;
   schemaValidation: "strict";
   approvalGate: RoutineApprovalGate;
   dryRunPreview: boolean;
   auditTrail: RoutineAuditTrail;
+}
+
+export interface RoutineContentHarness {
+  piiProtection: RoutinePiiProtection;
+  zeroDataLeakPolicy: true;
+  brandVoiceProfile: string;
+  factGrounding: RoutineFactGrounding;
+}
+
+export interface RoutineHarness {
+  processHarness: RoutineProcessHarness;
+  contentHarness: RoutineContentHarness;
 }
 
 export type RoutineTaskKind =

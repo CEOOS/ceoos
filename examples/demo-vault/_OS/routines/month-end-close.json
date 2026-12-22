@@ -181,10 +181,18 @@
   },
   "outputArtifactId": "vat-audit",
   "harness": {
-    "singleVaultLock": true,
-    "schemaValidation": "strict",
-    "approvalGate": "owner_change_card",
-    "dryRunPreview": true,
-    "auditTrail": "hash_chained"
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "owner_change_card",
+      "auditTrail": "hash_chained"
+    },
+    "contentHarness": {
+      "piiProtection": "vault_only_no_external",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "formal-statutory-it",
+      "factGrounding": "vault_citations_required"
+    }
   }
 }

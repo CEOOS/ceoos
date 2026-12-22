@@ -42,10 +42,18 @@
   },
   "outputArtifactId": "reading-notes",
   "harness": {
-    "singleVaultLock": true,
-    "schemaValidation": "strict",
-    "approvalGate": "none",
-    "dryRunPreview": true,
-    "auditTrail": "standard"
+    "processHarness": {
+      "singleVaultLock": true,
+      "schemaValidation": "strict",
+      "dryRunPreview": true,
+      "approvalGate": "none",
+      "auditTrail": "standard"
+    },
+    "contentHarness": {
+      "piiProtection": "vault_only_no_external",
+      "zeroDataLeakPolicy": true,
+      "brandVoiceProfile": "none",
+      "factGrounding": "best_effort"
+    }
   }
 }

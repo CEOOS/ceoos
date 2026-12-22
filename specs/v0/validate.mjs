@@ -79,7 +79,7 @@ function classify(file) {
   ) {
     return { kind: "artifact", rel };
   }
-  if (rel.includes("/_OS/routines/")) {
+  if (rel.includes("/_OS/routines/") || (rel.startsWith("blueprints/") && rel.includes("/routines/"))) {
     return { kind: "routine", rel };
   }
   return { kind: "unknown", rel };
