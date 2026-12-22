@@ -135,7 +135,7 @@ npm --prefix apps/shell run build
 | [docs/UI_SHELL.md](./docs/UI_SHELL.md) | Desktop / mobile interaction spec and theme token contract |
 | [docs/LOCALIZATION_AND_TAXONOMIES.md](./docs/LOCALIZATION_AND_TAXONOMIES.md) | Decoupled UI language vs Vault jurisdiction and statutory taxonomies |
 | [specs/v0/](./specs/v0/) | Declarative JSON Schemas |
-| [blueprints/](./blueprints/) | Community Vertical Blueprints, including Business `investors` |
+| [blueprints/](./blueprints/) | Community Vertical Blueprints, including Business `investors`, `marketing`, and `sales` |
 | [themes/](./themes/) | Community Themes |
 | [CONTRIBUTING.md](./CONTRIBUTING.md) | How to contribute Core OS, blueprints, packs, and themes |
 

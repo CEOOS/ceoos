@@ -24,7 +24,9 @@
   "jurisdictionPackId": "fr-sas-pcg",
   "verticals": [
     { "id": "finance", "name": "Finance", "blueprintId": "fr-sas-pcg" },
-    { "id": "investors", "name": "Investors", "blueprintId": "investors" }
+    { "id": "investors", "name": "Investors", "blueprintId": "investors" },
+    { "id": "marketing", "name": "Marketing", "blueprintId": "marketing" },
+    { "id": "sales", "name": "Sales", "blueprintId": "sales" }
   ],
   "folders": [
     { "id": "year-end", "name": "Year End" }

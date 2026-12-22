@@ -30,7 +30,9 @@
     { "id": "finance", "name": "Finance", "blueprintId": "italian-srl-finance" },
     { "id": "tax", "name": "Tax", "blueprintId": "italian-srl-finance" },
     { "id": "legal", "name": "Legal", "blueprintId": "italian-srl-finance" },
-    { "id": "investors", "name": "Investors", "blueprintId": "investors" }
+    { "id": "investors", "name": "Investors", "blueprintId": "investors" },
+    { "id": "marketing", "name": "Marketing", "blueprintId": "marketing" },
+    { "id": "sales", "name": "Sales", "blueprintId": "sales" }
   ],
   "folders": [
     { "id": "q4-closing", "name": "Q4 Closing" }

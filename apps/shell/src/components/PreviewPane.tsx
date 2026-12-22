@@ -247,6 +247,124 @@ export function PreviewPane({
         </section>
       )}
 
+      {artifact.kind === "social-editorial" && (
+        <section className="card">
+          <ul className="checks">
+            {((payload.channels as { id: string; name: string; reach: string; engagement: string }[]) ?? []).map((channel) => (
+              <li key={channel.id}>
+                <span>{channel.name}</span>
+                <em className="ok">
+                  {channel.reach} · {channel.engagement}
+                </em>
+              </li>
+            ))}
+          </ul>
+          {((payload.calendar as { date: string; title: string; channel: string }[]) ?? []).map((item) => (
+            <article key={`${item.date}-${item.title}`} className="doc">
+              <strong>{item.title}</strong>
+              <p className="muted">
+                {item.date} · {item.channel}
+              </p>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {artifact.kind === "creator-monetization" && (
+        <section className="card">
+          <ul className="checks">
+            {((payload.streams as { id: string; label: string; value: string }[]) ?? []).map((item) => (
+              <li key={item.id}>
+                <span>{item.label}</span>
+                <em className="ok">{item.value}</em>
+              </li>
+            ))}
+          </ul>
+          <p className="muted">Intra-Vault bridge: Finance cash artifacts stay inside this Vault.</p>
+        </section>
+      )}
+
+      {artifact.kind === "adv-campaigns" && (
+        <section className="card">
+          {((payload.campaigns as { id: string; network: string; budget: string; spend: string; cac: string; roas: string }[]) ?? []).map(
+            (campaign) => (
+              <article key={campaign.id} className="doc">
+                <strong>{campaign.network}</strong>
+                <p className="muted">
+                  Budget {campaign.budget} · Spend {campaign.spend}
+                </p>
+                <p className="muted">
+                  CAC {campaign.cac} · ROAS {campaign.roas}
+                </p>
+              </article>
+            ),
+          )}
+        </section>
+      )}
+
+      {artifact.kind === "media-kit" && (
+        <section className="card">
+          <ul className="checks">
+            {((payload.rateCard as { id: string; label: string; rate: string }[]) ?? []).map((item) => (
+              <li key={item.id}>
+                <span>{item.label}</span>
+                <em className="ok">{item.rate}</em>
+              </li>
+            ))}
+          </ul>
+          {((payload.deliverables as { id: string; sponsor: string; status: string }[]) ?? []).map((item) => (
+            <article key={item.id} className="doc">
+              <strong>{item.sponsor}</strong>
+              <p className="muted">{item.status}</p>
+            </article>
+          ))}
+        </section>
+      )}
+
+      {artifact.kind === "online-sales" && (
+        <section className="card">
+          <ul className="checks">
+            {((payload.kpis as { id: string; label: string; value: string }[]) ?? []).map((item) => (
+              <li key={item.id}>
+                <span>{item.label}</span>
+                <em className="ok">{item.value}</em>
+              </li>
+            ))}
+          </ul>
+          {((payload.channels as { id: string; name: string; orders: number; revenue: string }[]) ?? []).map((channel) => (
+            <article key={channel.id} className="doc">
+              <strong>{channel.name}</strong>
+              <p className="muted">
+                {channel.orders} orders · {channel.revenue}
+              </p>
+            </article>
+          ))}
+          <p className="muted">Intra-Vault bridge: Finance P&L stays inside this Vault.</p>
+        </section>
+      )}
+
+      {artifact.kind === "b2b-pipeline" && (
+        <section className="card">
+          <p className="eyebrow">{String(payload.forecast ?? "")}</p>
+          {((payload.deals as { id: string; account: string; stage: string; amount: string; weight: string }[]) ?? []).map((deal) => (
+            <article key={deal.id} className="doc">
+              <strong>{deal.account}</strong>
+              <p className="muted">
+                {deal.stage} · {deal.amount} · {deal.weight}
+              </p>
+            </article>
+          ))}
+          {((payload.renewals as { id: string; account: string; date: string; status: string }[]) ?? []).map((renewal) => (
+            <article key={renewal.id} className="doc">
+              <strong>{renewal.account}</strong>
+              <p className="muted">
+                Renewal {renewal.date} · {renewal.status}
+              </p>
+            </article>
+          ))}
+        </section>
+      )}
+
       {(artifact.kind === "document" || artifact.kind === "note") && (
         <section className="card doc">
           <p>{String(payload.excerpt ?? payload.note ?? "Synthetic document preview.")}</p>

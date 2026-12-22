@@ -16,6 +16,12 @@ import disclosureLedger from "@examples/demo-vault/_OS/artifacts/disclosure-ledg
 import roundInfoPack from "@examples/demo-vault/_OS/artifacts/round-info-pack.json";
 import investorMemos from "@examples/demo-vault/_OS/artifacts/investor-memos.json";
 import inboundRequests from "@examples/demo-vault/_OS/artifacts/inbound-requests.json";
+import socialEditorial from "@examples/demo-vault/_OS/artifacts/social-editorial.json";
+import creatorMonetization from "@examples/demo-vault/_OS/artifacts/creator-monetization.json";
+import advCampaigns from "@examples/demo-vault/_OS/artifacts/adv-campaigns.json";
+import mediaKit from "@examples/demo-vault/_OS/artifacts/media-kit.json";
+import onlineSales from "@examples/demo-vault/_OS/artifacts/online-sales.json";
+import b2bPipeline from "@examples/demo-vault/_OS/artifacts/b2b-pipeline.json";
 import personalManifest from "@examples/demo-personal-vault/_OS/manifest.json";
 import householdCash from "@examples/demo-personal-vault/_OS/artifacts/household-cash.json";
 import readingNotes from "@examples/demo-personal-vault/_OS/artifacts/reading-notes.json";
@@ -27,6 +33,12 @@ import franceDisclosure from "@examples/demo-france-vault/_OS/artifacts/disclosu
 import franceRound from "@examples/demo-france-vault/_OS/artifacts/round-info-pack.json";
 import franceMemos from "@examples/demo-france-vault/_OS/artifacts/investor-memos.json";
 import franceInbound from "@examples/demo-france-vault/_OS/artifacts/inbound-requests.json";
+import franceSocial from "@examples/demo-france-vault/_OS/artifacts/social-editorial.json";
+import franceCreator from "@examples/demo-france-vault/_OS/artifacts/creator-monetization.json";
+import franceAds from "@examples/demo-france-vault/_OS/artifacts/adv-campaigns.json";
+import franceMedia from "@examples/demo-france-vault/_OS/artifacts/media-kit.json";
+import franceSales from "@examples/demo-france-vault/_OS/artifacts/online-sales.json";
+import francePipeline from "@examples/demo-france-vault/_OS/artifacts/b2b-pipeline.json";
 import type {
   Artifact,
   ChangeCard,
@@ -73,6 +85,12 @@ export const VAULT_SEEDS: VaultSeed[] = [
       roundInfoPack,
       investorMemos,
       inboundRequests,
+      socialEditorial,
+      creatorMonetization,
+      advCampaigns,
+      mediaKit,
+      onlineSales,
+      b2bPipeline,
     ] as Artifact[]),
     changeCard: clone(businessChangeCard as ChangeCard),
     inbox: [
@@ -288,6 +306,12 @@ export const VAULT_SEEDS: VaultSeed[] = [
       franceRound,
       franceMemos,
       franceInbound,
+      franceSocial,
+      franceCreator,
+      franceAds,
+      franceMedia,
+      franceSales,
+      francePipeline,
     ] as Artifact[]),
     changeCard: null,
     inbox: [

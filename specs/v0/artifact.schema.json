@@ -22,7 +22,13 @@
         "disclosure-ledger",
         "round-pack",
         "investor-memo",
-        "inbound-requests"
+        "inbound-requests",
+        "social-editorial",
+        "creator-monetization",
+        "adv-campaigns",
+        "media-kit",
+        "online-sales",
+        "b2b-pipeline"
       ]
     },
     "status": { "enum": ["live", "draft", "archived"] },

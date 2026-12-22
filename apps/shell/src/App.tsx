@@ -172,16 +172,29 @@ export default function App() {
             <span>
               {group.kind === "unassigned"
                 ? copy.unassigned
-                : group.id === "investors"
-                  ? localizedLabel(uiLocale, group.name, {
-                      en: "Investors",
-                      it: "Investitori",
-                      fr: "Investisseurs",
-                      es: "Inversores",
-                      "pt-BR": "Investidores",
-                      de: "Investoren",
-                    })
-                  : group.name}
+                : localizedLabel(
+                    uiLocale,
+                    group.name,
+                    group.id === "investors"
+                      ? {
+                          en: "Investors",
+                          it: "Investitori",
+                          fr: "Investisseurs",
+                          es: "Inversores",
+                          "pt-BR": "Investidores",
+                          de: "Investoren",
+                        }
+                      : group.id === "sales"
+                        ? {
+                            en: "Sales",
+                            it: "Vendite",
+                            fr: "Ventes",
+                            es: "Ventas",
+                            "pt-BR": "Vendas",
+                            de: "Vertrieb",
+                          }
+                        : undefined,
+                  )}
             </span>
             <em>{group.kind}</em>
           </button>

@@ -10,6 +10,8 @@ A Blueprint never contains live Vault data. Installing a Blueprint copies declar
 | --- | --- | --- |
 | [`italian-srl-finance/`](./italian-srl-finance/) | Business | Synthetic Italian S.r.l. finance, tax, and legal starter |
 | [`business/investors/`](./business/investors/) | Business | Investor disclosure, round pack, memos, and inbound requests |
+| [`business/marketing/`](./business/marketing/) | Business | Marketing and creator growth: social, monetization, ads, media kit |
+| [`business/sales/`](./business/sales/) | Business | Online sales monitoring and B2B / enterprise pipeline |
 | [`jurisdictions/`](./jurisdictions/) | Business | Jurisdiction registry and sample French SAS / PCG pack |
 
 ## Layout

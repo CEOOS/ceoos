@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0",
+  "id": "social-editorial",
+  "title": "Social & Editorial",
+  "kind": "social-editorial",
+  "status": "live",
+  "verticalId": "marketing",
+  "folderId": null,
+  "summary": "Synthetic content calendar and organic reach across social channels and newsletter.",
+  "displayLabels": {
+    "en": "Social & Editorial",
+    "it": "Social ed editoriale",
+    "fr": "Social et éditorial",
+    "es": "Social y editorial",
+    "pt-BR": "Social e editorial",
+    "de": "Social und Editorial"
+  },
+  "payload": {
+    "channels": [
+      { "id": "linkedin", "name": "LinkedIn", "reach": "12.4k", "engagement": "4.1%" },
+      { "id": "x", "name": "X", "reach": "8.1k", "engagement": "2.6%" },
+      { "id": "youtube", "name": "YouTube", "reach": "21.0k", "engagement": "5.4%" },
+      { "id": "instagram", "name": "Instagram", "reach": "15.7k", "engagement": "3.8%" },
+      { "id": "newsletter", "name": "Newsletter / Substack", "reach": "3.2k", "engagement": "41% open" }
+    ],
+    "calendar": [
+      { "date": "2026-12-23", "title": "Demo founder note", "channel": "LinkedIn" },
+      { "date": "2026-12-24", "title": "Demo studio stream recap", "channel": "YouTube" },
+      { "date": "2026-12-26", "title": "Demo weekly letter", "channel": "Newsletter" }
+    ]
+  }
+}

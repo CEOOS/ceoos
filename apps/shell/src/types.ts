@@ -15,7 +15,13 @@ export type ArtifactKind =
   | "disclosure-ledger"
   | "round-pack"
   | "investor-memo"
-  | "inbound-requests";
+  | "inbound-requests"
+  | "social-editorial"
+  | "creator-monetization"
+  | "adv-campaigns"
+  | "media-kit"
+  | "online-sales"
+  | "b2b-pipeline";
 
 export interface Manifest {
   schemaVersion: "0";

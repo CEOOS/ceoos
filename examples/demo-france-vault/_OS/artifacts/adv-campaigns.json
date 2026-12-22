@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "0",
+  "id": "adv-campaigns",
+  "title": "Adv Campaigns",
+  "kind": "adv-campaigns",
+  "status": "live",
+  "verticalId": "marketing",
+  "folderId": null,
+  "summary": "Synthetic paid campaigns with budget, spend, CAC, and ROAS.",
+  "displayLabels": {
+    "en": "Adv Campaigns",
+    "it": "Campagne advertising",
+    "fr": "Campagnes pub",
+    "es": "Campañas de anuncios",
+    "pt-BR": "Campanhas de anúncios",
+    "de": "Werbekampagnen"
+  },
+  "payload": {
+    "campaigns": [
+      { "id": "meta", "network": "Meta", "budget": "€1,200", "spend": "€860", "cac": "€18", "roas": "2.4x" },
+      { "id": "google", "network": "Google", "budget": "€900", "spend": "€640", "cac": "€22", "roas": "2.1x" },
+      { "id": "linkedin", "network": "LinkedIn", "budget": "€700", "spend": "€410", "cac": "€47", "roas": "1.6x" },
+      { "id": "x", "network": "X", "budget": "€300", "spend": "€190", "cac": "€29", "roas": "1.3x" }
+    ]
+  }
+}
