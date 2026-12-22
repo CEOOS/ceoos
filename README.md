@@ -1,2 +1,2 @@
 # ceoos
-The official CeoOS public repository.
+The official ceoos.org public repository.
