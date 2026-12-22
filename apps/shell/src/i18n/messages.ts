@@ -31,6 +31,23 @@ type Messages = {
   assign: string;
   liveVault: string;
   airGapped: string;
+  pulse: string;
+  keyFacts: string;
+  events: string;
+  fullInbox: string;
+  discussInChat: string;
+  status: string;
+  priority: string;
+  all: string;
+  unread: string;
+  pending: string;
+  done: string;
+  due: string;
+  scheduled: string;
+  high: string;
+  medium: string;
+  low: string;
+  inboxDetails: string;
 };
 
 const MESSAGES: Record<UiLocale, Messages> = {
@@ -51,6 +68,23 @@ const MESSAGES: Record<UiLocale, Messages> = {
     assign: "Assign to Vertical / Folder",
     liveVault: "Live · Vault",
     airGapped: "Air-Gapped",
+    pulse: "Pulse",
+    keyFacts: "Key Facts",
+    events: "Recent & Upcoming Events",
+    fullInbox: "Full Inbox",
+    discussInChat: "Discuss in Chat",
+    status: "Status",
+    priority: "Priority",
+    all: "All",
+    unread: "Unread",
+    pending: "Pending",
+    done: "Done",
+    due: "Due",
+    scheduled: "Scheduled",
+    high: "High",
+    medium: "Medium",
+    low: "Low",
+    inboxDetails: "Inbox details",
   },
   it: {
     theme: "Tema",
@@ -69,6 +103,23 @@ const MESSAGES: Record<UiLocale, Messages> = {
     assign: "Assegna a verticale / cartella",
     liveVault: "Live · Vault",
     airGapped: "Air-Gapped",
+    pulse: "Pulse",
+    keyFacts: "Fatti chiave",
+    events: "Eventi recenti e in arrivo",
+    fullInbox: "Posta completa",
+    discussInChat: "Discuti in Chat",
+    status: "Stato",
+    priority: "Priorità",
+    all: "Tutti",
+    unread: "Non letti",
+    pending: "In sospeso",
+    done: "Fatto",
+    due: "In scadenza",
+    scheduled: "Programmato",
+    high: "Alta",
+    medium: "Media",
+    low: "Bassa",
+    inboxDetails: "Dettagli posta",
   },
   fr: {
     theme: "Thème",
@@ -87,6 +138,23 @@ const MESSAGES: Record<UiLocale, Messages> = {
     assign: "Assigner à une verticale / un dossier",
     liveVault: "Live · Vault",
     airGapped: "Air-Gapped",
+    pulse: "Pulse",
+    keyFacts: "Faits clés",
+    events: "Événements récents et à venir",
+    fullInbox: "Boîte complète",
+    discussInChat: "Discuter dans le Chat",
+    status: "Statut",
+    priority: "Priorité",
+    all: "Tous",
+    unread: "Non lus",
+    pending: "En attente",
+    done: "Terminé",
+    due: "À échéance",
+    scheduled: "Planifié",
+    high: "Haute",
+    medium: "Moyenne",
+    low: "Basse",
+    inboxDetails: "Détails de la boîte",
   },
   es: {
     theme: "Tema",
@@ -105,6 +173,23 @@ const MESSAGES: Record<UiLocale, Messages> = {
     assign: "Asignar a vertical / carpeta",
     liveVault: "Live · Vault",
     airGapped: "Air-Gapped",
+    pulse: "Pulse",
+    keyFacts: "Hechos clave",
+    events: "Eventos recientes y próximos",
+    fullInbox: "Bandeja completa",
+    discussInChat: "Hablar en el Chat",
+    status: "Estado",
+    priority: "Prioridad",
+    all: "Todos",
+    unread: "No leídos",
+    pending: "Pendiente",
+    done: "Hecho",
+    due: "Vence",
+    scheduled: "Programado",
+    high: "Alta",
+    medium: "Media",
+    low: "Baja",
+    inboxDetails: "Detalles de bandeja",
   },
   "pt-BR": {
     theme: "Tema",
@@ -123,6 +208,23 @@ const MESSAGES: Record<UiLocale, Messages> = {
     assign: "Atribuir a vertical / pasta",
     liveVault: "Live · Vault",
     airGapped: "Air-Gapped",
+    pulse: "Pulse",
+    keyFacts: "Fatos-chave",
+    events: "Eventos recentes e próximos",
+    fullInbox: "Caixa completa",
+    discussInChat: "Discutir no Chat",
+    status: "Status",
+    priority: "Prioridade",
+    all: "Todos",
+    unread: "Não lidos",
+    pending: "Pendente",
+    done: "Concluído",
+    due: "Vence",
+    scheduled: "Agendado",
+    high: "Alta",
+    medium: "Média",
+    low: "Baixa",
+    inboxDetails: "Detalhes da caixa",
   },
   de: {
     theme: "Thema",
@@ -141,6 +243,23 @@ const MESSAGES: Record<UiLocale, Messages> = {
     assign: "Vertical / Ordner zuweisen",
     liveVault: "Live · Vault",
     airGapped: "Air-Gapped",
+    pulse: "Pulse",
+    keyFacts: "Kernfakten",
+    events: "Aktuelle und kommende Ereignisse",
+    fullInbox: "Gesamter Eingang",
+    discussInChat: "Im Chat besprechen",
+    status: "Status",
+    priority: "Priorität",
+    all: "Alle",
+    unread: "Ungelesen",
+    pending: "Offen",
+    done: "Erledigt",
+    due: "Fällig",
+    scheduled: "Geplant",
+    high: "Hoch",
+    medium: "Mittel",
+    low: "Niedrig",
+    inboxDetails: "Eingangsdetails",
   },
 };
 

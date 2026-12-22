@@ -8,6 +8,7 @@ import type {
   ChatMessage,
   InboxItem,
   Manifest,
+  PulseSnapshot,
   TreeGroup,
 } from "../types";
 
@@ -21,6 +22,7 @@ export interface VaultAdapter {
     assignment: { verticalId?: string | null; folderId?: string | null },
   ): Promise<void>;
   listInbox(): Promise<InboxItem[]>;
+  getPulse(): Promise<PulseSnapshot>;
   listChat(): Promise<ChatMessage[]>;
   sendChat(text: string): Promise<ChatMessage[]>;
   getActiveChangeCard(): Promise<ChangeCard | null>;

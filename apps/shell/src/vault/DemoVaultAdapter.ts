@@ -8,6 +8,7 @@ import type {
   ChatMessage,
   InboxItem,
   Manifest,
+  PulseSnapshot,
   TreeGroup,
 } from "../types";
 import type { VaultAdapter } from "./VaultAdapter";
@@ -86,6 +87,10 @@ export class DemoVaultAdapter implements VaultAdapter {
 
   async listInbox(): Promise<InboxItem[]> {
     return structuredClone(this.seed().inbox);
+  }
+
+  async getPulse(): Promise<PulseSnapshot> {
+    return structuredClone(this.seed().pulse);
   }
 
   async listChat(): Promise<ChatMessage[]> {

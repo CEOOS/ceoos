@@ -18,6 +18,7 @@ Minimum width: about 960px. Three columns:
 
 - Brand: `ceoos` / `ceoos.org`
 - Isolated **Vault Switcher** pill with lock indicator (`Air-Gapped`)
+- **Pulse** entry below the Vault Switcher, scoped to the active Vault, with an unread/pending Inbox count
 - 2-level expandable tree:
   - level 1: Verticals (Finance, Tax, Legal, …) and custom Folders (Q4 Closing, …)
   - level 2: Artifacts assigned to that Vertical or Folder

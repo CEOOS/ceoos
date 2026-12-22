@@ -2,7 +2,7 @@
  * Copyright (c) 2026 TYNK SRL
  * SPDX-License-Identifier: Elastic-2.0
  */
-import type { Artifact, ChangeCard, Manifest, Role } from "../types";
+import type { Artifact, ChangeCard, InboxItem, Manifest, Role } from "../types";
 import { canAssign, canMutateOs } from "../rbac/roles";
 import { localizedLabel, t, type UiLocale } from "../i18n/messages";
 
@@ -11,6 +11,7 @@ interface PreviewPaneProps {
   manifest: Manifest;
   role: Role;
   uiLocale: UiLocale;
+  inboxItem?: InboxItem | null;
   changeCard: ChangeCard | null;
   onAssign: (assignment: { verticalId?: string | null; folderId?: string | null }) => void;
   onApply: () => void;
@@ -72,6 +73,7 @@ export function PreviewPane({
   manifest,
   role,
   uiLocale,
+  inboxItem,
   changeCard,
   onAssign,
   onApply,
@@ -103,6 +105,18 @@ export function PreviewPane({
         </div>
         <span className="live-badge">{copy.liveVault}</span>
       </header>
+
+      {inboxItem && (
+        <section className="card inbox-detail">
+          <p className="eyebrow">{copy.inboxDetails}</p>
+          <strong>{localizedLabel(uiLocale, inboxItem.title, inboxItem.displayLabels)}</strong>
+          <p className="muted">{inboxItem.detail}</p>
+          <span className="inbox-meta">
+            <em className={`status-tag ${inboxItem.status}`}>{copy[inboxItem.status]}</em>
+            <em className={`status-tag ${inboxItem.priority}`}>{copy[inboxItem.priority]}</em>
+          </span>
+        </section>
+      )}
 
       <p className="muted">{artifact.summary}</p>
 

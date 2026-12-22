@@ -116,7 +116,7 @@ The prototype ships three isolated synthetic Vaults:
 | Demo France Vault | Demo Atelier SAS | Business · `FR · PCG` |
 | Demo Personal Vault | Demo Personal Vault | Personal |
 
-Switching Vaults reloads the tree, chat, inbox, and preview from that Vault only. Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
+Switching Vaults reloads the tree, Pulse, chat, inbox, and preview from that Vault only. Pulse shows Key Facts, Recent & Upcoming Events, and the Full Inbox for the active Vault. Use the role switcher to test `Owner` / `Admin` / `User` / `Viewer`. Only **Owner** can apply or roll back the Change Card demo.
 
 Production build and checks:
 

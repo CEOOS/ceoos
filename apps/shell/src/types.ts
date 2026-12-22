@@ -56,11 +56,39 @@ export interface ChangeCard {
   rollback: { uiVersion: string; snapshotPath: string };
 }
 
+export type InboxStatus = "unread" | "pending" | "done";
+export type InboxPriority = "high" | "medium" | "low";
+
 export interface InboxItem {
   id: string;
   title: string;
   detail: string;
   artifactId?: string;
+  status: InboxStatus;
+  priority: InboxPriority;
+  displayLabels?: Record<string, string>;
+}
+
+export interface PulseFact {
+  id: string;
+  label: string;
+  value: string;
+  displayLabels?: Record<string, string>;
+  displayValues?: Record<string, string>;
+}
+
+export interface PulseEvent {
+  id: string;
+  title: string;
+  at: string;
+  kind: "recent" | "upcoming";
+  status: "done" | "due" | "scheduled";
+  displayLabels?: Record<string, string>;
+}
+
+export interface PulseSnapshot {
+  facts: PulseFact[];
+  events: PulseEvent[];
 }
 
 export interface ChatMessage {

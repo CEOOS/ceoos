@@ -152,6 +152,137 @@ a {
   min-height: 0;
 }
 
+.pulse-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--ceoos-border);
+  border-radius: var(--ceoos-radius);
+  background: var(--ceoos-surface-2);
+  font-weight: 600;
+}
+
+.pulse-nav.active {
+  background: var(--ceoos-accent-soft);
+  color: var(--ceoos-accent);
+}
+
+.pulse-nav em {
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--ceoos-accent);
+  color: #04110c;
+  font-style: normal;
+  font-size: 12px;
+  text-align: center;
+}
+
+.pulse {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.fact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fact-card strong,
+.event-card strong {
+  display: block;
+  margin-top: 6px;
+}
+
+.event-feed,
+.pulse-inbox {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-card,
+.pulse-inbox li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.event-card span,
+.pulse-inbox span {
+  display: block;
+  margin-top: 4px;
+}
+
+.pulse-inbox-head,
+.pulse-filters,
+.inbox-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pulse-filters select {
+  background: var(--ceoos-surface-2);
+  border: 1px solid var(--ceoos-border);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.pulse-inbox li {
+  margin-bottom: 10px;
+}
+
+.pulse-inbox button.active {
+  background: var(--ceoos-accent-soft);
+}
+
+.discuss {
+  width: auto;
+  flex-shrink: 0;
+  padding: 10px 12px;
+}
+
+.status-tag {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 11px;
+  background: var(--ceoos-surface);
+  color: var(--ceoos-text-muted);
+}
+
+.status-tag.due,
+.status-tag.high,
+.status-tag.unread {
+  color: var(--ceoos-warning);
+}
+
+.status-tag.done,
+.status-tag.scheduled {
+  color: var(--ceoos-accent);
+}
+
+@media (max-width: 960px) {
+  .fact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pulse-inbox li,
+  .event-card,
+  .pulse-inbox-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 .tree-parent,
 .tree-leaf,
 .inbox button,

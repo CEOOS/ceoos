@@ -4,6 +4,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PreviewPane } from "./components/PreviewPane";
+import { PulsePane } from "./components/PulsePane";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { canChat, ROLES } from "./rbac/roles";
 import {
@@ -15,12 +16,21 @@ import {
   type UiLocale,
 } from "./i18n/messages";
 import { applyTheme, THEMES } from "./theme/themes";
-import type { Artifact, ChangeCard, ChatMessage, InboxItem, Manifest, Role, TreeGroup } from "./types";
+import type {
+  Artifact,
+  ChangeCard,
+  ChatMessage,
+  InboxItem,
+  Manifest,
+  PulseSnapshot,
+  Role,
+  TreeGroup,
+} from "./types";
 import { DemoVaultAdapter } from "./vault/DemoVaultAdapter";
 import { listVaultSummaries } from "./vault/demoCatalog";
 import type { VaultAdapter } from "./vault/VaultAdapter";
 
-type CenterTab = "chat" | "inbox";
+type CenterTab = "chat" | "inbox" | "pulse";
 type MobileTab = "vault" | "chat" | "inbox" | "preview";
 
 const VAULTS = listVaultSummaries();
@@ -37,6 +47,8 @@ export default function App() {
   const [artifact, setArtifact] = useState<Artifact | null>(null);
   const [changeCard, setChangeCard] = useState<ChangeCard | null>(null);
   const [inbox, setInbox] = useState<InboxItem[]>([]);
+  const [pulse, setPulse] = useState<PulseSnapshot | null>(null);
+  const [selectedInboxId, setSelectedInboxId] = useState<string | null>(null);
   const [chat, setChat] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [centerTab, setCenterTab] = useState<CenterTab>("chat");
@@ -48,18 +60,20 @@ export default function App() {
 
   const reload = useCallback(
     async (preferredArtifactId?: string) => {
-      const [nextManifest, nextTree, nextInbox, nextChat, nextCard] = await Promise.all([
+      const [nextManifest, nextTree, nextInbox, nextChat, nextCard, nextPulse] = await Promise.all([
         adapter.getManifest(),
         adapter.listTree(),
         adapter.listInbox(),
         adapter.listChat(),
         adapter.getActiveChangeCard(),
+        adapter.getPulse(),
       ]);
       setManifest(nextManifest);
       setTree(nextTree);
       setInbox(nextInbox);
       setChat(nextChat);
       setChangeCard(nextCard);
+      setPulse(nextPulse);
       setExpanded((current) => {
         const next = { ...current };
         for (const group of nextTree) {
@@ -80,6 +94,8 @@ export default function App() {
   useEffect(() => {
     setArtifact(null);
     setDraft("");
+    setSelectedInboxId(null);
+    setCenterTab("chat");
     void reload();
   }, [reload]);
 
@@ -102,6 +118,34 @@ export default function App() {
   const copy = t(uiLocale);
   const entityName = manifest?.entity.displayName ?? "Vault";
   const vaultBadge = jurisdictionBadge(manifest?.jurisdiction, manifest?.accountingStandard);
+  const unreadCount = inbox.filter((item) => item.status === "unread" || item.status === "pending").length;
+  const selectedInbox = inbox.find((item) => item.id === selectedInboxId) ?? null;
+
+  const pulseNav = (
+      <button
+        type="button"
+        className={`pulse-nav ${centerTab === "pulse" ? "active" : ""}`}
+        onClick={() => {
+          setCenterTab((current) => (current === "pulse" ? "chat" : "pulse"));
+          if (isMobile) setMobileTab("vault");
+        }}
+      >
+      <span>{copy.pulse}</span>
+      <em>{unreadCount}</em>
+    </button>
+  );
+
+  async function openInboxItem(item: InboxItem) {
+    setSelectedInboxId(item.id);
+    if (item.artifactId) await selectArtifact(item.artifactId);
+  }
+
+  function discussInboxItem(item: InboxItem) {
+    setDraft(`${copy.discussInChat}: ${localizedLabel(uiLocale, item.title, item.displayLabels)}`);
+    setCenterTab("chat");
+    if (isMobile) setMobileTab("chat");
+    queueMicrotask(() => inputRef.current?.focus());
+  }
 
   async function selectArtifact(id: string) {
     setArtifact(await adapter.getArtifact(id));
@@ -208,6 +252,7 @@ export default function App() {
       }
       role={role}
       uiLocale={uiLocale}
+      inboxItem={selectedInbox}
       changeCard={changeCard}
       onAssign={(assignment) => {
         if (!artifact) return;
@@ -276,7 +321,23 @@ export default function App() {
           </div>
         )}
         <main className="mobile-main">
-          {mobileTab === "vault" && treeView}
+          {mobileTab === "vault" && (
+            <>
+              {pulseNav}
+              {centerTab === "pulse" ? (
+                <PulsePane
+                  pulse={pulse}
+                  inbox={inbox}
+                  uiLocale={uiLocale}
+                  selectedInboxId={selectedInboxId}
+                  onSelectInbox={(item) => void openInboxItem(item)}
+                  onDiscuss={discussInboxItem}
+                />
+              ) : (
+                treeView
+              )}
+            </>
+          )}
           {mobileTab === "chat" && (
             <>
               {chatView}
@@ -345,6 +406,7 @@ export default function App() {
             ))}
           </select>
         </label>
+        {pulseNav}
         {treeView}
       </aside>
 
@@ -355,7 +417,7 @@ export default function App() {
               {manifest?.entity.kind} · {manifest?.vault.id}
               {vaultBadge ? ` · ${vaultBadge}` : ""}
             </p>
-            <h1>{entityName}</h1>
+            <h1>{centerTab === "pulse" ? copy.pulse : entityName}</h1>
           </div>
           <div className="head-tools">
             <label>
@@ -402,7 +464,22 @@ export default function App() {
             {copy.inbox}
           </button>
         </div>
-        <div className="center-body">{centerTab === "chat" ? chatView : inboxView}</div>
+        <div className="center-body">
+          {centerTab === "pulse" ? (
+            <PulsePane
+              pulse={pulse}
+              inbox={inbox}
+              uiLocale={uiLocale}
+              selectedInboxId={selectedInboxId}
+              onSelectInbox={(item) => void openInboxItem(item)}
+              onDiscuss={discussInboxItem}
+            />
+          ) : centerTab === "chat" ? (
+            chatView
+          ) : (
+            inboxView
+          )}
+        </div>
         {composer}
       </section>
 

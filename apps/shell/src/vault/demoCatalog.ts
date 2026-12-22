@@ -19,7 +19,15 @@ import franceManifest from "@examples/demo-france-vault/_OS/manifest.json";
 import franceSnapshot from "@examples/demo-france-vault/_OS/ui_versions/v1/manifest.json";
 import francePnl from "@examples/demo-france-vault/_OS/artifacts/monthly-pnl.json";
 import franceCash from "@examples/demo-france-vault/_OS/artifacts/cash-flow-bridge.json";
-import type { Artifact, ChangeCard, ChatMessage, InboxItem, Manifest, VaultSummary } from "../types";
+import type {
+  Artifact,
+  ChangeCard,
+  ChatMessage,
+  InboxItem,
+  Manifest,
+  PulseSnapshot,
+  VaultSummary,
+} from "../types";
 
 export interface VaultSeed {
   summary: VaultSummary;
@@ -29,6 +37,7 @@ export interface VaultSeed {
   changeCard: ChangeCard | null;
   inbox: InboxItem[];
   chat: ChatMessage[];
+  pulse: PulseSnapshot;
 }
 
 function clone<T>(value: T): T {
@@ -60,14 +69,82 @@ export const VAULT_SEEDS: VaultSeed[] = [
         title: "Assign Unassigned Receipts Pack",
         detail: "Synthetic receipts are waiting for a Vertical or Folder.",
         artifactId: "unassigned-receipts",
+        status: "unread",
+        priority: "high",
+        displayLabels: {
+          en: "Assign Unassigned Receipts Pack",
+          it: "Assegna il pacchetto ricevute",
+          fr: "Assigner le lot de reçus",
+          es: "Asignar el paquete de recibos",
+          "pt-BR": "Atribuir o pacote de recibos",
+          de: "Belegpaket zuordnen",
+        },
       },
       {
         id: "inbox-vat",
         title: "VAT Audit has a review check",
         detail: "Period cut-off is marked review in the demo checklist.",
         artifactId: "vat-audit",
+        status: "pending",
+        priority: "medium",
+        displayLabels: {
+          en: "VAT Audit has a review check",
+          it: "L'audit IVA ha un controllo da rivedere",
+          fr: "L'audit TVA a un contrôle à revoir",
+          es: "La auditoría de IVA tiene una revisión",
+          "pt-BR": "A auditoria de IVA tem um item para revisar",
+          de: "USt-Prüfung hat einen Review-Punkt",
+        },
       },
     ],
+    pulse: {
+      facts: [
+        {
+          id: "fact-jurisdiction",
+          label: "Jurisdiction",
+          value: "IT · S.r.l. · OIC · EUR",
+          displayLabels: { en: "Jurisdiction", it: "Giurisdizione", fr: "Juridiction", es: "Jurisdicción", "pt-BR": "Jurisdição", de: "Rechtsraum" },
+        },
+        {
+          id: "fact-cash",
+          label: "Closing cash",
+          value: "€134,000",
+          displayLabels: { en: "Closing cash", it: "Cassa di chiusura", fr: "Trésorerie de clôture", es: "Caja de cierre", "pt-BR": "Caixa final", de: "Schlussbestand" },
+        },
+        {
+          id: "fact-steward",
+          label: "Steward",
+          value: "Bound to Acme Italia S.r.l. only",
+          displayLabels: { en: "Steward", it: "Steward", fr: "Steward", es: "Steward", "pt-BR": "Steward", de: "Steward" },
+          displayValues: {
+            en: "Bound to Acme Italia S.r.l. only",
+            it: "Vincolato solo ad Acme Italia S.r.l.",
+            fr: "Lié uniquement à Acme Italia S.r.l.",
+            es: "Vinculado solo a Acme Italia S.r.l.",
+            "pt-BR": "Vinculado apenas à Acme Italia S.r.l.",
+            de: "Nur an Acme Italia S.r.l. gebunden",
+          },
+        },
+      ],
+      events: [
+        {
+          id: "evt-pnl",
+          title: "November P&L snapshot refreshed",
+          at: "2026-12-18T09:00:00Z",
+          kind: "recent",
+          status: "done",
+          displayLabels: { en: "November P&L snapshot refreshed", it: "Snapshot P&L di novembre aggiornato", fr: "Instantané P&L de novembre actualisé", es: "Instantánea de PyG de noviembre actualizada", "pt-BR": "Snapshot da DRE de novembro atualizado", de: "November-GuV aktualisiert" },
+        },
+        {
+          id: "evt-vat",
+          title: "VAT period cut-off review",
+          at: "2026-12-28T09:00:00Z",
+          kind: "upcoming",
+          status: "due",
+          displayLabels: { en: "VAT period cut-off review", it: "Revisione cut-off periodo IVA", fr: "Revue de cut-off TVA", es: "Revisión de corte de IVA", "pt-BR": "Revisão de corte do IVA", de: "USt-Periodenabschluss prüfen" },
+        },
+      ],
+    },
     chat: [
       {
         id: "b1",
@@ -92,8 +169,66 @@ export const VAULT_SEEDS: VaultSeed[] = [
         title: "Household Cash Snapshot updated",
         detail: "Fictional personal figures refreshed inside this Vault only.",
         artifactId: "household-cash",
+        status: "unread",
+        priority: "low",
+        displayLabels: {
+          en: "Household Cash Snapshot updated",
+          it: "Snapshot cassa familiare aggiornato",
+          fr: "Instantané de trésorerie du foyer mis à jour",
+          es: "Instantánea de caja del hogar actualizada",
+          "pt-BR": "Snapshot de caixa doméstico atualizado",
+          de: "Haushaltskassen-Snapshot aktualisiert",
+        },
       },
     ],
+    pulse: {
+      facts: [
+        {
+          id: "fact-kind",
+          label: "Vault kind",
+          value: "Personal · air-gapped",
+          displayLabels: { en: "Vault kind", it: "Tipo di Vault", fr: "Type de Vault", es: "Tipo de Vault", "pt-BR": "Tipo de Vault", de: "Vault-Typ" },
+        },
+        {
+          id: "fact-cash",
+          label: "Household cash",
+          value: "€2,150",
+          displayLabels: { en: "Household cash", it: "Cassa familiare", fr: "Trésorerie du foyer", es: "Caja del hogar", "pt-BR": "Caixa doméstico", de: "Haushaltskasse" },
+        },
+        {
+          id: "fact-steward",
+          label: "Steward",
+          value: "Bound to Demo Personal Vault only",
+          displayLabels: { en: "Steward", it: "Steward", fr: "Steward", es: "Steward", "pt-BR": "Steward", de: "Steward" },
+          displayValues: {
+            en: "Bound to Demo Personal Vault only",
+            it: "Vincolato solo al Demo Personal Vault",
+            fr: "Lié uniquement au Demo Personal Vault",
+            es: "Vinculado solo al Demo Personal Vault",
+            "pt-BR": "Vinculado apenas ao Demo Personal Vault",
+            de: "Nur an Demo Personal Vault gebunden",
+          },
+        },
+      ],
+      events: [
+        {
+          id: "evt-notes",
+          title: "Weekend reading notes updated",
+          at: "2026-12-20T18:00:00Z",
+          kind: "recent",
+          status: "done",
+          displayLabels: { en: "Weekend reading notes updated", it: "Note di lettura del weekend aggiornate", fr: "Notes de lecture du week-end mises à jour", es: "Notas de lectura del fin de semana actualizadas", "pt-BR": "Notas de leitura do fim de semana atualizadas", de: "Wochenend-Lesenotizen aktualisiert" },
+        },
+        {
+          id: "evt-plan",
+          title: "Weekend Plan review",
+          at: "2026-12-26T10:00:00Z",
+          kind: "upcoming",
+          status: "scheduled",
+          displayLabels: { en: "Weekend Plan review", it: "Revisione piano weekend", fr: "Revue du plan week-end", es: "Revisión del plan de fin de semana", "pt-BR": "Revisão do plano de fim de semana", de: "Wochenendplan prüfen" },
+        },
+      ],
+    },
     chat: [
       {
         id: "p1",
@@ -118,8 +253,66 @@ export const VAULT_SEEDS: VaultSeed[] = [
         title: "PCG Monthly P&L ready",
         detail: "Synthetic French SAS statements can be read in any UI language.",
         artifactId: "monthly-pnl",
+        status: "unread",
+        priority: "medium",
+        displayLabels: {
+          en: "PCG Monthly P&L ready",
+          it: "P&L mensile PCG pronto",
+          fr: "Compte de résultat PCG prêt",
+          es: "PyG mensual PCG lista",
+          "pt-BR": "DRE mensal PCG pronta",
+          de: "Monatliche PCG-GuV bereit",
+        },
       },
     ],
+    pulse: {
+      facts: [
+        {
+          id: "fact-jurisdiction",
+          label: "Jurisdiction",
+          value: "FR · SAS · PCG · EUR",
+          displayLabels: { en: "Jurisdiction", it: "Giurisdizione", fr: "Juridiction", es: "Jurisdicción", "pt-BR": "Jurisdição", de: "Rechtsraum" },
+        },
+        {
+          id: "fact-cash",
+          label: "Closing cash",
+          value: "€91,000",
+          displayLabels: { en: "Closing cash", it: "Cassa di chiusura", fr: "Trésorerie de clôture", es: "Caja de cierre", "pt-BR": "Caixa final", de: "Schlussbestand" },
+        },
+        {
+          id: "fact-steward",
+          label: "Steward",
+          value: "Bound to Demo Atelier SAS only",
+          displayLabels: { en: "Steward", it: "Steward", fr: "Steward", es: "Steward", "pt-BR": "Steward", de: "Steward" },
+          displayValues: {
+            en: "Bound to Demo Atelier SAS only",
+            it: "Vincolato solo a Demo Atelier SAS",
+            fr: "Lié uniquement à Demo Atelier SAS",
+            es: "Vinculado solo a Demo Atelier SAS",
+            "pt-BR": "Vinculado apenas à Demo Atelier SAS",
+            de: "Nur an Demo Atelier SAS gebunden",
+          },
+        },
+      ],
+      events: [
+        {
+          id: "evt-pcg",
+          title: "PCG monthly statements published",
+          at: "2026-12-19T08:30:00Z",
+          kind: "recent",
+          status: "done",
+          displayLabels: { en: "PCG monthly statements published", it: "Prospetti mensili PCG pubblicati", fr: "États mensuels PCG publiés", es: "Estados mensuales PCG publicados", "pt-BR": "Demonstrações mensais PCG publicadas", de: "Monatliche PCG-Abschlüsse veröffentlicht" },
+        },
+        {
+          id: "evt-year-end",
+          title: "Year-end PCG close",
+          at: "2026-12-31T16:00:00Z",
+          kind: "upcoming",
+          status: "scheduled",
+          displayLabels: { en: "Year-end PCG close", it: "Chiusura PCG di fine anno", fr: "Clôture PCG de fin d'exercice", es: "Cierre PCG de fin de año", "pt-BR": "Fechamento PCG de fim de ano", de: "PCG-Jahresabschluss" },
+        },
+      ],
+    },
     chat: [
       {
         id: "f1",
