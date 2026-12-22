@@ -54,7 +54,9 @@ export function FlowSwimlanes({ routine, uiLocale, selectedStepId }: FlowSwimlan
                       {step.assignee && (
                         <p className="assignee-badge">
                           {localizedLabel(uiLocale, step.assignee.label, step.assignee.displayLabels)}
-                          {step.assignee.role ? ` · ${step.assignee.role}` : ""}
+                          {step.assignee.role && step.assignee.role !== step.assignee.label
+                            ? ` · ${step.assignee.role}`
+                            : ""}
                         </p>
                       )}
                       {step.prompt && (

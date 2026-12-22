@@ -25,7 +25,7 @@ export function InboxItemCard({ item, uiLocale }: InboxItemCardProps) {
         {item.assignee && (
           <em className="assignee-badge">
             {localizedLabel(uiLocale, item.assignee.label, item.assignee.displayLabels)}
-            {item.assignee.role ? ` · ${item.assignee.role}` : ""}
+            {item.assignee.role && item.assignee.role !== item.assignee.label ? ` · ${item.assignee.role}` : ""}
           </em>
         )}
         {item.at && (

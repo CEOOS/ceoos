@@ -507,11 +507,7 @@ export default function App() {
   }
 
   return (
-    <div
-      className={`shell desktop ${
-        centerTab === "routines" && selectedRoutine ? "routine-flow" : ""
-      }`}
-    >
+    <div className="shell desktop">
       <aside className="left">
         <div className="brand-block">
           <p className="brand">ceoos</p>
@@ -584,16 +580,14 @@ export default function App() {
             </button>
           </div>
         </header>
-        {centerTab !== "pulse" && centerTab !== "routines" && (
-          <div className="tabs">
-            <button type="button" className={centerTab === "chat" ? "on" : ""} onClick={() => setCenterTab("chat")}>
-              {copy.chat}
-            </button>
-            <button type="button" className={centerTab === "inbox" ? "on" : ""} onClick={() => setCenterTab("inbox")}>
-              {copy.inbox}
-            </button>
-          </div>
-        )}
+        <div className="tabs">
+          <button type="button" className={centerTab === "chat" ? "on" : ""} onClick={() => setCenterTab("chat")}>
+            {copy.chat}
+          </button>
+          <button type="button" className={centerTab === "inbox" ? "on" : ""} onClick={() => setCenterTab("inbox")}>
+            {copy.inbox}
+          </button>
+        </div>
         <div className="center-body">
           {centerTab === "pulse" ? (
             <PulsePane
