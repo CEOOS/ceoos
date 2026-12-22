@@ -147,5 +147,12 @@
     "status": "success",
     "at": "2026-12-19T19:00:00Z"
   },
-  "outputArtifactId": "household-cash"
+  "outputArtifactId": "household-cash",
+  "harness": {
+    "singleVaultLock": true,
+    "schemaValidation": "strict",
+    "approvalGate": "none",
+    "dryRunPreview": true,
+    "auditTrail": "standard"
+  }
 }

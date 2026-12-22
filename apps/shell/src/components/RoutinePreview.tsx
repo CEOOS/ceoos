@@ -42,7 +42,34 @@ export function RoutinePreview({ routine, uiLocale, inboxItem, selectedStepId, o
         <em className={`mode-badge ${routine.mode}`}>{routine.mode === "flow" ? copy.flow : copy.textual}</em>
         <em className={`trigger-badge ${routine.trigger.type}`}>{triggerLabel(routine, uiLocale)}</em>
         <em className={`status-tag ${routine.lastRun.status}`}>{runStatusLabel(routine.lastRun.status, uiLocale)}</em>
+        <em className="mode-badge harness-badge">{copy.executionHarness}</em>
       </div>
+
+      <section className="card harness-card">
+        <p className="eyebrow">{copy.executionHarness}</p>
+        <ul className="harness-list">
+          <li>
+            <span>{copy.singleVaultLock}</span>
+            <strong>{routine.harness.singleVaultLock ? copy.enabled : copy.disabled}</strong>
+          </li>
+          <li>
+            <span>{copy.schemaValidation}</span>
+            <strong>{routine.harness.schemaValidation}</strong>
+          </li>
+          <li>
+            <span>{copy.approvalGatePolicy}</span>
+            <strong>{approvalGateLabel(routine.harness.approvalGate, uiLocale)}</strong>
+          </li>
+          <li>
+            <span>{copy.dryRunPreview}</span>
+            <strong>{routine.harness.dryRunPreview ? copy.enabled : copy.disabled}</strong>
+          </li>
+          <li>
+            <span>{copy.auditTrail}</span>
+            <strong>{routine.harness.auditTrail === "hash_chained" ? copy.hashChained : copy.standard}</strong>
+          </li>
+        </ul>
+      </section>
 
       <section className="card">
         <p className="eyebrow">{copy.trigger}</p>
@@ -103,4 +130,11 @@ export function RoutinePreview({ routine, uiLocale, inboxItem, selectedStepId, o
       )}
     </aside>
   );
+}
+
+function approvalGateLabel(gate: Routine["harness"]["approvalGate"], uiLocale: UiLocale): string {
+  const copy = t(uiLocale);
+  if (gate === "owner_change_card") return copy.ownerChangeCard;
+  if (gate === "team_signoff") return copy.teamSignoff;
+  return copy.none;
 }

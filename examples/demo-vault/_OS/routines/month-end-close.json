@@ -179,5 +179,12 @@
     "status": "failed",
     "at": "2026-11-30T18:00:00Z"
   },
-  "outputArtifactId": "vat-audit"
+  "outputArtifactId": "vat-audit",
+  "harness": {
+    "singleVaultLock": true,
+    "schemaValidation": "strict",
+    "approvalGate": "owner_change_card",
+    "dryRunPreview": true,
+    "auditTrail": "hash_chained"
+  }
 }

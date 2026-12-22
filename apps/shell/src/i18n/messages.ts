@@ -91,6 +91,19 @@ type Messages = {
   teamTask: string;
   routineRun: string;
   completed: string;
+  executionHarness: string;
+  singleVaultLock: string;
+  schemaValidation: string;
+  approvalGatePolicy: string;
+  dryRunPreview: string;
+  auditTrail: string;
+  ownerChangeCard: string;
+  teamSignoff: string;
+  none: string;
+  hashChained: string;
+  standard: string;
+  enabled: string;
+  disabled: string;
 };
 
 const MESSAGES: Record<UiLocale, Messages> = {
@@ -171,6 +184,19 @@ const MESSAGES: Record<UiLocale, Messages> = {
     teamTask: "Team task",
     routineRun: "Routine run",
     completed: "Completed",
+    executionHarness: "Execution Harness",
+    singleVaultLock: "Single-Vault lock",
+    schemaValidation: "Schema validation",
+    approvalGatePolicy: "Approval gate",
+    dryRunPreview: "Dry-run preview",
+    auditTrail: "Audit trail",
+    ownerChangeCard: "Owner Change Card",
+    teamSignoff: "Team sign-off",
+    none: "None",
+    hashChained: "Hash-chained",
+    standard: "Standard",
+    enabled: "On",
+    disabled: "Off",
   },
   it: {
     theme: "Tema",
@@ -249,6 +275,19 @@ const MESSAGES: Record<UiLocale, Messages> = {
     teamTask: "Task team",
     routineRun: "Esecuzione routine",
     completed: "Completata",
+    executionHarness: "Harness di esecuzione",
+    singleVaultLock: "Blocco singolo Vault",
+    schemaValidation: "Validazione schema",
+    approvalGatePolicy: "Gate di approvazione",
+    dryRunPreview: "Anteprima dry-run",
+    auditTrail: "Traccia di audit",
+    ownerChangeCard: "Change Card Owner",
+    teamSignoff: "Firma del team",
+    none: "Nessuno",
+    hashChained: "Hash concatenato",
+    standard: "Standard",
+    enabled: "On",
+    disabled: "Off",
   },
   fr: {
     theme: "Thème",
@@ -327,6 +366,19 @@ const MESSAGES: Record<UiLocale, Messages> = {
     teamTask: "Tâche d'équipe",
     routineRun: "Exécution de routine",
     completed: "Terminée",
+    executionHarness: "Harnais d'exécution",
+    singleVaultLock: "Verrou Vault unique",
+    schemaValidation: "Validation de schéma",
+    approvalGatePolicy: "Porte d'approbation",
+    dryRunPreview: "Aperçu dry-run",
+    auditTrail: "Piste d'audit",
+    ownerChangeCard: "Change Card Owner",
+    teamSignoff: "Validation d'équipe",
+    none: "Aucun",
+    hashChained: "Chaîné par hash",
+    standard: "Standard",
+    enabled: "On",
+    disabled: "Off",
   },
   es: {
     theme: "Tema",
@@ -405,6 +457,19 @@ const MESSAGES: Record<UiLocale, Messages> = {
     teamTask: "Tarea de equipo",
     routineRun: "Ejecución de rutina",
     completed: "Completada",
+    executionHarness: "Arnés de ejecución",
+    singleVaultLock: "Bloqueo de un solo Vault",
+    schemaValidation: "Validación de esquema",
+    approvalGatePolicy: "Puerta de aprobación",
+    dryRunPreview: "Vista previa dry-run",
+    auditTrail: "Rastro de auditoría",
+    ownerChangeCard: "Change Card Owner",
+    teamSignoff: "Firma del equipo",
+    none: "Ninguno",
+    hashChained: "Encadenado por hash",
+    standard: "Estándar",
+    enabled: "On",
+    disabled: "Off",
   },
   "pt-BR": {
     theme: "Tema",
@@ -483,6 +548,19 @@ const MESSAGES: Record<UiLocale, Messages> = {
     teamTask: "Tarefa da equipe",
     routineRun: "Execução da rotina",
     completed: "Concluída",
+    executionHarness: "Harness de execução",
+    singleVaultLock: "Trava de Vault único",
+    schemaValidation: "Validação de schema",
+    approvalGatePolicy: "Portão de aprovação",
+    dryRunPreview: "Prévia dry-run",
+    auditTrail: "Trilha de auditoria",
+    ownerChangeCard: "Change Card Owner",
+    teamSignoff: "Assinatura da equipe",
+    none: "Nenhum",
+    hashChained: "Encadeado por hash",
+    standard: "Padrão",
+    enabled: "On",
+    disabled: "Off",
   },
   de: {
     theme: "Thema",
@@ -561,6 +639,19 @@ const MESSAGES: Record<UiLocale, Messages> = {
     teamTask: "Team-Aufgabe",
     routineRun: "Routinenlauf",
     completed: "Abgeschlossen",
+    executionHarness: "Ausführungs-Harness",
+    singleVaultLock: "Einzel-Vault-Sperre",
+    schemaValidation: "Schema-Validierung",
+    approvalGatePolicy: "Freigabe-Gate",
+    dryRunPreview: "Dry-Run-Vorschau",
+    auditTrail: "Audit-Trail",
+    ownerChangeCard: "Owner Change Card",
+    teamSignoff: "Team-Freigabe",
+    none: "Keine",
+    hashChained: "Hash-verkettet",
+    standard: "Standard",
+    enabled: "An",
+    disabled: "Aus",
   },
 };
 

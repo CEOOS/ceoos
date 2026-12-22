@@ -40,5 +40,12 @@
     "status": "success",
     "at": "2026-12-20T18:10:00Z"
   },
-  "outputArtifactId": "reading-notes"
+  "outputArtifactId": "reading-notes",
+  "harness": {
+    "singleVaultLock": true,
+    "schemaValidation": "strict",
+    "approvalGate": "none",
+    "dryRunPreview": true,
+    "auditTrail": "standard"
+  }
 }

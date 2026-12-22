@@ -35,6 +35,18 @@ Every `flow` step declares `lane`:
 | `team` | Tasks or approvals assigned to human teammates or advisors, with an optional `assignee` label and role. Shown when a routine includes `team` steps |
 | `outputs` | Vault Artifacts, Pulse/Inbox items, email, Slack posts, outbound webhooks |
 
+## AI Execution Harness
+
+Every Routine carries a deterministic `harness` policy so Grok, Claude, and ChatGPT execute under the same auditable contract:
+
+| Field | Rule |
+| --- | --- |
+| `singleVaultLock` | Always `true`. The run stays inside the active air-gapped Vault |
+| `schemaValidation` | Always `"strict"`. Outputs validate against `/_OS/` and statutory taxonomy schemas |
+| `approvalGate` | `"owner_change_card"`, `"team_signoff"`, or `"none"`. Required before side effects such as external sends or `/_OS/` mutations |
+| `dryRunPreview` | Boolean. When true, the Shell shows a dry-run preview before execution |
+| `auditTrail` | `"hash_chained"` or `"standard"` |
+
 ## Trigger types
 
 | Trigger | Config |
@@ -64,7 +76,7 @@ Sample routines:
 
 The UI Shell shows a Vault-scoped **Routines** section below Pulse and above Verticals. Each row shows mode (`Textual` / `Flow`), trigger (`Cron` / `Webhook` / `Slack` / `Manual`), last-run status, and a 1-click manual trigger preview.
 
-Selecting a routine opens its definition in Preview:
+Selecting a routine opens its definition in Preview, including an **Execution Harness** badge and policy summary:
 
 - `textual` routines show instructions, expected outputs, and guardrails
 - `flow` routines show Obsidian Dark swimlanes (`Inputs`, `Internal Tasks`, optional `Team`, `Outputs`) with step cards, type badges, assignee badges, and directional flow indicators

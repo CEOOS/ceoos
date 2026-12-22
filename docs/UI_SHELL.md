@@ -48,7 +48,7 @@ Dynamic **Preview** panel for the active Artifact:
 - VAT Audit
 - PDF / document viewer (placeholder in the prototype)
 - Change Card diff + 1-click rollback
-- Routine definition: textual SOP, or swimlanes for `Inputs`, `Internal Tasks`, optional `Team`, and `Outputs`
+- Routine definition: textual SOP, or swimlanes for `Inputs`, `Internal Tasks`, optional `Team`, and `Outputs`, plus an Execution Harness summary
 - secondary views as needed
 
 ## Mobile — bottom-bar layout

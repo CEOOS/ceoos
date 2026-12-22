@@ -197,5 +197,12 @@
     "status": "running",
     "at": "2026-12-22T07:14:00Z"
   },
-  "outputArtifactId": "online-sales"
+  "outputArtifactId": "online-sales",
+  "harness": {
+    "singleVaultLock": true,
+    "schemaValidation": "strict",
+    "approvalGate": "team_signoff",
+    "dryRunPreview": true,
+    "auditTrail": "hash_chained"
+  }
 }

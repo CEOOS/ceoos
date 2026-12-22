@@ -145,6 +145,17 @@ export type RoutineRunStatus = "never" | "success" | "failed" | "running";
 export type RoutineStepType = "manual_card" | "chat_input" | "webhook" | "cron" | "slack_command" | "task";
 export type RoutineLane = "inputs" | "internal_tasks" | "team" | "outputs";
 export type RoutineStepStatus = "idle" | "waiting" | "running" | "success" | "failed" | "skipped";
+export type RoutineApprovalGate = "owner_change_card" | "team_signoff" | "none";
+export type RoutineAuditTrail = "hash_chained" | "standard";
+
+export interface RoutineHarness {
+  singleVaultLock: true;
+  schemaValidation: "strict";
+  approvalGate: RoutineApprovalGate;
+  dryRunPreview: boolean;
+  auditTrail: RoutineAuditTrail;
+}
+
 export type RoutineTaskKind =
   | "data_processing"
   | "statutory_reconciliation"
@@ -164,6 +175,7 @@ export interface Routine {
   displayLabels?: Record<string, string>;
   summaryDisplayLabels?: Record<string, string>;
   outputArtifactId?: string;
+  harness: RoutineHarness;
   trigger: {
     type: RoutineTriggerType;
     cron?: { expression: string; timezone: string };

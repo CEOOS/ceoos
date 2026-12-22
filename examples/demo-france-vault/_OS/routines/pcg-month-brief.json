@@ -42,5 +42,12 @@
     "status": "success",
     "at": "2026-12-01T09:00:00Z"
   },
-  "outputArtifactId": "monthly-pnl"
+  "outputArtifactId": "monthly-pnl",
+  "harness": {
+    "singleVaultLock": true,
+    "schemaValidation": "strict",
+    "approvalGate": "owner_change_card",
+    "dryRunPreview": true,
+    "auditTrail": "hash_chained"
+  }
 }

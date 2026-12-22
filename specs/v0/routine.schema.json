@@ -5,7 +5,7 @@
   "description": "Declarative Vault-scoped routine for recurring or event-driven work. Stored in /_OS/routines/ and mutated only through Owner Change Cards. Flow steps carry stepType and a swimlane: inputs, internal_tasks, team, or outputs.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "id", "title", "mode", "vaultScope", "trigger", "lastRun"],
+  "required": ["schemaVersion", "id", "title", "mode", "vaultScope", "trigger", "harness", "lastRun"],
   "properties": {
     "schemaVersion": { "const": "0" },
     "id": { "type": "string", "minLength": 1 },
@@ -22,6 +22,18 @@
       "additionalProperties": { "type": "string", "minLength": 1 }
     },
     "outputArtifactId": { "type": "string", "minLength": 1 },
+    "harness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["singleVaultLock", "schemaValidation", "approvalGate", "dryRunPreview", "auditTrail"],
+      "properties": {
+        "singleVaultLock": { "const": true },
+        "schemaValidation": { "const": "strict" },
+        "approvalGate": { "enum": ["owner_change_card", "team_signoff", "none"] },
+        "dryRunPreview": { "type": "boolean" },
+        "auditTrail": { "enum": ["hash_chained", "standard"] }
+      }
+    },
     "trigger": {
       "type": "object",
       "additionalProperties": false,

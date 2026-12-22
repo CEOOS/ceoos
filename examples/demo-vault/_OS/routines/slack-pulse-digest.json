@@ -41,5 +41,12 @@
   "lastRun": {
     "status": "never"
   },
-  "outputArtifactId": "monthly-pnl"
+  "outputArtifactId": "monthly-pnl",
+  "harness": {
+    "singleVaultLock": true,
+    "schemaValidation": "strict",
+    "approvalGate": "none",
+    "dryRunPreview": true,
+    "auditTrail": "standard"
+  }
 }
