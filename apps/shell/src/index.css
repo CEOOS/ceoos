@@ -6,6 +6,7 @@ html,
 body,
 #root {
   margin: 0;
+  height: 100%;
   min-height: 100%;
   background: var(--ceoos-bg);
   color: var(--ceoos-text);
@@ -38,7 +39,9 @@ a {
 .desktop {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr) 360px;
+  height: 100vh;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .left,
@@ -53,6 +56,7 @@ a {
   border-left: 1px solid var(--ceoos-border);
   padding: 20px;
   overflow: auto;
+  min-height: 0;
 }
 
 .left {
@@ -60,6 +64,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .brand {
@@ -117,14 +123,19 @@ a {
 .live-badge {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 6px;
-  width: fit-content;
+  width: max-content;
+  max-width: none;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 4px 8px;
   border-radius: 999px;
   background: var(--ceoos-accent-soft);
   color: var(--ceoos-accent);
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .tree {
@@ -132,6 +143,8 @@ a {
   flex-direction: column;
   gap: 8px;
   overflow: auto;
+  flex: 1;
+  min-height: 0;
 }
 
 .tree-parent,
@@ -179,6 +192,8 @@ a {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .workspace-head,
@@ -186,9 +201,14 @@ a {
 .mobile-head {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 16px;
   padding: 20px;
   border-bottom: 1px solid var(--ceoos-border);
+}
+
+.preview .panel-head {
+  padding: 0 0 16px;
 }
 
 .workspace-head h1,
@@ -196,6 +216,11 @@ a {
 .mobile-head strong {
   margin: 0;
   font-size: 22px;
+}
+
+.panel-head h2,
+.mobile-head > div {
+  min-width: 0;
 }
 
 .head-tools {
@@ -256,6 +281,7 @@ a {
 
 .composer input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: 0;
   outline: none;
@@ -307,6 +333,14 @@ a {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+}
+
+.row-actions {
+  flex-wrap: wrap;
+}
+
+.row-actions button {
+  flex: 1 1 140px;
 }
 
 .metric-row strong {
@@ -423,6 +457,14 @@ td:last-child {
 .segmented {
   padding-left: 16px;
   padding-right: 16px;
+}
+
+.mobile-head {
+  align-items: flex-start;
+}
+
+.mobile .composer input {
+  font-size: 13px;
 }
 
 .mobile-tools {
